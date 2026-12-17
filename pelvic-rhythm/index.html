@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>提肛节奏训练</title>
+<style>
+:root{
+  --bg:#0b0e14;
+  --bg2:#0f1420;
+  --panel:#141a26;
+  --panel2:#1b2331;
+  --text:#eef3fa;
+  --muted:#8b97ab;
+  --accent:#22d3ee;
+  --accent2:#a78bfa;
+  --accent3:#fb923c;
+  --line:rgba(255,255,255,.08);
+  --radius:20px;
+  --cur:#22d3ee;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(900px 600px at 50% -10%,rgba(34,211,238,.10),transparent 60%),
+    radial-gradient(700px 500px at 110% 30%,rgba(167,139,250,.08),transparent 55%),
+    var(--bg);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+svg{max-width:100%;height:auto;display:block}
+.app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;position:relative;padding:0 16px 96px}
+.topbar{height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(11,14,20,.9),rgba(11,14,20,0))}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 12px rgba(34,211,238,.6)}
+.brand small{font-family:"Outfit",sans-serif;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.18em}
+.streak-pill{font-family:"Outfit",sans-serif;font-size:13px;color:var(--accent3);background:rgba(251,146,60,.10);border:1px solid rgba(251,146,60,.22);padding:6px 12px;border-radius:999px;display:flex;align-items:center;gap:6px}
+main{flex:1}
+.view{display:none;animation:fade .35s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- Home ---------- */
+.hero{padding:28px 4px 8px}
+.hero h1{margin:0;font-family:"Outfit","Noto Sans SC",sans-serif;font-weight:700;font-size:clamp(28px,7.5vw,40px);line-height:1.15;letter-spacing:-.02em}
+.hero h1 .g{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:12px 0 0;color:var(--muted);font-size:14px;line-height:1.7;max-width:34em}
+.stat-row{display:flex;gap:12px;margin:22px 0}
+.stat{flex:1;background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.stat .num{font-family:"Outfit",sans-serif;font-size:clamp(30px,9vw,42px);font-weight:700;line-height:1;letter-spacing:-.02em}
+.stat.a .num{color:var(--accent)}
+.stat.b .num{color:var(--accent3)}
+.stat .lab{color:var(--muted);font-size:12px;margin-top:8px}
+.section-t{font-size:13px;color:var(--muted);letter-spacing:.08em;margin:26px 4px 12px;display:flex;align-items:center;gap:8px}
+.section-t::before{content:"";width:3px;height:14px;border-radius:3px;background:linear-gradient(var(--accent),var(--accent2))}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+@media(max-width:640px){.cal{grid-template-columns:1fr}.cal{display:flex;flex-wrap:wrap}}
+.cal .day{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-family:"Outfit",sans-serif;font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:9px;min-width:32px;flex:0 0 calc((100% - 36px)/7)}
+.cal .day.done{color:#07121a;background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;font-weight:700;box-shadow:0 4px 14px rgba(34,211,238,.25)}
+.cal .day.today{outline:2px solid var(--accent3);outline-offset:1px}
+.plan-card{margin-top:22px;background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.lv{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.lv .lx{font-family:"Outfit",sans-serif;font-size:11px;letter-spacing:.1em;color:var(--muted)}
+.lv .ln{font-weight:700;font-size:15px;margin:4px 0}
+.lv .lr{font-family:"Outfit",sans-serif;font-size:12px;color:var(--muted)}
+.lv .bar{height:4px;border-radius:4px;margin-top:10px;background:rgba(255,255,255,.06);overflow:hidden}
+.lv .bar i{display:block;height:100%;width:var(--w);border-radius:4px}
+.lv.c1 .bar i{background:var(--accent)}.lv.c2 .bar i{background:var(--accent2)}.lv.c3 .bar i{background:var(--accent3)}
+.lv.c1 .ln{color:var(--accent)}.lv.c2 .ln{color:var(--accent2)}.lv.c3 .ln{color:var(--accent3)}
+
+/* ---------- Train ---------- */
+.train-wrap{padding-top:18px}
+.train-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.train-head .ttl{font-weight:700;font-size:16px}
+.train-head .cnt{font-family:"Outfit",sans-serif;font-size:15px;color:var(--muted)}
+.train-head .cnt b{color:var(--text);font-size:20px}
+.progress{height:6px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:26px}
+.progress i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));transition:width .2s linear}
+.game{display:flex;flex-direction:column;gap:14px}
+.game-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.seg-badge{font-family:"Outfit","Noto Sans SC",sans-serif;font-weight:700;font-size:14px;color:var(--cur);padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--cur) 35%,transparent);background:color-mix(in srgb,var(--cur) 10%,transparent)}
+.seg-hint{font-size:12px;color:var(--muted);text-align:right;flex:1}
+.lane-wrap{height:min(48vh,360px);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#0c111b,#0a0e16);border:1px solid var(--line);box-shadow:inset 0 0 60px rgba(0,0,0,.5)}
+.lane{position:relative;height:100%;width:100%;overflow:hidden}
+.lane-line{position:absolute;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.05) 20%,rgba(255,255,255,.05) 80%,transparent)}
+.lane-line.l1{left:33.33%}.lane-line.l2{left:66.66%}.lane-line.l3{left:99%}
+.notes{position:absolute;inset:0}
+.note{position:absolute;left:50%;transform:translateX(-50%);border-radius:10px;will-change:top,height;background:linear-gradient(180deg,color-mix(in srgb,var(--nc) 85%,#fff),var(--nc));box-shadow:0 0 18px color-mix(in srgb,var(--nc) 60%,transparent),inset 0 1px 0 rgba(255,255,255,.6)}
+.note.short{width:52%}
+.note.long{width:52%}
+.note::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;border-radius:3px;background:#fff;box-shadow:0 0 10px #fff}
+.note::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:rgba(255,255,255,.5)}
+.note.hit{z-index:5;animation:noteHit .26s cubic-bezier(.2,.7,.3,1) forwards;box-shadow:0 0 34px var(--nc),0 0 70px color-mix(in srgb,var(--nc) 65%,transparent)}
+@keyframes noteHit{
+  0%{transform:translateX(-50%) scale(1);opacity:1}
+  30%{transform:translateX(-50%) scale(1.16);opacity:1;filter:brightness(1.8)}
+  100%{transform:translateX(-50%) scale(1.55);opacity:0;filter:brightness(2.4)}
+}
+.note.holding{z-index:5;background:linear-gradient(180deg,color-mix(in srgb,var(--nc) 70%,#fff),var(--nc));box-shadow:0 0 26px var(--nc),0 0 54px color-mix(in srgb,var(--nc) 55%,transparent)}
+.note.holding::before{height:4px;box-shadow:0 0 16px #fff}
+.judge.hold i{border-color:var(--cur);border-width:2px;box-shadow:0 0 32px color-mix(in srgb,var(--cur) 85%,transparent),inset 0 0 24px color-mix(in srgb,var(--cur) 45%,transparent);animation:holdPulse .7s ease-in-out infinite alternate}
+.judge.hold::before{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;transform:translate(-50%,-50%);border-radius:50%;background:var(--cur);box-shadow:0 0 22px var(--cur),0 0 44px color-mix(in srgb,var(--cur) 60%,transparent);animation:holdDot .7s ease-in-out infinite alternate}
+@keyframes holdPulse{from{opacity:.65}to{opacity:1}}
+@keyframes holdDot{from{transform:translate(-50%,-50%) scale(.82);opacity:.8}to{transform:translate(-50%,-50%) scale(1.18);opacity:1}}
+/* 训练流光背景 + 粒子画布 */
+.lane-wrap{position:relative}
+.lane-wrap::before{content:"";position:absolute;left:-30%;top:-50%;width:160%;height:200%;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 32%,color-mix(in srgb,var(--cur) 26%,transparent),transparent 62%);filter:blur(26px);animation:laneFlow 6s ease-in-out infinite alternate}
+@keyframes laneFlow{0%{transform:translate3d(-8%,-3%,0) scale(1)}100%{transform:translate3d(8%,6%,0) scale(1.18)}}
+.lane .fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+.note{background:linear-gradient(120deg,color-mix(in srgb,var(--nc) 55%,#fff),var(--nc) 45%,color-mix(in srgb,var(--nc) 55%,#fff));background-size:220% 100%;animation:noteShine 1.8s linear infinite}
+@keyframes noteShine{0%{background-position:220% 0}100%{background-position:-220% 0}}
+/* 音符色相流动：滑块颜色随时间平滑变化 */
+.note{animation:noteShine 1.8s linear infinite,noteHue 4.5s ease-in-out infinite alternate}
+@keyframes noteHue{0%{filter:hue-rotate(-22deg) saturate(1.1)}100%{filter:hue-rotate(22deg) saturate(1.35)}}
+/* 全局流光背景：多色极光缓慢流动 */
+body::before{content:"";position:fixed;inset:-40%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(38% 30% at 18% 22%,rgba(34,211,238,.20),transparent 70%),
+    radial-gradient(38% 30% at 82% 28%,rgba(167,139,250,.18),transparent 70%),
+    radial-gradient(42% 32% at 70% 82%,rgba(251,146,60,.15),transparent 70%),
+    radial-gradient(40% 30% at 24% 78%,rgba(244,114,182,.14),transparent 70%);
+  filter:blur(46px);animation:aurora 16s ease-in-out infinite alternate}
+@keyframes aurora{0%{transform:translate3d(-6%,-4%,0) rotate(0) scale(1)}50%{transform:translate3d(4%,3%,0) rotate(12deg) scale(1.08)}100%{transform:translate3d(7%,-3%,0) rotate(-8deg) scale(1.05)}}
+/* 暂停按钮 + 暂停遮罩 */
+.pause-btn{background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);color:var(--accent)}
+.pause-btn:active{background:color-mix(in srgb,var(--accent) 26%,transparent)}
+.pauseOverlay{display:none;position:fixed;inset:0;z-index:70;background:rgba(6,9,16,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.pauseOverlay.on{display:flex}
+.pauseRing{width:min(52vw,180px);height:min(52vw,180px);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;background:radial-gradient(circle,color-mix(in srgb,var(--cur) 30%,transparent),transparent 70%);box-shadow:0 0 60px color-mix(in srgb,var(--cur) 40%,transparent);animation:pauseBreath 2.4s ease-in-out infinite alternate}
+@keyframes pauseBreath{from{transform:scale(.94);opacity:.85}to{transform:scale(1.06);opacity:1}}
+.pauseIco{font-size:clamp(34px,9vw,54px);color:#fff;text-shadow:0 0 26px var(--cur)}
+.pauseTitle{font-family:"Outfit",sans-serif;font-size:26px;font-weight:700;letter-spacing:.04em}
+.pauseTip{color:var(--muted);font-size:13px;margin-top:-12px}
+.pauseResume{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#08111a;font-weight:700;font-size:15px;border-radius:14px;padding:14px 40px;cursor:pointer;box-shadow:0 8px 28px rgba(34,211,238,.3)}
+.pauseResume:active{transform:scale(.97)}
+.pauseQuit{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:12px;padding:10px 26px;font-size:13px;cursor:pointer}
+/* 圆形倒计时 */
+.cdOverlay{display:none;position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 50% 42%,rgba(12,18,32,.94),rgba(4,7,13,.985));align-items:center;justify-content:center;flex-direction:column;gap:24px}
+.cdOverlay.on{display:flex}
+.cdRing{position:relative;width:min(64vw,250px);height:min(64vw,250px)}
+.cdRing svg{width:100%;height:100%;transform:rotate(-90deg)}
+.cdTrack{fill:none;stroke:rgba(255,255,255,.09);stroke-width:6}
+.cdProg{fill:none;stroke:url(#cdGrad);stroke-width:8;stroke-linecap:round;stroke-dasharray:540.35;stroke-dashoffset:0;filter:drop-shadow(0 0 12px rgba(34,211,238,.65))}
+.cdNum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Outfit",sans-serif;font-size:clamp(60px,17vw,88px);font-weight:700;color:#fff;text-shadow:0 0 30px rgba(167,139,250,.7)}
+.cdNum.pop{animation:cdPop .62s cubic-bezier(.2,.8,.3,1)}
+@keyframes cdPop{0%{transform:scale(.4);opacity:0}35%{transform:scale(1.16);opacity:1}100%{transform:scale(1);opacity:.95}}
+.cdTip{color:var(--muted);font-size:14px;letter-spacing:.05em}
+.cdCancel{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:12px;padding:9px 26px;font-size:13px;cursor:pointer}
+.cdCancel:active{background:rgba(255,255,255,.05)}
+.judge{position:absolute;left:8%;right:8%;bottom:20%;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);display:flex;align-items:center;justify-content:center}
+.judge i{position:absolute;width:78%;height:20px;top:-9px;border-radius:20px;border:1px solid rgba(255,255,255,.10);transition:all .08s ease}
+.judge span{position:absolute;top:10px;font-size:10px;letter-spacing:.3em;color:rgba(255,255,255,.35)}
+.judge.hit i{border-color:var(--cur);box-shadow:0 0 22px color-mix(in srgb,var(--cur) 70%,transparent),inset 0 0 18px color-mix(in srgb,var(--cur) 30%,transparent)}
+.game-bottom{display:flex;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px}
+.buddy{flex:0 0 96px}
+.buddy svg{width:96px;height:auto}
+#pelvicGlow{transform-origin:60px 74px;transition:transform .05s linear}
+.buddy-state{flex:1;display:flex;flex-direction:column;gap:6px}
+.buddy-state b{font-family:"Outfit","Noto Sans SC",sans-serif;font-size:22px;color:var(--cur)}
+.buddy-state span{font-size:12px;color:var(--muted)}
+.beats{display:flex;gap:8px;margin-top:8px}
+.beats i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.10);transition:all .06s linear}
+.beats i.on{background:var(--cur);box-shadow:0 0 12px var(--cur);transform:scale(1.25)}
+.cue{text-align:center;display:flex;flex-direction:column;gap:6px;justify-content:center;min-height:44px}
+.cue .lvname{font-family:"Outfit","Noto Sans SC",sans-serif;font-weight:700;color:var(--cur);font-size:18px;letter-spacing:.04em}
+.cue .txt{color:var(--muted);font-size:14px}
+.abort{margin-top:4px;width:100%;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:14px;padding:14px;font-size:14px;font-weight:600}
+.abort:active{background:rgba(255,255,255,.04)}
+.ctrl-row{display:flex;gap:10px;margin-top:4px}
+.ctrl-row .abort{flex:1;margin-top:0}
+
+/* ---------- Done ---------- */
+.done{padding:36px 4px;text-align:center}
+.done .tick{width:88px;height:88px;margin:0 auto 22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(34,211,238,.16),rgba(167,139,250,.16));border:1px solid rgba(34,211,238,.35)}
+.done h2{font-family:"Outfit","Noto Sans SC",sans-serif;font-size:clamp(26px,7vw,34px);margin:0 0 8px;letter-spacing:-.02em}
+.done .slogan{color:var(--muted);font-size:14px;margin-bottom:28px}
+.done .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
+.done .g{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.done .g .n{font-family:"Outfit",sans-serif;font-size:26px;font-weight:700;color:var(--accent)}
+.done .g .l{font-size:12px;color:var(--muted);margin-top:6px}
+
+/* ---------- Settings ---------- */
+.settings{padding-top:20px}
+.card{background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}
+.card h3{margin:0 0 16px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+.card h3::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+.row .k{font-size:14px}
+.row .k small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.row .v{font-family:"Outfit",sans-serif;color:var(--accent);font-size:14px;min-width:52px;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:150px;height:4px;border-radius:4px;background:rgba(255,255,255,.12);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(34,211,238,.18);cursor:pointer}
+input[type=time],input[type=text]{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 10px;font-size:14px;font-family:"Outfit","Noto Sans SC",sans-serif;max-width:170px}
+input[type=text]{width:170px}
+.cnum{width:52px;background:var(--panel2);border:1px solid var(--line);color:var(--accent);border-radius:9px;padding:7px 6px;font-family:"Outfit",sans-serif;font-size:14px;text-align:center;-moz-appearance:textfield}
+.cnum::-webkit-inner-spin-button,.cnum::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.row .v .cnum{margin:0 5px}
+.toggle{position:relative;width:46px;height:26px;flex:0 0 46px}
+.toggle input{opacity:0;width:0;height:0}
+.toggle .sl{position:absolute;inset:0;background:rgba(255,255,255,.12);border-radius:26px;transition:.2s;cursor:pointer}
+.toggle .sl::before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.toggle input:checked+.sl{background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.toggle input:checked+.sl::before{transform:translateX(20px)}
+.times{display:flex;gap:8px;flex-wrap:wrap}
+.times input{max-width:110px}
+.locked{opacity:.45}
+.badge-soon{font-size:11px;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:3px 8px}
+.disclaimer{font-size:11px;color:var(--muted);line-height:1.7;padding:4px 6px 16px}
+
+/* ---------- Tabbar ---------- */
+.tabbar{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;height:78px;padding:8px 20px calc(8px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-around;gap:12px;
+  background:linear-gradient(180deg,rgba(11,14,20,0),rgba(11,14,20,.96) 45%);z-index:10}
+.tab{background:none;border:none;color:var(--muted);font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 12px;min-width:56px}
+.tab.active{color:var(--text)}
+.tab .ic{font-size:20px;line-height:1}
+.fab{flex:0 0 auto;width:66px;height:66px;border-radius:50%;border:none;cursor:pointer;color:#06121a;font-weight:800;font-size:14px;font-family:"Outfit","Noto Sans SC",sans-serif;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 10px 30px rgba(34,211,238,.35);transform:translateY(-8px);transition:transform .18s ease}
+.fab:active{transform:translateY(-6px) scale(.94)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span><span id="brandName">提肛节奏训练</span><small>RHYTHM</small></div>
+    <div class="streak-pill">🔥 <span id="streakTop">0</span> 天</div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <h1>跟着节拍，<br><span class="g">悄悄练。</span></h1>
+        <p id="heroMeta">工位隐蔽 · 50 次 · 约 1 分钟。程序合成鼓点配合发光节奏条，全程不碰屏幕——把枯燥读秒，变成有节奏感的每日打卡。</p>
+      </div>
+      <div class="stat-row">
+        <div class="stat a"><div class="num" id="sToday">0</div><div class="lab">今日已完成 / 目标 1 次</div></div>
+        <div class="stat b"><div class="num" id="sStreak">0</div><div class="lab">连续打卡天数</div></div>
+      </div>
+      <div class="section-t">最近 14 天</div>
+      <div class="cal" id="cal"></div>
+      <div class="plan-card">
+        <div class="section-t" style="margin-top:0">本次方案 · 工位 1 分钟</div>
+        <div class="levels">
+          <div class="lv c1"><div class="lx">01</div><div class="ln">慢收</div><div class="lr" id="homeLv0">15 次 · 2 拍</div><div class="bar"><i style="--w:30%"></i></div></div>
+          <div class="lv c2"><div class="lx">02</div><div class="ln">快提</div><div class="lr" id="homeLv1">25 次 · 1 拍</div><div class="bar"><i style="--w:50%"></i></div></div>
+          <div class="lv c3"><div class="lx">03</div><div class="ln">保持</div><div class="lr" id="homeLv2">10 次 · 2 拍</div><div class="bar"><i style="--w:20%"></i></div></div>
+        </div>
+      </div>
+      <div style="height:8px"></div>
+    </section>
+
+    <!-- TRAIN -->
+    <section class="view" id="view-train">
+      <div class="train-wrap">
+        <div class="train-head">
+          <div class="ttl">节奏训练</div>
+          <div class="cnt"><b id="tCount">0</b> / <span id="tTotal">50</span></div>
+        </div>
+        <div class="progress"><i id="tProgress"></i></div>
+        <div class="game" id="game">
+          <div class="game-top">
+            <div class="seg-badge" id="segBadge">预备段</div>
+            <div class="seg-hint" id="segHint">先跟上节拍，马上开始</div>
+          </div>
+          <div class="lane-wrap">
+            <div class="lane" id="lane">
+              <div class="lane-line l1"></div><div class="lane-line l2"></div><div class="lane-line l3"></div>
+              <div class="notes" id="notes"></div>
+              <div class="judge" id="judge"><i></i><span>跟拍</span></div>
+              <canvas class="fx" id="fx"></canvas>
+            </div>
+          </div>
+          <div class="game-bottom">
+            <div class="buddy">
+              <svg id="buddySvg" viewBox="0 0 120 112" role="img" aria-label="坐姿跟练示意">
+                <rect x="34" y="66" width="56" height="7" rx="3" fill="#3a4658"/>
+                <rect x="38" y="73" width="6" height="26" rx="3" fill="#3a4658"/>
+                <rect x="80" y="73" width="6" height="26" rx="3" fill="#3a4658"/>
+                <rect x="32" y="26" width="56" height="6" rx="3" fill="#3a4658"/>
+                <path d="M60 34 q20 0 20 20 l-3 16 q-1 6 -9 6 l-16 0 q-8 0 -9 -6 l-3 -16 q0 -20 20 -20z" fill="#2a3446"/>
+                <circle cx="60" cy="24" r="11" fill="#2a3446"/>
+                <path d="M46 44 q-14 4 -16 18" fill="none" stroke="#3a4658" stroke-width="6" stroke-linecap="round"/>
+                <g id="pelvicGlow">
+                  <circle cx="60" cy="74" r="13" fill="#22d3ee" opacity=".18"/>
+                  <circle cx="60" cy="74" r="7" fill="#22d3ee" opacity=".85"/>
+                </g>
+                <text x="60" y="104" text-anchor="middle" font-size="9" fill="#8b97ab">盆底发力</text>
+              </svg>
+            </div>
+            <div class="buddy-state">
+              <b id="actLabel">放松</b>
+              <span id="actSub">自然呼吸</span>
+              <div class="beats" id="beats"><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="cue">
+            <div class="lvname" id="cueName">预备</div>
+            <div class="txt" id="cueText">先跟上节拍，马上开始</div>
+          </div>
+        </div>
+        <div class="ctrl-row"><button class="abort pause-btn" id="pauseBtn">⏸ 暂停</button><button class="abort" id="abortBtn">中止训练</button></div>
+      </div>
+      <div class="cdOverlay" id="cdOverlay">
+        <div class="cdRing">
+          <svg viewBox="0 0 200 200">
+            <defs><linearGradient id="cdGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#fb923c"/></linearGradient></defs>
+            <circle class="cdTrack" cx="100" cy="100" r="86"/>
+            <circle class="cdProg" id="cdProg" cx="100" cy="100" r="86"/>
+          </svg>
+          <div class="cdNum" id="cdNum">3</div>
+        </div>
+        <div class="cdTip">准备开始 · 深呼吸，放松身体</div>
+        <button class="cdCancel" id="cdCancel">取消</button>
+      </div>
+      <div class="pauseOverlay" id="pauseOverlay">
+        <div class="pauseRing"><div class="pauseIco">⏸</div></div>
+        <div class="pauseTitle">已暂停</div>
+        <div class="pauseTip">节奏已停下，随时可以继续</div>
+        <button class="pauseResume" id="pauseResume">▶ 继续练习</button>
+        <button class="pauseQuit" id="pauseQuit">中止训练</button>
+      </div>
+    </section>
+
+    <!-- DONE -->
+    <section class="view" id="view-done" style="position:relative;overflow:hidden">
+      <canvas id="fw" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0"></canvas>
+      <div class="done" style="position:relative;z-index:1">
+        <div class="tick">
+          <svg width="44" height="44" viewBox="0 0 44 44" role="img" aria-label="完成"><path d="M12 23 l8 8 l14 -18" fill="none" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h2 id="doneTitle">50 次，完成。</h2>
+        <div class="slogan" id="doneSlogan">改善久坐循环 · 养护盆底核心</div>
+        <div class="grid">
+          <div class="g"><div class="n" id="dCount">1</div><div class="l">今日累计次数</div></div>
+          <div class="g"><div class="n" id="dStreak">1</div><div class="l">连续打卡天数</div></div>
+        </div>
+        <button class="fab" style="transform:none;box-shadow:none;width:auto;height:50px;border-radius:14px;font-size:15px" id="doneHome">回到首页</button>
+        <div class="disclaimer" style="margin-top:22px">本产品为节奏引导原型，非医疗建议。训练强度以自身舒适度为准，感到疼痛或不适请停止并咨询医生。</div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" id="view-settings">
+      <div class="settings">
+        <div class="card">
+          <h3>节奏</h3>
+          <div class="row"><div class="k">速度 BPM<small>默认 75，越小越慢越舒缓</small></div><div class="v" id="bpmVal">75</div></div>
+          <div class="row" style="border:none;padding-top:0"><input type="range" id="bpmRange" min="50" max="140" step="1" value="75" style="width:100%"></div>
+          <div class="row"><div class="k">节拍音量</div><div class="v" id="volVal">70%</div></div>
+          <div class="row" style="border:none;padding-top:0"><input type="range" id="volRange" min="0" max="100" step="5" value="70" style="width:100%"></div>
+          <div class="row"><div class="k">节拍音<small>到判定线即响，与滑块同步</small></div><label class="toggle"><input type="checkbox" id="soundOn"><span class="sl"></span></label></div>
+          <div class="row"><div class="k">音色</div><div class="v"><select id="toneSel" style="background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px"><option value="crisp">清脆</option><option value="soft">柔和</option><option value="drum">鼓点</option></select></div></div>
+          <div class="row" style="border:none;justify-content:space-between;align-items:center"><div class="k">试听节拍<small>确认设备已出声</small></div><button id="soundTest" style="background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:7px 14px;font-size:12px;cursor:pointer">▶ 试听</button></div>
+          <div class="row" style="border-top:1px solid var(--line);margin-top:6px;padding-top:12px"><div class="k">背景音乐<small>和弦铺底 · 与节拍同步</small></div><label class="toggle"><input type="checkbox" id="bgmOn"><span class="sl"></span></label></div>
+          <div class="row"><div class="k">音乐风格</div><div class="v"><select id="bgmStyle" style="background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px"><option value="0">晨光 · 舒缓</option><option value="1">霓虹 · 律动</option><option value="2">森林 · 空灵</option><option value="3">星际 · 宽广</option></select></div></div>
+          <div class="row"><div class="k">音乐音量</div><div class="v" id="bgmVolVal">35%</div></div>
+          <div class="row" style="border:none;padding-top:0"><input type="range" id="bgmVolRange" min="0" max="100" step="5" value="35" style="width:100%"></div>
+          <div class="row" style="border:none;justify-content:space-between;align-items:center"><div class="k">试听背景音乐<small>循环播放 · 可随时停止</small></div><button id="bgmTest" style="background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:7px 14px;font-size:12px;cursor:pointer;min-width:78px">▶ 试听</button></div>
+        </div>
+        <div class="card">
+          <h3>提醒</h3>
+          <div class="row"><div class="k">定时提醒<small>网页版仅在页面打开时有效</small></div><label class="toggle"><input type="checkbox" id="remindOn"><span class="sl"></span></label></div>
+          <div class="row"><div class="k">提醒时间</div><div class="times">
+            <input type="time" id="time0" value="08:00"><input type="time" id="time1" value="12:30"><input type="time" id="time2" value="21:00">
+          </div></div>
+          <div class="row" style="border:none"><div class="k">隐蔽通知文案<small>默认不含敏感字样</small></div></div>
+          <input type="text" id="notifyText" value="该活动一下了" style="width:100%;max-width:none">
+        </div>
+        <div class="card">
+          <h3>隐蔽模式</h3>
+          <div class="row"><div class="k">伪装标题<small>界面顶部显示为普通工具</small></div><label class="toggle"><input type="checkbox" id="stealthOn"><span class="sl"></span></label></div>
+        </div>
+        <div class="card">
+          <h3>关卡自定义<small style="font-weight:400;color:var(--muted);font-size:11px;margin-left:8px">节拍时长随 BPM 自动换算</small></h3>
+          <div class="row"><div class="k">01 慢收<small>长条 · 拍数 ≥ 2 为按住条</small></div><div class="v"><input type="number" class="cnum" id="rep0" min="1" max="60"> 次<input type="number" class="cnum" id="beat0" min="1" max="6"> 拍</div></div>
+          <div class="row"><div class="k">02 快提<small>1 拍 = 短条，快速一收一放</small></div><div class="v"><input type="number" class="cnum" id="rep1" min="1" max="60"> 次<input type="number" class="cnum" id="beat1" min="1" max="6"> 拍</div></div>
+          <div class="row"><div class="k">03 保持<small>长条 · 收紧保持到尾端</small></div><div class="v"><input type="number" class="cnum" id="rep2" min="1" max="60"> 次<input type="number" class="cnum" id="beat2" min="1" max="6"> 拍</div></div>
+          <div class="row"><div class="k">长条段间隔<small>慢收/保持：动作之间停顿几拍，形成节奏</small></div><div class="v"><input type="number" class="cnum" id="gapNum" min="0" max="4"> 拍</div></div>
+          <div class="row" style="border:none;justify-content:space-between;align-items:center">
+            <div class="k" id="planSummary">共 50 次 · 约 1 分钟</div>
+            <button id="planReset" style="background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:7px 14px;font-size:12px;cursor:pointer">恢复默认</button>
+          </div>
+        </div>
+        <div class="disclaimer">说明：这是可离线使用的 PWA 原型，打卡数据全部保存在本机浏览器，不上传、无账号。真正的后台定时提醒与后台音频，需要按设计方案打包为原生安卓 App（AlarmManager / 前台服务）后实现。</div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab active" id="tabHome"><span class="ic">⌂</span>首页</button>
+    <button class="fab" id="fabStart">开始</button>
+    <button class="tab" id="tabSet"><span class="ic">⚙</span>设置</button>
+  </nav>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var KEY = "pelvic_rhythm_v1";
+  var PLAN = {
+    planId: "custom", name: "自定义方案",
+    levels: [
+      { name:"慢收", color:"#22d3ee", cue:"缓慢收紧 · 顺畅呼吸" },
+      { name:"快提", color:"#a78bfa", cue:"每拍干脆一收一放 · 自然放松" },
+      { name:"保持", color:"#fb923c", cue:"向上收紧 · 保持住，尾端呼气放松" }
+    ]
+  };
+  var DEF = { bpm:75, volume:0.7, soundOn:true, tone:"crisp", bgmOn:true, bgmVol:0.35, bgmStyle:0, notifyText:"该活动一下了", stealth:false, remindOn:false, times:["08:00","12:30","21:00"], reps:[15,25,10], beats:[2,1,2], gap:1, v:3 };
+  var data = load();
+  function clampInt(v,lo,hi,def){ v=parseInt(v,10); return isFinite(v)?Math.max(lo,Math.min(hi,v)):def; }
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      var o = raw ? JSON.parse(raw) : {};
+      var s = Object.assign({}, DEF, o.settings || {});
+      // 一次性迁移：老版默认 bpm=100 提到更舒缓的 75，只迁一次，之后尊重用户自调
+      if(s.v!==3){ if(s.bpm===100) s.bpm=DEF.bpm; s.v=3; }
+      s.reps = Array.isArray(s.reps)?s.reps.slice():DEF.reps.slice();
+      s.beats = Array.isArray(s.beats)?s.beats.slice():DEF.beats.slice();
+      for(var i=0;i<3;i++){
+        s.reps[i]=clampInt(s.reps[i],1,60,DEF.reps[i]);
+        s.beats[i]=clampInt(s.beats[i],1,6,DEF.beats[i]);
+      }
+      s.gap=clampInt(s.gap,0,4,DEF.gap);
+      return { checkins: o.checkins || {}, settings: s };
+    }catch(e){ return { checkins:{}, settings:Object.assign({},DEF,{reps:DEF.reps.slice(),beats:DEF.beats.slice()}) }; }
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(e){} }
+  function dayKey(d){
+    var y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,"0"), day=String(d.getDate()).padStart(2,"0");
+    return y+"-"+m+"-"+day;
+  }
+  function streak(){
+    var d=new Date(), n=0;
+    if(!data.checkins[dayKey(d)]) d.setDate(d.getDate()-1);
+    while(data.checkins[dayKey(d)]){ n++; d.setDate(d.getDate()-1); }
+    return n;
+  }
+  function todayCount(){ return data.checkins[dayKey(new Date())] || 0; }
+
+  /* ---------- Views ---------- */
+  function show(name){
+    if(cdState && name!=="train") cancelCountdown();
+    if(name!=="done") fwStop();
+    if(name!=="settings" && typeof stopBgmPreview==="function"){ try{ stopBgmPreview(); }catch(e){} }
+    var views=document.querySelectorAll(".view");
+    for(var i=0;i<views.length;i++) views[i].classList.remove("active");
+    $("view-"+name).classList.add("active");
+    $("tabHome").classList.toggle("active", name==="home");
+    $("tabSet").classList.toggle("active", name==="settings");
+    if(name==="home") renderHome();
+    if(name==="settings") applySettingsToUI();
+  }
+
+  function renderHome(){
+    $("sToday").textContent = todayCount();
+    $("sStreak").textContent = streak();
+    $("streakTop").textContent = streak();
+    var s=data.settings;
+    for(var i=0;i<3;i++) $("homeLv"+i).textContent=s.reps[i]+" 次 · "+s.beats[i]+" 拍";
+    var sec=planSeconds();
+    $("heroMeta").textContent="工位隐蔽 · "+totalReps()+" 次 · 约 "+(Math.round(sec/60)||1)+" 分钟。程序合成鼓点配合发光节奏条，全程不碰屏幕——把枯燥读秒，变成有节奏感的每日打卡。";
+    var cal=$("cal"); cal.textContent="";
+    var today=new Date();
+    for(var i=13;i>=0;i--){
+      var d=new Date(today); d.setDate(today.getDate()-i);
+      var k=dayKey(d), cell=document.createElement("div");
+      cell.className="day"+(data.checkins[k]?" done":"")+(i===0?" today":"");
+      cell.textContent=String(d.getDate());
+      cell.title=k+(data.checkins[k]?(" · "+data.checkins[k]+" 次"):"");
+      cal.appendChild(cell);
+    }
+  }
+
+  /* ---------- Settings ---------- */
+  function applySettingsToUI(){
+    var s=data.settings;
+    $("bpmRange").value=s.bpm; $("bpmVal").textContent=s.bpm;
+    $("volRange").value=Math.round(s.volume*100); $("volVal").textContent=Math.round(s.volume*100)+"%";
+    $("soundOn").checked = s.soundOn!==false;
+    $("toneSel").value = s.tone||"crisp";
+    $("bgmOn").checked = s.bgmOn!==false;
+    $("bgmStyle").value = String(s.bgmStyle||0);
+    $("bgmVolRange").value=Math.round((s.bgmVol===undefined?0.35:s.bgmVol)*100); $("bgmVolVal").textContent=$("bgmVolRange").value+"%";
+    $("remindOn").checked=s.remindOn;
+    $("stealthOn").checked=s.stealth;
+    $("notifyText").value=s.notifyText;
+    for(var i=0;i<3;i++){ $("time"+i).value=s.times[i]; $("rep"+i).value=s.reps[i]; $("beat"+i).value=s.beats[i]; }
+    $("gapNum").value=s.gap;
+    updatePlanSummary();
+    applyBrand();
+  }
+  function totalReps(){ var s=data.settings,n=0; for(var i=0;i<3;i++) n+=s.reps[i]; return n; }
+  function planSeconds(){
+    var s=data.settings, spb=60/s.bpm, beats=8; // 4 预备 + 关间过渡
+    for(var i=0;i<3;i++){
+      if(i>0) beats+=2;
+      beats+=s.reps[i]*s.beats[i];
+      if(s.beats[i]>1) beats+=Math.max(0,s.reps[i]-1)*s.gap; // 长条段动作间停顿拍
+    }
+    return Math.round(beats*spb);
+  }
+  function updatePlanSummary(){
+    var sec=planSeconds(), m=Math.floor(sec/60);
+    $("planSummary").textContent="共 "+totalReps()+" 次 · 约 "+m+" 分 "+(sec%60)+" 秒";
+  }
+  function applyBrand(){ $("brandName").textContent = data.settings.stealth ? "专注计时器" : "提肛节奏训练"; }
+  $("bpmRange").addEventListener("input",function(){ data.settings.bpm=+this.value; $("bpmVal").textContent=this.value; save(); });
+  $("volRange").addEventListener("input",function(){ data.settings.volume=(+this.value)/100; $("volVal").textContent=this.value+"%"; save(); });
+  $("soundOn").addEventListener("change",function(){ data.settings.soundOn=this.checked; save(); });
+  $("toneSel").addEventListener("change",function(){ data.settings.tone=this.value; save(); });
+  $("soundTest").addEventListener("click",function(){
+    var c=ensureAudio(); if(!c) return;
+    var t=c.currentTime+0.02;
+    playHit("pulse",1,true,t);
+    playHit("contract",0,true,t+0.34);
+    playHit("release",2,false,t+0.62);
+  });
+  $("bgmOn").addEventListener("change",function(){ data.settings.bgmOn=this.checked; save(); });
+  $("bgmStyle").addEventListener("change",function(){ data.settings.bgmStyle=+this.value; save(); });
+  $("bgmVolRange").addEventListener("input",function(){ data.settings.bgmVol=(+this.value)/100; $("bgmVolVal").textContent=this.value+"%"; if(bgmPrev&&bgmPrev.gain){try{bgmPrev.gain.gain.value=data.settings.bgmVol;}catch(e){}} save(); });
+  $("bgmTest").addEventListener("click",function(){ toggleBgmPreview(this); });
+  $("stealthOn").addEventListener("change",function(){ data.settings.stealth=this.checked; save(); applyBrand(); });
+  $("notifyText").addEventListener("change",function(){ data.settings.notifyText=this.value||DEF.notifyText; save(); });
+  for(var i=0;i<3;i++){ (function(idx){
+    $("time"+idx).addEventListener("change",function(){ data.settings.times[idx]=this.value; save(); });
+    $("rep"+idx).addEventListener("change",function(){ data.settings.reps[idx]=clampInt(this.value,1,60,DEF.reps[idx]); this.value=data.settings.reps[idx]; save(); updatePlanSummary(); });
+    $("beat"+idx).addEventListener("change",function(){ data.settings.beats[idx]=clampInt(this.value,1,6,DEF.beats[idx]); this.value=data.settings.beats[idx]; save(); updatePlanSummary(); });
+  })(i); }
+  $("gapNum").addEventListener("change",function(){ data.settings.gap=clampInt(this.value,0,4,DEF.gap); this.value=data.settings.gap; save(); updatePlanSummary(); });
+  $("planReset").addEventListener("click",function(){
+    data.settings.reps=DEF.reps.slice(); data.settings.beats=DEF.beats.slice(); data.settings.gap=DEF.gap; save(); applySettingsToUI();
+  });
+  $("remindOn").addEventListener("change",function(){
+    var on=this.checked;
+    if(on && "Notification" in window && Notification.permission==="default"){ Notification.requestPermission(); }
+    data.settings.remindOn=on; save();
+  });
+
+  /* ---------- Countdown 3s (居中圆形动效) ---------- */
+  var cdState=null;
+  function cancelCountdown(){
+    if(cdState){ try{ cancelAnimationFrame(cdState.raf); }catch(e){} cdState=null; }
+    var ov=document.getElementById("cdOverlay"); if(ov) ov.classList.remove("on");
+  }
+  function startCountdown(done){
+    var ov=document.getElementById("cdOverlay"), numEl=document.getElementById("cdNum"), prog=document.getElementById("cdProg");
+    if(!ov||!numEl||!prog){ done(); return; }
+    cancelCountdown(); ov.classList.add("on");
+    show("train");
+    // 用户手势内唤醒音频
+    ensureAudio();
+    var C=2*Math.PI*86, t0=wallNow(), lastNum=0;
+    cdState={raf:0};
+    function step(){
+      if(!cdState) return;
+      var e=wallNow()-t0, left=3-e;
+      if(left<=0){
+        prog.style.strokeDashoffset=C; numEl.textContent="GO";
+        numEl.classList.remove("pop"); void numEl.offsetWidth; numEl.classList.add("pop");
+        try{ playHit("transition",0,true); }catch(e2){}
+        var o=document.getElementById("cdOverlay"); if(o) o.classList.remove("on");
+        cdState=null; setTimeout(done,320); return;
+      }
+      var num=Math.ceil(left);
+      prog.style.strokeDashoffset=(C*(1-left/3)).toFixed(2);
+      if(num!==lastNum){
+        lastNum=num; numEl.textContent=String(num);
+        numEl.classList.remove("pop"); void numEl.offsetWidth; numEl.classList.add("pop");
+        try{ playHit("prep",0,false); }catch(e2){}
+      }
+      cdState.raf=requestAnimationFrame(step);
+    }
+    step();
+  }
+  /* ---------- FX: 命中粒子 + 扩散波纹（绘制在轨道 fx canvas） ---------- */
+  var fxParts=[], fxRings=[], fxDpr=1;
+  function fxInit(){
+    var cv=document.getElementById("fx"); if(!cv) return;
+    fxDpr=Math.min(window.devicePixelRatio||1,2);
+    var r=cv.getBoundingClientRect();
+    cv.width=Math.max(1,Math.round(r.width*fxDpr)); cv.height=Math.max(1,Math.round(r.height*fxDpr));
+  }
+  function fxBurst(x,y,color,big){
+    var pal=[color,"#ffffff","#fde047","#f472b6","#a78bfa","#22d3ee","#34d399","#fb7185"];
+    var n=big?46:24; // 粒子更多
+    for(var i=0;i<n;i++){
+      var a=Math.PI*2*i/n+Math.random()*0.55, sp=(big?3.4:2.3)*(0.4+Math.random())*fxDpr;
+      fxParts.push({x:x,y:y,px:x,py:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-0.6*fxDpr,
+        life:1,dec:0.014+Math.random()*0.016,r:(1.3+Math.random()*3.1)*fxDpr,
+        col:pal[(Math.random()*pal.length)|0],star:(Math.random()<0.28)});
+    }
+    // 多层扩散波纹
+    fxRings.push({x:x,y:y,r:6*fxDpr,life:1,col:color,w:2.6});
+    fxRings.push({x:x,y:y,r:2*fxDpr,life:1,col:"#ffffff",w:1.6});
+    if(big) fxRings.push({x:x,y:y,r:10*fxDpr,life:1,col:"#fde047",w:1.8});
+  }
+  function fxDraw(){
+    var cv=document.getElementById("fx"); if(!cv) return;
+    var r=cv.getBoundingClientRect(), wantW=Math.max(1,Math.round(r.width*fxDpr)), wantH=Math.max(1,Math.round(r.height*fxDpr));
+    if(cv.width!==wantW||cv.height!==wantH){ cv.width=wantW; cv.height=wantH; }
+    var ctx=cv.getContext("2d"), W=cv.width,H=cv.height;
+    ctx.clearRect(0,0,W,H);
+    ctx.lineCap="round";
+    for(var i=fxRings.length-1;i>=0;i--){
+      var g=fxRings[i]; g.r+=3.6*fxDpr; g.life-=0.038;
+      if(g.life<=0){ fxRings.splice(i,1); continue; }
+      ctx.globalAlpha=g.life*0.85; ctx.strokeStyle=g.col; ctx.lineWidth=(g.w||2.2)*fxDpr;
+      ctx.shadowBlur=12*fxDpr; ctx.shadowColor=g.col;
+      ctx.beginPath(); ctx.arc(g.x,g.y,g.r,0,Math.PI*2); ctx.stroke();
+    }
+    ctx.shadowBlur=0;
+    for(var j=fxParts.length-1;j>=0;j--){
+      var p=fxParts[j]; p.px=p.x; p.py=p.y;
+      p.x+=p.vx; p.y+=p.vy; p.vy+=0.075*fxDpr; p.vx*=0.985; p.life-=p.dec;
+      if(p.life<=0){ fxParts.splice(j,1); continue; }
+      var al=Math.max(0,p.life);
+      // 拖尾
+      ctx.globalAlpha=al*0.5; ctx.strokeStyle=p.col; ctx.lineWidth=Math.max(1,p.r*0.8);
+      ctx.beginPath(); ctx.moveTo(p.px,p.py); ctx.lineTo(p.x,p.y); ctx.stroke();
+      ctx.globalAlpha=al; ctx.fillStyle=p.col; ctx.shadowBlur=10*fxDpr; ctx.shadowColor=p.col;
+      if(p.star){
+        // 四角星芒
+        var R=p.r*2.4, r2=p.r*0.5;
+        ctx.beginPath();
+        for(var k=0;k<8;k++){
+          var ang=k*Math.PI/4, rad=(k%2===0)?R:r2;
+          var xx=p.x+Math.cos(ang)*rad, yy=p.y+Math.sin(ang)*rad;
+          if(k===0) ctx.moveTo(xx,yy); else ctx.lineTo(xx,yy);
+        }
+        ctx.closePath(); ctx.fill();
+      }else{
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+      }
+    }
+    ctx.shadowBlur=0; ctx.globalAlpha=1;
+  }
+
+  /* ---------- Audio engine (实时打击声，与滑块命中同步) ---------- */
+  var actx=null, session=null, noiseBuf=null;
+  function ensureAudio(){
+    try{
+      if(!actx){
+        var AC=window.AudioContext||window.webkitAudioContext;
+        if(!AC) return null;
+        actx=new AC();
+      }
+      if(actx.state==="suspended" && actx.resume) actx.resume();
+      return actx;
+    }catch(e){ return null; }
+  }
+  function getNoise(c){
+    if(noiseBuf) return noiseBuf;
+    try{
+      var len=Math.floor(c.sampleRate*0.06);
+      noiseBuf=c.createBuffer(1,len,c.sampleRate);
+      var d=noiseBuf.getChannelData(0);
+      for(var i=0;i<len;i++){ d[i]=(Math.random()*2-1)*(1-i/len); }
+    }catch(e){ noiseBuf=null; }
+    return noiseBuf;
+  }
+  // 音游式干脆打击声：噪声 attack(咔) + 带下滑的短音调(哒/咚)，命中瞬间即时发声
+  function playHit(kind, level, strong, when){
+    if(data.settings.soundOn===false) return;
+    var c=ensureAudio(); if(!c) return;
+    var t=(typeof when==="number")?when:c.currentTime;
+    var tone=data.settings.tone||"crisp";
+    var P;
+    if(tone==="soft") P={f:[440,523,349], td:.10, nd:.012, cut:2200, gain:.5};
+    else if(tone==="drum") P={f:[160,120,96], td:.14, nd:.030, cut:900, gain:1.0};
+    else P={f:[740,1046,620], td:.060, nd:.018, cut:5200, gain:.85}; // crisp 清脆
+    var base=P.f[(level||0)%3] || P.f[0];
+    if(kind==="prep") base=P.f[0]*0.82;
+    else if(kind==="transition") base=P.f[1]*1.15;
+    else if(kind==="release") base=P.f[2]*0.9;
+    var amp=(strong?1:0.7)*P.gain*data.settings.volume;
+    if(amp<=0.001) return;
+    // 1) 噪声 attack —— 干脆的"咔"
+    try{
+      var nb=getNoise(c);
+      if(nb){
+        var ns=c.createBufferSource(); ns.buffer=nb;
+        var hp=c.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=P.cut*0.35;
+        var lp=c.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=P.cut;
+        var ng=c.createGain();
+        ng.gain.setValueAtTime(Math.max(amp*0.55,0.0002),t);
+        ng.gain.exponentialRampToValueAtTime(0.0001,t+P.nd);
+        ns.connect(hp); hp.connect(lp); lp.connect(ng); ng.connect(c.destination);
+        ns.start(t); ns.stop(t+P.nd+0.01);
+      }
+    }catch(e){}
+    // 2) 音调 body —— 频率快速下滑，给出音高与打击感
+    try{
+      var osc=c.createOscillator(), g=c.createGain();
+      osc.type=(tone==="drum")?"sine":(tone==="soft"?"sine":"triangle");
+      osc.frequency.setValueAtTime(base*1.18,t);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(40,base*0.72),t+P.td);
+      g.gain.setValueAtTime(Math.max(amp,0.001),t);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+P.td);
+      osc.connect(g); g.connect(c.destination);
+      osc.start(t); osc.stop(t+P.td+0.01);
+    }catch(e){}
+  }
+  /* ---------- BGM: 合成和弦铺底，与节拍共用 BPM 实时逐拍触发 ---------- */
+  // 4 种风格的和弦进行（每小节4拍，4小节循环），频率单位 Hz
+  var BGM_PRESETS=[
+    { name:"晨光 · 舒缓", chords:[[261.63,329.63,392.00],[196.00,246.94,392.00],[220.00,261.63,329.63],[174.61,220.00,261.63]], bass:[130.81,98.00,110.00,87.31], padType:"triangle", padVol:0.09, pad2Vol:0.05, arpVol:0.045, arpMul:2 },
+    { name:"霓虹 · 律动", chords:[[261.63,311.13,392.00],[233.08,293.66,349.23],[207.65,261.63,311.13],[174.61,220.00,261.63]], bass:[130.81,116.54,103.83,87.31], padType:"sawtooth", padVol:0.045, pad2Vol:0.03, arpVol:0.075, arpMul:4 },
+    { name:"森林 · 空灵", chords:[[220.00,329.63,440.00],[196.00,293.66,392.00],[174.61,261.63,349.23],[164.81,246.94,329.63]], bass:[110.00,98.00,87.31,82.41], padType:"sine", padVol:0.11, pad2Vol:0.06, arpVol:0.05, arpMul:4 },
+    { name:"星际 · 宽广", chords:[[261.63,329.63,493.88],[220.00,261.63,440.00],[196.00,246.94,392.00],[174.61,220.00,349.23]], bass:[130.81,110.00,98.00,87.31], padType:"triangle", padVol:0.10, pad2Vol:0.07, arpVol:0.035, arpMul:2 }
+  ];
+  function bgmPreset(){ var i=data.settings.bgmStyle||0; return BGM_PRESETS[i]||BGM_PRESETS[0]; }
+  function bgmTone(c, mg, when, freq, dur, vol, type, detune){
+    try{
+      var o=c.createOscillator(), g=c.createGain();
+      o.type=type||"sine"; o.frequency.setValueAtTime(freq,when);
+      if(detune) o.detune.setValueAtTime(detune,when);
+      g.gain.setValueAtTime(0.0001,when);
+      g.gain.linearRampToValueAtTime(Math.max(vol,0.0002),when+Math.min(0.12,dur*0.25));
+      g.gain.setValueAtTime(Math.max(vol,0.0002),when+dur*0.6);
+      g.gain.exponentialRampToValueAtTime(0.0001,when+dur);
+      o.connect(g); g.connect(mg);
+      o.start(when); o.stop(when+dur+0.02);
+    }catch(e){}
+  }
+  // 实时调度一小节中的某一拍：pad 和弦(每小节首拍) + 低音 + 轻琶音
+  function scheduleBgmBeat(c, mg, when, beatIdx, spb){
+    var P=bgmPreset();
+    var bar=Math.floor(beatIdx/4)%P.chords.length, pos=((beatIdx%4)+4)%4;
+    var chord=P.chords[bar], bass=P.bass[bar];
+    if(pos===0){
+      // 和弦铺底：持续一整小节，主音色 + 轻微失谐叠加
+      for(var i=0;i<chord.length;i++){
+        bgmTone(c,mg,when,chord[i],spb*3.9,P.padVol,P.padType,-4);
+        bgmTone(c,mg,when,chord[i],spb*3.9,P.pad2Vol,"sine",5);
+      }
+    }
+    // 低音：每拍轻点根音，第1/3拍更实
+    bgmTone(c,mg,when,bass,(pos%2===0?0.9:0.5)*spb, pos%2===0?0.16:0.09, "sine");
+    // 轻琶音：点缀和弦音，营造律动
+    var arp=chord[pos%chord.length]*P.arpMul;
+    bgmTone(c,mg,when,arp,spb*0.55,P.arpVol,"sine");
+  }
+  var bgmBus=null, bgmNextBeat=-1;
+  // 背景音乐试听：循环播放，可随时停止
+  var bgmPrev=null, bgmPrevTimer=null, bgmPrevBeat=0;
+  function stopBgmPreview(){
+    if(bgmPrevTimer){ clearInterval(bgmPrevTimer); bgmPrevTimer=null; }
+    if(bgmPrev && bgmPrev.gain && bgmPrev._ctx){
+      try{ var n=bgmPrev._ctx.currentTime; bgmPrev.gain.cancelScheduledValues(n); bgmPrev.gain.setValueAtTime(bgmPrev.gain.value,n); bgmPrev.gain.linearRampToValueAtTime(0.0001,n+0.15); }catch(e){}
+    }
+    bgmPrev=null;
+    var btn=document.getElementById("bgmTest"); if(btn){ btn.textContent="▶ 试听"; btn.style.color="var(--text)"; }
+  }
+  function toggleBgmPreview(btn){
+    if(bgmPrev){ stopBgmPreview(); return; }
+    var c=ensureAudio(); if(!c) return;
+    var mg=c.createGain(); mg.gain.value=(data.settings.bgmVol===undefined?0.35:data.settings.bgmVol); mg.connect(c.destination);
+    bgmPrev=mg; bgmPrev._ctx=c; bgmPrevBeat=0;
+    btn.textContent="⏹ 停止"; btn.style.color="var(--accent3)";
+    var spb=60/data.settings.bpm;
+    var tick=function(){ if(!bgmPrev){return;} scheduleBgmBeat(c,mg,c.currentTime+0.02,bgmPrevBeat,spb); bgmPrevBeat++; };
+    tick(); bgmPrevTimer=setInterval(tick, spb*1000);
+  }
+  function ensureBgmBus(c){
+    if(!bgmBus || bgmBus._ctx!==c){
+      bgmBus=c.createGain(); bgmBus._ctx=c;
+      bgmBus.connect(c.destination);
+    }
+    var v=data.settings.bgmVol===undefined?0.35:data.settings.bgmVol;
+    try{ bgmBus.gain.cancelScheduledValues(c.currentTime); }catch(e){}
+    bgmBus.gain.value=v;
+    return bgmBus;
+  }
+  function buildTimeline(bpm){
+    var spb=60/bpm, beats=[], notes=[], t=0.25, bc=0;
+    function pushBeat(o){ o.time=t; o.down=(bc%4===0); beats.push(o); bc++; t+=spb; }
+    for(var p=4;p>=1;p--){ pushBeat({kind:"prep",prep:p,action:null,level:0}); }
+    var g=0, reps=data.settings.reps, bpb=data.settings.beats, gap=data.settings.gap;
+    for(var li=0;li<PLAN.levels.length;li++){
+      var lv=PLAN.levels[li], nReps=reps[li], nBeats=bpb[li];
+      if(li>0){ pushBeat({kind:"transition",action:null,level:li}); pushBeat({kind:"transition",action:null,level:li}); }
+      for(var r=0;r<nReps;r++){
+        g++;
+        var repStart=t, isShort=(nBeats===1);
+        // 音游音符：头部下落，长条=慢收/保持（收紧保持期），短条=快提（一拍一收一放）
+        notes.push({ time:repStart, dur:nBeats*spb, short:isShort, level:li, rep:g, color:lv.color, cue:lv.cue, name:lv.name, hit:false, el:null });
+        for(var b=0;b<nBeats;b++){
+          var action = isShort ? "pulse" : (b%2===0?"contract":"release");
+          pushBeat({kind:"train",action:action,level:li,rep:g});
+        }
+        // 长条段：每个动作后插入间隔拍（静音停顿），形成"收紧—放松—停顿—再收紧"的节奏；快提段不插入
+        if(!isShort && gap>0){ for(var q=0;q<gap;q++) pushBeat({kind:"rest",action:null,level:li,rep:g}); }
+      }
+    }
+    return {beats:beats, notes:notes, spb:spb, endTime:t, total:g};
+  }
+  function ease(t){ t=Math.max(0,Math.min(1,t)); return t*t*(3-2*t); }
+  function contraction(beat,phase){
+    if(beat.kind!=="train") return 0;
+    if(beat.action==="contract"){ return phase<.6 ? ease(phase/.6) : 1; }
+    if(beat.action==="release"){ return 1-ease(phase); }
+    if(beat.action==="pulse"){ return Math.sin(phase*Math.PI); }
+    return 0;
+  }
+  function wallNow(){ return (window.performance && performance.now) ? performance.now()/1000 : Date.now()/1000; }
+  // 下落模型：每个音符只在命中前短暂出现、逐个下落，命中即在判定线爆裂消失，不穿过
+  var HIT_ANIM=0.26; // 命中消失动画时长（秒），与 CSS noteHit 一致
+  function startTraining(){
+    if((session && session.running) || cdState) return;
+    startCountdown(function(){ startNow(); });
+  }
+  function startNow(){
+    var tl=buildTimeline(data.settings.bpm);
+    var wBase=wallNow();
+    session={running:true,wBase:wBase,beats:tl.beats,notes:tl.notes,spb:tl.spb,endTime:tl.endTime,total:tl.total,raf:0,sfxIdx:0,bgmIdx:0,paused:false,pauseAt:0};
+    var po0=document.getElementById("pauseOverlay"); if(po0) po0.classList.remove("on");
+    var pb0=document.getElementById("pauseBtn"); if(pb0) pb0.textContent="⏸ 暂停";
+    $("tProgress").style.width="0%";
+    $("tCount").textContent="0";
+    $("tTotal").textContent=tl.total;
+    // 创建音符 DOM（一次建好，逐帧只改样式，避免重复 innerHTML）
+    var layer=$("notes"); layer.textContent="";
+    for(var n=0;n<tl.notes.length;n++){
+      var note=tl.notes[n], el=document.createElement("div");
+      el.className="note "+(note.short?"short":"long");
+      var seqHue=(note.rep%8)*13 - 45; // 同一关联音符色相渐移，形成彩色序列
+      var noteCol="hsl("+((note.level*24+seqHue+360)%360)+",92%,60%)";
+      note.dynColor=noteCol;
+      el.style.setProperty("--nc",noteCol);
+      el.style.display="none";
+      layer.appendChild(el); note.el=el; note.sounded=false; note.released=false;
+    }
+    // 重置节拍点
+    var dots=$("beats").children;
+    for(var d=0;d<dots.length;d++) dots[d].classList.remove("on");
+    fxParts=[]; fxRings=[]; fxInit();
+    var ac=ensureAudio();
+    if(ac && data.settings.bgmOn!==false){ try{ ensureBgmBus(ac); bgmNextBeat=0; }catch(e){} }
+    else bgmNextBeat=-1;
+    session.raf=requestAnimationFrame(frame);
+  }
+  function frame(){
+    if(!session||!session.running) return;
+    var s=session;
+    // 暂停冻结：paused 时用 pauseAt 锁定时间轴；继续时补偿 wBase，保证无缝续接
+    var now=s.paused ? (s.pauseAt-s.wBase) : (wallNow()-s.wBase);
+    var laneH=$("lane").clientHeight || 260;
+    var judgeY=laneH*0.80;
+    var notes=s.notes, active=null, nextN=null, lastDone=null;
+    var FALL=1.15; // 音符从顶部落到判定线的下落时长（秒），越大下落越慢
+    var speed=judgeY/FALL;
+    var FILL=0.62; // 视觉块长占音符间距的比例，留 38% 间隙，条与条明显分开
+    // 逐音符：固定节奏下落；短条命中即爆裂淡出，长条命中后进入按住态，条身被判定线消耗到尾端才释放
+    for(var i=0;i<notes.length;i++){
+      var nt=notes[i], el=nt.el;
+      var block=nt.dur*speed*FILL;                  // 长条块长 = 持续时间×速度×填充比，块与块之间留空
+      var fall=nt.short?0.85:FALL;
+      var start=nt.time-fall;
+      if(now<start){ el.style.display="none"; el.classList.remove("hit","holding"); continue; }
+      if(nt.short){
+        // 短条（一拍快提）：命中即爆裂消失
+        var bh=Math.max(12,judgeY*0.10);
+        if(now<nt.time){
+          el.classList.remove("hit","holding");
+          var p=(now-start)/fall;
+          el.style.display="block";
+          el.style.top=Math.round(judgeY*p-bh/2)+"px";
+          el.style.height=Math.round(bh)+"px";
+        }else if(now<nt.time+HIT_ANIM){
+          el.style.display="block";
+          el.style.top=Math.round(judgeY-bh/2)+"px";
+          el.style.height=Math.round(bh)+"px";
+          if(!el.classList.contains("hit")) el.classList.add("hit");
+        }else{ el.style.display="none"; el.classList.remove("hit","holding"); }
+      }else{
+        // 长条（慢收/保持）：头部到判定线后按住，条身自下而上被消耗，尾端到达判定线才释放
+        if(now<nt.time){
+          el.classList.remove("hit","holding");
+          var p2=(now-start)/FALL;
+          el.style.display="block";
+          el.style.top=Math.round(judgeY*p2-block)+"px"; // 尾巴在上，头部(judgeY)在下
+          el.style.height=Math.round(block)+"px";
+        }else if(now<nt.time+nt.dur){
+          // 按住中：头部锁定判定线，剩余高度随时间线性缩短到 0
+          el.classList.remove("hit");
+          if(!el.classList.contains("holding")) el.classList.add("holding");
+          var remain=Math.max(0,nt.time+nt.dur-now);
+          var remainH=remain/nt.dur*block; // 按新块长比例消耗，起点即 block，终点 0
+          el.style.display="block";
+          el.style.top=Math.round(judgeY-remainH)+"px";
+          el.style.height=Math.round(remainH)+"px";
+        }else{
+          // 释放：尾端到达判定线，爆裂淡出后隐藏
+          if(now<nt.time+nt.dur+HIT_ANIM){
+            el.style.display="block";
+            el.style.top=Math.round(judgeY-6)+"px";
+            el.style.height="6px";
+            if(!el.classList.contains("hit")) el.classList.add("hit");
+          }else{ el.style.display="none"; }
+          el.classList.remove("holding");
+        }
+      }
+      // 声音：滑块到判定线的同一帧触发，严格对应；长条尾端另有释放音
+      var laneW=$("lane").clientWidth||260;
+      if(now>=nt.time && !nt.sounded){ playHit(nt.short?"pulse":"contract", nt.level, (nt.rep-1)%4===0); fxBurst(laneW/2*fxDpr, judgeY*fxDpr, nt.dynColor||nt.color, !nt.short); nt.sounded=true; }
+      if(!nt.short && now>=nt.time+nt.dur && !nt.released){ playHit("release", nt.level, false); fxBurst(laneW/2*fxDpr, judgeY*fxDpr, nt.dynColor||nt.color, false); nt.released=true; }
+      if(now>=nt.time && now<nt.time+nt.dur && !active) active=nt;
+      if(!nextN && nt.time>now) nextN=nt;
+      if(now>=nt.time+nt.dur && (!lastDone || nt.time>lastDone.time)) lastDone=nt; // 最近完成的音符
+    }
+    // 预备拍 / 关卡切换：实时短提示音
+    while(!s.paused && s.sfxIdx<s.beats.length && s.beats[s.sfxIdx].time<=now){
+      var eb=s.beats[s.sfxIdx];
+      if((eb.kind==="prep"||eb.kind==="transition") && eb.time>=now-0.2) playHit(eb.kind, 0, eb.kind==="transition");
+      s.sfxIdx++;
+    }
+    // 段内停顿：上一个完成的是长条、同关还有下一个音符，且当前不在任何动作中
+    var inGap = !active && lastDone && !lastDone.short && nextN && nextN.level===lastDone.level && data.settings.gap>0;
+    // 判定线：短条命中瞬间闪光；长条按住期间持续高亮（hold）
+    var judgeOn=false, holdOn=false, k=0, phase=0;
+    if(active){
+      phase=Math.max(0,Math.min(1,(now-active.time)/active.dur));
+      k=active.short ? Math.sin(phase*Math.PI) : (phase<0.15?ease(phase/0.15):(phase>0.85?1-ease((phase-0.85)/0.15):1)); // 长条：收紧→保持→尾端放松
+      if(active.short) judgeOn = phase<0.35;
+      else holdOn = true;
+    }
+    $("judge").classList.toggle("hit",judgeOn);
+    $("judge").classList.toggle("hold",holdOn);
+    // 节拍点：按 4 拍循环点亮
+    var beatIdx=Math.floor((now-0.25)/s.spb);
+    var dots=$("beats").children;
+    for(var d=0;d<dots.length;d++) dots[d].classList.toggle("on", d===((beatIdx%4+4)%4));
+    // 背景音乐：与节拍共用 beatIdx，实时逐拍触发；落后太多则跳到最近2拍，避免堆积
+    if(!s.paused && bgmNextBeat>=0 && data.settings.bgmOn!==false){
+      var ac2=ensureAudio();
+      if(ac2){
+        var mg2=ensureBgmBus(ac2);
+        if(bgmNextBeat<beatIdx-2) bgmNextBeat=beatIdx-2;
+        while(bgmNextBeat<=beatIdx){
+          scheduleBgmBeat(ac2, mg2, ac2.currentTime+0.01, bgmNextBeat, s.spb);
+          bgmNextBeat++;
+        }
+      }
+    }
+    // 段落 / 计数 / 提示
+    var showRep=active?active.rep:(inGap?lastDone.rep:(nextN?0:s.total));
+    $("tCount").textContent=showRep;
+    $("tProgress").style.width=Math.round(showRep/s.total*100)+"%";
+    var color=active?(active.dynColor||active.color):((inGap?lastDone:nextN)?((inGap?lastDone:nextN).dynColor||(inGap?lastDone:nextN).color):"#22d3ee");
+    document.documentElement.style.setProperty("--cur",color);
+    if(active){
+      $("segBadge").textContent=levelTag(active.level)+" · "+active.name;
+      $("segHint").textContent=active.short?"短条 · 一拍一收一放":(holdOn?"按住中 · 保持收紧，尾端再放松":"长条 · 收紧保持到尾端");
+      $("cueName").textContent=active.name; $("cueName").style.color=color;
+      $("cueText").textContent=active.cue;
+    }else if(inGap){
+      $("segBadge").textContent=levelTag(lastDone.level)+" · 停顿";
+      $("segHint").textContent="间隔拍 · 放松呼吸，准备下一次";
+      $("cueName").textContent="放松"; $("cueName").style.color=color;
+      $("cueText").textContent="彻底放松，跟随下一拍";
+    }else if(nextN){
+      $("segBadge").textContent="下一关 · "+nextN.name;
+      $("segHint").textContent="跟着下落条，到判定线再做";
+      $("cueName").textContent=nextN.name; $("cueName").style.color=color;
+      $("cueText").textContent=nextN.cue;
+    }
+    updateBuddy(k,color,active);
+    fxDraw();
+    if(now>=s.endTime){ finish(); return; }
+    s.raf=requestAnimationFrame(frame);
+  }
+  function levelTag(li){ return ["01 慢收","02 快提","03 保持"][li] || "训练"; }
+  function updateBuddy(k,color,active){
+    var pg=$("pelvicGlow");
+    pg.style.transform="scale("+(1+k*0.55)+")";
+    var circles=pg.getElementsByTagName("circle");
+    for(var i=0;i<circles.length;i++){ circles[i].setAttribute("fill",color); }
+    circles[0].setAttribute("opacity",(0.12+k*0.28).toFixed(2));
+    circles[1].setAttribute("opacity",(0.55+k*0.45).toFixed(2));
+    $("actLabel").textContent = k>0.5 ? "收紧" : (active?"放松":"放松");
+    $("actLabel").style.color = color;
+    $("actSub").textContent = k>0.5 ? "盆底向上收紧" : "呼气 · 自然放松";
+  }
+  /* ---------- Pause / Resume：冻结时间轴 + 音乐淡出淡入 ---------- */
+  function pauseTraining(){
+    if(!session||!session.running||session.paused) return;
+    session.paused=true;
+    session.pauseAt=wallNow(); // 冻结当前墙钟
+    var ov=document.getElementById("pauseOverlay"); if(ov) ov.classList.add("on");
+    var pb=document.getElementById("pauseBtn"); if(pb) pb.textContent="▶ 继续";
+    // 背景音乐淡出；打击短音自然结束
+    if(bgmBus && actx){ try{
+      var n=actx.currentTime; bgmBus.gain.cancelScheduledValues(n);
+      bgmBus.gain.setValueAtTime(bgmBus.gain.value,n);
+      bgmBus.gain.linearRampToValueAtTime(0.0001,n+0.12);
+    }catch(e){} }
+  }
+  function resumeTraining(){
+    if(!session||!session.running||!session.paused) return;
+    var dt=wallNow()-session.pauseAt;
+    session.wBase+=dt;          // 补偿暂停时长，时间轴无缝续接
+    session.paused=false;
+    var ov=document.getElementById("pauseOverlay"); if(ov) ov.classList.remove("on");
+    var pb=document.getElementById("pauseBtn"); if(pb) pb.textContent="⏸ 暂停";
+    // 背景音乐淡入恢复
+    var ac=ensureAudio();
+    if(ac && bgmBus && data.settings.bgmOn!==false){ try{
+      var n=ac.currentTime; bgmBus.gain.cancelScheduledValues(n);
+      bgmBus.gain.setValueAtTime(0.0001,n);
+      bgmBus.gain.linearRampToValueAtTime(data.settings.bgmVol===undefined?0.35:data.settings.bgmVol,n+0.25);
+    }catch(e){} }
+  }
+  function togglePause(){ if(session&&session.paused) resumeTraining(); else pauseTraining(); }
+
+  function stopSession(){
+    cancelCountdown();
+    fxParts=[]; fxRings=[];
+    var cv=document.getElementById("fx"); if(cv){ try{ cv.getContext("2d").clearRect(0,0,cv.width,cv.height); }catch(e){} }
+    if(!session) return;
+    session.running=false; session.paused=false; cancelAnimationFrame(session.raf);
+    var pov=document.getElementById("pauseOverlay"); if(pov) pov.classList.remove("on");
+    var pbtn=document.getElementById("pauseBtn"); if(pbtn) pbtn.textContent="⏸ 暂停";
+    bgmNextBeat=-1;
+    // 淡出背景音乐总线，短打击声自然结束
+    if(bgmBus && actx){ try{ var n=actx.currentTime; bgmBus.gain.cancelScheduledValues(n); bgmBus.gain.setValueAtTime(bgmBus.gain.value,n); bgmBus.gain.linearRampToValueAtTime(0.0001,n+0.12); }catch(e){} }
+  }
+  function abort(){ cancelCountdown(); if(!session||!session.running) return; stopSession(); show("home"); }
+  function finish(){
+    stopSession();
+    var k=dayKey(new Date());
+    data.checkins[k]=(data.checkins[k]||0)+1; save();
+    $("dCount").textContent=todayCount(); $("dStreak").textContent=streak();
+    $("doneTitle").textContent=(session?session.total:totalReps())+" 次，完成。";
+    $("doneSlogan").textContent = "改善久坐循环 · 养护盆底核心";
+    show("done");
+    fwStart();
+  }
+
+  /* ---------- Fireworks celebration on done page ---------- */
+  var fwRAF=0, fwParts=[],fwRockets=[],fwRunning=false,fwStartT=0;
+  function fwResize(cv){ var dpr=window.devicePixelRatio||1, r=cv.getBoundingClientRect(); cv.width=Math.max(1,Math.round(r.width*dpr)); cv.height=Math.max(1,Math.round(r.height*dpr)); return dpr; }
+  function fwBurst(x,y,ctx,dpr){
+    var cols=["#22d3ee","#a78bfa","#fb923c","#f472b6","#fde047","#ffffff"];
+    var col=cols[Math.floor(Math.random()*cols.length)];
+    var n=42+Math.floor(Math.random()*26);
+    for(var i=0;i<n;i++){
+      var a=Math.PI*2*i/n + Math.random()*0.2, sp=(1.6+Math.random()*3.4)*dpr;
+      fwParts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,dec:0.008+Math.random()*0.012,col:(Math.random()<0.18?"#ffffff":col),r:(1.2+Math.random()*1.8)*dpr});
+    }
+  }
+  function fwFrame(){
+    var cv=document.getElementById("fw"); if(!cv||!fwRunning) return;
+    var ctx=cv.getContext("2d"), dpr=window.devicePixelRatio||1;
+    // 尺寸变化（旋转屏幕）时自适应
+    var r=cv.getBoundingClientRect(), wantW=Math.max(1,Math.round(r.width*dpr)), wantH=Math.max(1,Math.round(r.height*dpr));
+    if(cv.width!==wantW||cv.height!==wantH){ cv.width=wantW; cv.height=wantH; }
+    var W=cv.width,H=cv.height;
+    var t=(performance.now()-fwStartT)/1000;
+    ctx.clearRect(0,0,W,H);
+    // 发射新火箭（前 5 秒密集，之后稀疏）
+    var rate=t<5?0.28:0.7;
+    if(Math.random()<rate && fwRockets.length<4){
+      fwRockets.push({x:(0.12+Math.random()*0.76)*W, y:H+10, vy:-(6+Math.random()*3)*dpr, ty:H*(0.18+Math.random()*0.38), col:"#ffffff"});
+    }
+    // 火箭上升
+    for(var i=fwRockets.length-1;i>=0;i--){
+      var r=fwRockets[i]; r.y+=r.vy;
+      ctx.fillStyle="rgba(255,255,255,.85)"; ctx.fillRect(r.x-1.5*dpr,r.y,3*dpr,8*dpr);
+      if(r.y<=r.ty){ fwBurst(r.x,r.y,ctx,dpr); fwRockets.splice(i,1); }
+    }
+    // 粒子
+    for(var j=fwParts.length-1;j>=0;j--){
+      var p=fwParts[j]; p.x+=p.vx; p.y+=p.vy; p.vy+=0.045*dpr; p.vx*=0.99; p.life-=p.dec;
+      if(p.life<=0){ fwParts.splice(j,1); continue; }
+      ctx.globalAlpha=Math.max(0,p.life); ctx.fillStyle=p.col;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    fwRAF=requestAnimationFrame(fwFrame);
+  }
+  function fwStart(){
+    var cv=document.getElementById("fw"); if(!cv) return;
+    fwResize(cv); fwParts=[]; fwRockets=[]; fwRunning=true; fwStartT=performance.now();
+    // 开场两束
+    var W=cv.width,H=cv.height;
+    fwBurst(W*0.3,H*0.3,cv.getContext("2d"),window.devicePixelRatio||1);
+    fwBurst(W*0.7,H*0.4,cv.getContext("2d"),window.devicePixelRatio||1);
+    cancelAnimationFrame(fwRAF); fwRAF=requestAnimationFrame(fwFrame);
+  }
+  function fwStop(){
+    fwRunning=false; cancelAnimationFrame(fwRAF); fwParts=[]; fwRockets=[];
+    var cv=document.getElementById("fw"); if(cv){ try{ cv.getContext("2d").clearRect(0,0,cv.width,cv.height); }catch(e){} }
+  }
+
+  /* ---------- Reminder (page-open only) ---------- */
+  var lastSlot="";
+  setInterval(function(){
+    if(!data.settings.remindOn) return;
+    if(!("Notification" in window)||Notification.permission!=="granted") return;
+    var d=new Date(), hh=String(d.getHours()).padStart(2,"0"), mm=String(d.getMinutes()).padStart(2,"0"), slot=hh+":"+mm;
+    if(data.settings.times.indexOf(slot)>=0 && slot!==lastSlot){
+      try{ new Notification(data.settings.notifyText,{body:"点击可回到训练"}); }catch(e){}
+      lastSlot=slot;
+    }
+  },20000);
+
+  /* ---------- Bind ---------- */
+  $("tabHome").addEventListener("click",function(){ if(session&&session.running) abort(); show("home"); });
+  $("tabSet").addEventListener("click",function(){ if(session&&session.running) abort(); show("settings"); });
+  $("fabStart").addEventListener("click",startTraining);
+  $("abortBtn").addEventListener("click",abort);
+  $("pauseBtn").addEventListener("click",togglePause);
+  $("pauseResume").addEventListener("click",resumeTraining);
+  $("pauseQuit").addEventListener("click",function(){ abort(); });
+  $("cdCancel").addEventListener("click",function(){ cancelCountdown(); show("home"); });
+  $("doneHome").addEventListener("click",function(){ show("home"); });
+
+  applyBrand();
+  renderHome();
+  applySettingsToUI();
+})();
+</script>
+</body>
+</html>
