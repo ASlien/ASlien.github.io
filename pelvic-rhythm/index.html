@@ -159,13 +159,23 @@ body::before{content:"";position:fixed;inset:-40%;z-index:-1;pointer-events:none
 .judge span{position:absolute;top:10px;font-size:10px;letter-spacing:.3em;color:rgba(255,255,255,.35)}
 .judge.hit i{border-color:var(--cur);box-shadow:0 0 22px color-mix(in srgb,var(--cur) 70%,transparent),inset 0 0 18px color-mix(in srgb,var(--cur) 30%,transparent)}
 .game-bottom{display:flex;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px}
-.buddy{flex:0 0 96px}
-.buddy svg{width:96px;height:auto}
-#pelvicGlow{transform-origin:60px 74px;transition:transform .05s linear}
-.buddy-state{flex:1;display:flex;flex-direction:column;gap:6px}
-.buddy-state b{font-family:"Outfit","Noto Sans SC",sans-serif;font-size:22px;color:var(--cur)}
+.buddy{flex:0 0 132px;display:flex;align-items:center;justify-content:center}
+.buddy svg{width:130px;height:auto;filter:drop-shadow(0 4px 12px rgba(0,0,0,.42))}
+#pelvicGlow{transform-origin:70px 89px;transition:transform .05s linear}
+.pg-core,.pg-ring,.pg-halo{transition:opacity .07s linear}
+#bAbs{transition:d .08s linear}
+#liftArrow,#relaxWave{transition:opacity .12s ease}
+.buddy-state{flex:1;display:flex;flex-direction:column;gap:5px}
+.buddy-state b{font-family:"Outfit","Noto Sans SC",sans-serif;font-size:26px;color:var(--cur);display:inline-block;transform-origin:left center;line-height:1.15}
+.buddy-state b.pump{animation:actPump .38s cubic-bezier(.2,.9,.3,1.5)}
 .buddy-state span{font-size:12px;color:var(--muted)}
-.beats{display:flex;gap:8px;margin-top:8px}
+@keyframes actPump{0%{transform:scale(1)}45%{transform:scale(1.2)}100%{transform:scale(1)}}
+.act-prog-wrap{margin-top:2px;width:100%}
+.act-prog-lbl{display:flex;justify-content:space-between;align-items:baseline;font-size:10px;letter-spacing:.03em;color:var(--muted);margin-bottom:3px}
+.act-prog-lbl b{font-size:11px;font-family:"Outfit",sans-serif;color:var(--cur)}
+.act-prog{height:8px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+.act-prog i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,color-mix(in srgb,var(--cur) 42%,#fff),var(--cur));box-shadow:0 0 12px var(--cur);transition:width .06s linear}
+.beats{display:flex;gap:8px;margin-top:2px}
 .beats i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.10);transition:all .06s linear}
 .beats i.on{background:var(--cur);box-shadow:0 0 12px var(--cur);transform:scale(1.25)}
 .cue{text-align:center;display:flex;flex-direction:column;gap:6px;justify-content:center;min-height:44px}
@@ -280,24 +290,55 @@ input[type=text]{width:170px}
           </div>
           <div class="game-bottom">
             <div class="buddy">
-              <svg id="buddySvg" viewBox="0 0 120 112" role="img" aria-label="坐姿跟练示意">
-                <rect x="34" y="66" width="56" height="7" rx="3" fill="#3a4658"/>
-                <rect x="38" y="73" width="6" height="26" rx="3" fill="#3a4658"/>
-                <rect x="80" y="73" width="6" height="26" rx="3" fill="#3a4658"/>
-                <rect x="32" y="26" width="56" height="6" rx="3" fill="#3a4658"/>
-                <path d="M60 34 q20 0 20 20 l-3 16 q-1 6 -9 6 l-16 0 q-8 0 -9 -6 l-3 -16 q0 -20 20 -20z" fill="#2a3446"/>
-                <circle cx="60" cy="24" r="11" fill="#2a3446"/>
-                <path d="M46 44 q-14 4 -16 18" fill="none" stroke="#3a4658" stroke-width="6" stroke-linecap="round"/>
-                <g id="pelvicGlow">
-                  <circle cx="60" cy="74" r="13" fill="#22d3ee" opacity=".18"/>
-                  <circle cx="60" cy="74" r="7" fill="#22d3ee" opacity=".85"/>
+              <svg id="buddySvg" viewBox="0 0 140 134" role="img" aria-label="坐姿跟练示意">
+                <defs>
+                  <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#556a90"/>
+                    <stop offset="1" stop-color="#2b3550"/>
+                  </linearGradient>
+                </defs>
+                <rect x="30" y="88" width="80" height="8" rx="4" fill="#3a4658"/>
+                <rect x="38" y="96" width="7" height="26" rx="3" fill="#3a4658"/>
+                <rect x="95" y="96" width="7" height="26" rx="3" fill="#3a4658"/>
+                <path d="M42 86 q28 -11 56 0 q5 8 -7 10 l-42 0 q-12 -2 -7 -10z" fill="#3a4658"/>
+                <g id="bTorso">
+                  <path d="M70 43 q23 0 23 23 l-3 18 q-1 6 -9 6 l-22 0 q-8 0 -9 -6 l-3 -18 q0 -23 23 -23z" fill="url(#bodyGrad)" stroke="#6b82a9" stroke-width="1.6"/>
+                  <path id="bAbs" d="M62 68 q8 5 16 0" fill="none" stroke="#a8bfe2" stroke-width="2" stroke-linecap="round"/>
+                  <g id="bArms">
+                    <path d="M49 54 q-13 6 -13 22" fill="none" stroke="#536792" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M91 54 q13 6 13 22" fill="none" stroke="#536792" stroke-width="7" stroke-linecap="round"/>
+                  </g>
+                  <g id="bHead">
+                    <circle cx="70" cy="32" r="13.5" fill="url(#bodyGrad)" stroke="#6b82a9" stroke-width="1.6"/>
+                    <path d="M56.5 30 q1 -16 13.5 -16 q12.5 0 13.5 16 q-6 -7 -13.5 -7 q-7.5 0 -13.5 7z" fill="#1c2536"/>
+                    <circle cx="65" cy="32" r="1.8" fill="#e6f0ff"/>
+                    <circle cx="75" cy="32" r="1.8" fill="#e6f0ff"/>
+                    <path d="M66.5 37.5 q3.5 3 7 0" fill="none" stroke="#e6f0ff" stroke-width="1.5" stroke-linecap="round"/>
+                  </g>
                 </g>
-                <text x="60" y="104" text-anchor="middle" font-size="9" fill="#8b97ab">盆底发力</text>
+                <g id="pelvicGlow">
+                  <circle class="pg-halo" cx="70" cy="90" r="21" fill="#22d3ee" opacity=".16"/>
+                  <circle class="pg-ring" cx="70" cy="90" r="14" fill="none" stroke="#22d3ee" stroke-width="2.4" opacity=".55"/>
+                  <circle class="pg-core" cx="70" cy="90" r="8.5" fill="#22d3ee" opacity=".9"/>
+                </g>
+                <g id="liftArrow" opacity="0">
+                  <path d="M70 80 l-5.5 8 h11 z" fill="#fbbf24"/>
+                  <path d="M70 71 l-5.5 8 h11 z" fill="#fbbf24" opacity=".6"/>
+                </g>
+                <g id="relaxWave" opacity="0">
+                  <circle cx="70" cy="90" r="22" fill="none" stroke="#a78bfa" stroke-width="1.8"/>
+                  <circle cx="70" cy="90" r="28" fill="none" stroke="#a78bfa" stroke-width="1.2" opacity=".5"/>
+                </g>
+                <text x="70" y="132" text-anchor="middle" font-size="9.5" fill="#a8bfe2">盆底发力</text>
               </svg>
             </div>
             <div class="buddy-state">
               <b id="actLabel">放松</b>
               <span id="actSub">自然呼吸</span>
+              <div class="act-prog-wrap">
+                <div class="act-prog-lbl"><span>本次动作</span><b id="actPct">0%</b></div>
+                <div class="act-prog" id="actProgress"><i id="actProgFill"></i></div>
+              </div>
               <div class="beats" id="beats"><i></i><i></i><i></i><i></i></div>
             </div>
           </div>
@@ -974,22 +1015,43 @@ input[type=text]{width:170px}
       $("cueName").textContent=nextN.name; $("cueName").style.color=color;
       $("cueText").textContent=nextN.cue;
     }
-    updateBuddy(k,color,active);
+    updateBuddy(k,color,active,phase);
     fxDraw();
     if(now>=s.endTime){ finish(); return; }
     s.raf=requestAnimationFrame(frame);
   }
   function levelTag(li){ return ["01 慢收","02 快提","03 保持"][li] || "训练"; }
-  function updateBuddy(k,color,active){
+  function updateBuddy(k,color,active,phase){
     var pg=$("pelvicGlow");
-    pg.style.transform="scale("+(1+k*0.55)+")";
-    var circles=pg.getElementsByTagName("circle");
-    for(var i=0;i<circles.length;i++){ circles[i].setAttribute("fill",color); }
-    circles[0].setAttribute("opacity",(0.12+k*0.28).toFixed(2));
-    circles[1].setAttribute("opacity",(0.55+k*0.45).toFixed(2));
-    $("actLabel").textContent = k>0.5 ? "收紧" : (active?"放松":"放松");
-    $("actLabel").style.color = color;
-    $("actSub").textContent = k>0.5 ? "盆底向上收紧" : "呼气 · 自然放松";
+    pg.style.transform="scale("+(0.92+k*0.78)+")";
+    var halo=pg.querySelector(".pg-halo"), ring=pg.querySelector(".pg-ring"), core=pg.querySelector(".pg-core");
+    if(halo){ halo.setAttribute("fill",color); halo.setAttribute("opacity",(0.10+k*0.34).toFixed(2)); }
+    if(ring){ ring.setAttribute("stroke",color); ring.setAttribute("opacity",(0.28+k*0.62).toFixed(2)); }
+    if(core){ core.setAttribute("fill",color); core.setAttribute("opacity",(0.5+k*0.5).toFixed(2)); }
+    // 躯干：收紧时整体上提并轻微收窄；放松时回落
+    var torso=$("bTorso");
+    if(torso){
+      var sc=(1-k*0.04).toFixed(3), ox=(70-70*sc).toFixed(1), oy=(70-70*sc-k*8).toFixed(1);
+      torso.setAttribute("transform","translate("+ox+","+oy+") scale("+sc+")");
+    }
+    // 手臂：收紧时向身体内收
+    var arms=$("bArms");
+    if(arms){ var as=(1-k*0.18).toFixed(3); arms.setAttribute("transform","translate("+(70-70*as).toFixed(1)+",0) scale("+as+",1)"); }
+    // 腹部：收紧时腹线内凹
+    var abs=$("bAbs");
+    if(abs){ abs.setAttribute("d", k>0.5?"M64 68 q6 2 12 0":"M62 68 q8 5 16 0"); }
+    // 上提箭头（收紧）与放松波纹（放松）
+    var la=$("liftArrow"); if(la) la.setAttribute("opacity",(k*0.95).toFixed(2));
+    var rw=$("relaxWave"); if(rw) rw.setAttribute("opacity",((1-k)*0.5).toFixed(2));
+    // 文字（切换时弹一下）
+    var lbl=$("actLabel"), tight=k>0.5, word=tight?"收紧":"放松";
+    if(lbl.textContent!==word){ lbl.textContent=word; lbl.classList.remove("pump"); void lbl.offsetWidth; lbl.classList.add("pump"); }
+    lbl.style.color=color;
+    $("actSub").textContent = tight?"盆底向上收紧 · 保持":(active?"呼气 · 自然放松":"自然呼吸");
+    // 本次动作进度条（单调相位）
+    var pct=active?Math.round(phase*100):0;
+    var fill=$("actProgFill"); if(fill){ fill.style.width=pct+"%"; }
+    var pt=$("actPct"); if(pt) pt.textContent=pct+"%";
   }
   /* ---------- Pause / Resume：冻结时间轴 + 音乐淡出淡入 ---------- */
   function pauseTraining(){
