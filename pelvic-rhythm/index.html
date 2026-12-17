@@ -44,7 +44,7 @@ svg{max-width:100%;height:auto;display:block}
 main{flex:1}
 .view{display:none;animation:fade .35s ease}
 .view.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
 
 /* ---------- Home ---------- */
 .hero{padding:28px 4px 8px}
@@ -159,26 +159,24 @@ body::before{content:"";position:fixed;inset:-40%;z-index:-1;pointer-events:none
 .judge span{position:absolute;top:10px;font-size:10px;letter-spacing:.3em;color:rgba(255,255,255,.35)}
 .judge.hit i{border-color:var(--cur);box-shadow:0 0 22px color-mix(in srgb,var(--cur) 70%,transparent),inset 0 0 18px color-mix(in srgb,var(--cur) 30%,transparent)}
 .game-bottom{display:flex;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px}
-.buddy{flex:0 0 132px;display:flex;align-items:center;justify-content:center}
-.buddy svg{width:130px;height:auto;filter:drop-shadow(0 4px 12px rgba(0,0,0,.42))}
+.buddy{flex:0 0 132px;height:130px;display:flex;align-items:center;justify-content:center}
+.buddy svg{width:130px;height:130px;flex:none;filter:drop-shadow(0 4px 12px rgba(0,0,0,.42))}
 #pelvicGlow{transform-origin:60px 88px;transition:transform .06s linear}
 .pg-core,.pg-ring,.pg-halo{transition:opacity .07s linear}
 #bAbs{transition:d .08s linear}
 #liftArrow,#relaxWave{transition:opacity .12s ease}
-.buddy-state{flex:1;display:flex;flex-direction:column;gap:5px}
-.buddy-state b{font-family:"Outfit","Noto Sans SC",sans-serif;font-size:26px;color:var(--cur);display:inline-block;transform-origin:left center;line-height:1.15}
-.buddy-state b.pump{animation:actPump .38s cubic-bezier(.2,.9,.3,1.5)}
-.buddy-state span{font-size:12px;color:var(--muted)}
-@keyframes actPump{0%{transform:scale(1)}45%{transform:scale(1.1)}100%{transform:scale(1)}}
+.buddy-state{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.buddy-state b{font-family:"Outfit","Noto Sans SC",sans-serif;font-size:26px;color:var(--cur);display:block;height:30px;line-height:30px;transition:color .12s linear}
+.buddy-state span{font-size:12px;color:var(--muted);height:17px;line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .act-prog-wrap{margin-top:2px;width:100%}
-.act-prog-lbl{display:flex;justify-content:space-between;align-items:baseline;font-size:10px;letter-spacing:.03em;color:var(--muted);margin-bottom:3px}
-.act-prog-lbl b{font-size:11px;font-family:"Outfit",sans-serif;color:var(--cur)}
+.act-prog-lbl{display:flex;justify-content:space-between;align-items:baseline;height:14px;line-height:14px;font-size:10px;letter-spacing:.03em;color:var(--muted);margin-bottom:3px}
+.act-prog-lbl b{font-size:11px;font-family:"Outfit",sans-serif;color:var(--cur);min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
 .act-prog{height:8px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid rgba(255,255,255,.06)}
 .act-prog i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,color-mix(in srgb,var(--cur) 42%,#fff),var(--cur));box-shadow:0 0 12px var(--cur);transition:width .06s linear}
-.beats{display:flex;gap:8px;margin-top:2px}
+.beats{display:flex;gap:8px;margin-top:2px;height:11px;align-items:center}
 .beats i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.10);transition:all .06s linear}
 .beats i.on{background:var(--cur);box-shadow:0 0 12px var(--cur);transform:scale(1.25)}
-.cue{text-align:center;display:flex;flex-direction:column;gap:6px;justify-content:center;min-height:44px}
+.cue{text-align:center;display:flex;flex-direction:column;gap:6px;justify-content:center;height:48px;overflow:hidden}
 .cue .lvname{font-family:"Outfit","Noto Sans SC",sans-serif;font-weight:700;color:var(--cur);font-size:18px;letter-spacing:.04em}
 .cue .txt{color:var(--muted);font-size:14px}
 .abort{margin-top:4px;width:100%;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:14px;padding:14px;font-size:14px;font-weight:600}
@@ -431,7 +429,7 @@ input[type=text]{width:170px}
             <button id="planReset" style="background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:7px 14px;font-size:12px;cursor:pointer">恢复默认</button>
           </div>
         </div>
-        <div class="disclaimer">说明：这是可离线使用的 PWA 原型，打卡数据全部保存在本机浏览器，不上传、无账号。真正的后台定时提醒与后台音频，需要按设计方案打包为原生安卓 App（AlarmManager / 前台服务）后实现。</div>
+        <div class="disclaimer">本程序由ASlien开发并且维护，可离线运行，并且数据打卡等全部保留在本地，不上传，且无账号。如需合作请联系wenjian065@163.com，侵权必究。</div>
       </div>
     </section>
   </main>
@@ -1044,9 +1042,9 @@ input[type=text]{width:170px}
     // 收紧上提光点 / 放松波纹：低对比、不过分抢眼
     var la=$("liftArrow"); if(la) la.setAttribute("opacity",(k*0.5).toFixed(2));
     var rw=$("relaxWave"); if(rw) rw.setAttribute("opacity",((1-k)*0.28).toFixed(2));
-    // 文字（切换时弹一下）
+    // 文字：只切换文案与颜色，不做缩放动画、不触发强制重排
     var lbl=$("actLabel"), tight=k>0.5, word=tight?"收紧":"放松";
-    if(lbl.textContent!==word){ lbl.textContent=word; lbl.classList.remove("pump"); void lbl.offsetWidth; lbl.classList.add("pump"); }
+    if(lbl.textContent!==word) lbl.textContent=word;
     lbl.style.color=color;
     $("actSub").textContent = tight?"盆底向上收紧 · 保持":(active?"呼气 · 自然放松":"自然呼吸");
     // 本次动作进度条（单调相位）
