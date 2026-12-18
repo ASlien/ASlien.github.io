@@ -897,6 +897,7 @@ input[type=text]{width:170px}
     $("bgmVolRange").value=Math.round((s.bgmVol===undefined?0.35:s.bgmVol)*100); $("bgmVolVal").textContent=$("bgmVolRange").value+"%";
     for(var i=0;i<3;i++){ $("lvName"+i).textContent=pr.levels[i].name; $("rep"+i).value=s.reps[i]; $("beat"+i).value=s.beats[i]; }
     $("gapNum").value=s.gap;
+    renderPatternUI(s);
     updatePlanSummary();
   }
   function totalReps(){
