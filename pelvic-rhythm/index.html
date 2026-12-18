@@ -95,8 +95,10 @@ main{flex:1}
 .pcard{position:relative;background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:18px;cursor:pointer;transition:transform .16s ease,border-color .16s ease;overflow:hidden}
 .pcard:active{transform:scale(.985)}
 .pcard:hover{border-color:rgba(34,211,238,.35)}
-.pcog{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);font-size:16px;line-height:1;cursor:pointer;z-index:2}
-.pcog:active{background:rgba(255,255,255,.10)}
+.pcog{position:absolute;top:12px;right:12px;height:34px;padding:0 12px;border-radius:12px;border:1px solid rgba(34,211,238,.6);background:linear-gradient(135deg,rgba(34,211,238,.24),rgba(167,139,250,.24));color:#e6fbff;font-size:12px;font-weight:700;letter-spacing:.04em;line-height:1;cursor:pointer;z-index:3;display:flex;align-items:center;gap:6px;box-shadow:0 4px 16px rgba(34,211,238,.20)}
+.pcog .cog-ic{font-size:16px;line-height:1}
+.pcog:hover{border-color:var(--accent);background:linear-gradient(135deg,rgba(34,211,238,.38),rgba(167,139,250,.34))}
+.pcog:active{transform:scale(.96)}
 .pico{width:66px;height:66px;border-radius:16px;background:var(--panel2);display:flex;align-items:center;justify-content:center;padding:6px;margin-bottom:12px}
 .pico svg{width:56px;height:56px}
 .pname{font-weight:700;font-size:17px}
@@ -127,6 +129,24 @@ main{flex:1}
 .note{position:absolute;left:50%;transform:translateX(-50%);border-radius:10px;will-change:top,height;background:linear-gradient(180deg,color-mix(in srgb,var(--nc) 85%,#fff),var(--nc));box-shadow:0 0 18px color-mix(in srgb,var(--nc) 60%,transparent),inset 0 1px 0 rgba(255,255,255,.6)}
 .note.short{width:52%}
 .note.long{width:52%}
+/* dual-foot mode: separate left/right tracks */
+.lane.dual .note{width:38%}
+.lane.dual .note.foot-L{left:23%}
+.lane.dual .note.foot-R{left:77%}
+.lane.dual .judge i{width:88%}
+.foot-tag{display:none;position:absolute;top:8px;font-size:11px;letter-spacing:.18em;color:var(--muted);z-index:2}
+.lane.dual .foot-tag{display:block}
+.foot-tag.tag-L{left:23%;transform:translateX(-50%)}
+.foot-tag.tag-R{left:77%;transform:translateX(-50%)}
+.mode-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.patBadge{font-size:11px;color:var(--accent);margin-top:4px;line-height:1.4}
+.random-note{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.7;border:1px solid rgba(167,139,250,.35);background:rgba(167,139,250,.08);border-radius:12px;padding:10px 12px}
+.random-note b{color:var(--accent2)}
+.mode-btn{flex:1;background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:14px;padding:12px 8px;font-size:13px;font-weight:700;cursor:pointer;text-align:center;line-height:1.3}
+.mode-btn small{display:block;font-size:10px;font-weight:400;margin-top:5px;color:var(--muted)}
+.mode-btn.on{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.mode-btn.on small{color:var(--accent)}
+.mode-tip{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.6}
 .note::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;border-radius:3px;background:#fff;box-shadow:0 0 10px #fff}
 .note::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:rgba(255,255,255,.5)}
 .note.hit{z-index:5;animation:noteHit .26s cubic-bezier(.2,.7,.3,1) forwards;box-shadow:0 0 34px var(--nc),0 0 70px color-mix(in srgb,var(--nc) 65%,transparent)}
@@ -161,6 +181,28 @@ body::before{content:"";position:fixed;inset:-40%;z-index:-1;pointer-events:none
 .pause-btn:active{background:color-mix(in srgb,var(--accent) 26%,transparent)}
 .pauseOverlay{display:none;position:fixed;inset:0;z-index:70;background:rgba(6,9,16,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);flex-direction:column;align-items:center;justify-content:center;gap:22px}
 .pauseOverlay.on{display:flex}
+/* mode pick dialog */
+.modePickOverlay{display:none;position:fixed;inset:0;z-index:80;background:rgba(6,9,16,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:20px}
+.modePickOverlay.on{display:flex}
+.mpCard{width:100%;max-width:420px;background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 24px 80px rgba(0,0,0,.55)}
+.mpHead{font-size:21px;font-weight:800;letter-spacing:.02em}
+.mpProject{margin-top:6px;font-size:13px;color:var(--accent)}
+.mpWarn{margin:16px 0 18px;padding:12px 14px;border-radius:12px;border:1px solid rgba(251,146,60,.35);background:rgba(251,146,60,.10);color:#ffd9b0;font-size:12px;line-height:1.7}
+.mpBtn{display:block;width:100%;text-align:left;margin-top:10px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;transition:border-color .16s,background .16s}
+.mpBtn b{display:block;font-size:15px;font-weight:700}
+.mpBtn small{display:block;margin-top:5px;font-size:11px;color:var(--muted);line-height:1.5}
+.mpBtn:hover{border-color:var(--accent)}
+.mpBtn.rec{border-color:rgba(34,211,238,.65);background:linear-gradient(135deg,rgba(34,211,238,.14),rgba(167,139,250,.10))}
+.mpBtn.rec small{color:#b8e8f5}
+.mpBadge{float:right;font-size:10px;font-weight:700;color:#0a1420;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:999px;padding:3px 9px}
+.mpCancel{display:block;width:100%;margin-top:16px;background:transparent;border:none;color:var(--muted);font-size:12px;cursor:pointer;padding:8px}
+/* pattern picker */
+.pat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pat-btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 10px;text-align:left;cursor:pointer}
+.pat-btn b{display:block;font-size:12px;font-weight:700}
+.pat-btn small{display:block;margin-top:4px;font-size:10px;color:var(--muted);line-height:1.5}
+.pat-btn.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.pat-btn.on small{color:var(--accent)}
 .pauseRing{width:min(52vw,180px);height:min(52vw,180px);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;background:radial-gradient(circle,color-mix(in srgb,var(--cur) 30%,transparent),transparent 70%);box-shadow:0 0 60px color-mix(in srgb,var(--cur) 40%,transparent);animation:pauseBreath 2.4s ease-in-out infinite alternate}
 @keyframes pauseBreath{from{transform:scale(.94);opacity:.85}to{transform:scale(1.06);opacity:1}}
 .pauseIco{font-size:clamp(34px,9vw,54px);color:#fff;text-shadow:0 0 26px var(--cur)}
@@ -299,17 +341,28 @@ input[type=text]{width:170px}
     <section class="view" id="view-pick">
       <div class="pick-head">
         <h2>选个<span class="g">项目</span></h2>
-        <p>点卡片开始训练，完成后当天该项目 +1 工分。右上角 ⚙ 可单独设置该项目。</p>
+        <p>点卡片开始训练，完成后当天该项目 +1 工分。右上角蓝色「⚙ 设置」按钮可单独设置该项目。</p>
       </div>
       <div class="pick-grid" id="pickGrid"></div>
       <button class="pick-back" id="pickBack">返回首页</button>
+      <div class="modePickOverlay" id="modePickOverlay">
+        <div class="mpCard">
+          <div class="mpHead">选择训练模式</div>
+          <div class="mpProject" id="mpProject">勾脚节奏训练</div>
+          <div class="mpWarn">提示：单脚模式节奏更丰富、难度较大，建议先从双脚模式开始练习。随机模式在三个阶段内把多种节拍穿插进行，每次训练都不同。</div>
+          <button type="button" class="mpBtn rec" id="mpDual"><span class="mpBadge">推荐入门</span><b>双脚模式</b><small>双脚同步 · 单条下落轨 · 节奏简单</small></button>
+          <button type="button" class="mpBtn" id="mpSingle"><b>单脚模式</b><small>双脚分开双轨 · 5 种节拍编排 · 默认混合搭配</small></button>
+          <button type="button" class="mpBtn" id="mpRandom"><span class="mpBadge">每次不同</span><b>随机模式</b><small>三阶段内多种节拍穿插 · 每次都不同</small></button>
+          <button type="button" class="mpCancel" id="mpCancel">返回项目选择</button>
+        </div>
+      </div>
     </section>
 
     <!-- TRAIN -->
     <section class="view" id="view-train">
       <div class="train-wrap">
         <div class="train-head">
-          <div class="ttl" id="trainTitle">提肛节奏训练</div>
+          <div><div class="ttl" id="trainTitle">提肛节奏训练</div><div class="patBadge" id="patBadge"></div></div>
           <div class="cnt"><b id="tCount">0</b> / <span id="tTotal">50</span></div>
         </div>
         <div class="progress"><i id="tProgress"></i></div>
@@ -321,6 +374,7 @@ input[type=text]{width:170px}
           <div class="lane-wrap">
             <div class="lane" id="lane">
               <div class="lane-line l1"></div><div class="lane-line l2"></div><div class="lane-line l3"></div>
+              <div class="foot-tag tag-L" id="footTagL">左脚</div><div class="foot-tag tag-R" id="footTagR">右脚</div>
               <div class="notes" id="notes"></div>
               <div class="judge" id="judge"><i></i><span>跟拍</span></div>
               <canvas class="fx" id="fx"></canvas>
@@ -357,8 +411,8 @@ input[type=text]{width:170px}
                 <circle cx="46.5" cy="36" r="7" fill="#9db4de" opacity=".5"/>
                 <circle cx="73.5" cy="36" r="7" fill="#9db4de" opacity=".5"/>
                 <g class="anim-core" id="ankleFeet">
-                  <path d="M46 80 q-15 -2 -19 -13 q-1 -4 3 -3 q10 5 17 12z" fill="url(#legGrad2)" stroke="var(--cur)" stroke-opacity=".45" stroke-width="1.2"/>
-                  <path d="M74 80 q15 -2 19 -13 q1 -4 -3 -3 q-10 5 -17 12z" fill="url(#legGrad2)" stroke="var(--cur)" stroke-opacity=".45" stroke-width="1.2"/>
+                  <g id="ankleFootL"><path d="M46 80 q-15 -2 -19 -13 q-1 -4 3 -3 q10 5 17 12z" fill="url(#legGrad2)" stroke="var(--cur)" stroke-opacity=".45" stroke-width="1.2"/></g>
+                  <g id="ankleFootR"><path d="M74 80 q15 -2 19 -13 q1 -4 -3 -3 q-10 5 -17 12z" fill="url(#legGrad2)" stroke="var(--cur)" stroke-opacity=".45" stroke-width="1.2"/></g>
                 </g>
                 <g class="core-glow"><circle class="g-halo" cx="60" cy="84" r="18" fill="#a78bfa" opacity=".14"/><circle class="g-ring" cx="60" cy="84" r="11" fill="none" stroke="#a78bfa" stroke-width="2" opacity=".5"/><circle class="g-core" cx="60" cy="84" r="6" fill="#a78bfa" opacity=".9"/></g>
                 <text x="60" y="118" text-anchor="middle" font-size="9" fill="#a8bfe2">勾脚 · 小腿发力</text>
@@ -368,12 +422,8 @@ input[type=text]{width:170px}
                 <defs><linearGradient id="legGrad3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa7d4"/><stop offset="1" stop-color="#3b4a6b"/></linearGradient></defs>
                 <ellipse cx="60" cy="106" rx="36" ry="5" fill="#2b3550" opacity=".6"/>
                 <g class="anim-core" id="tiptoeBody">
-                  <rect x="38" y="28" width="17" height="50" rx="8" fill="url(#legGrad3)"/>
-                  <rect x="65" y="28" width="17" height="50" rx="8" fill="url(#legGrad3)"/>
-                  <circle cx="46.5" cy="34" r="7" fill="#9db4de" opacity=".5"/>
-                  <circle cx="73.5" cy="34" r="7" fill="#9db4de" opacity=".5"/>
-                  <path d="M38 78 q0 12 9 14 q9 2 11 -6 l-1 -8z" fill="url(#legGrad3)" stroke="var(--cur)" stroke-opacity=".45" stroke-width="1.2"/>
-                  <path d="M82 78 q0 12 -9 14 q-9 2 -11 -6 l1 -8z" fill="url(#legGrad3)" stroke="var(--cur)" stroke-opacity=".45" stroke-width="1.2"/>
+                  <g id="tiptoeFootL"><rect x="38" y="28" width="17" height="50" rx="8" fill="url(#legGrad3)"/><circle cx="46.5" cy="34" r="7" fill="#9db4de" opacity=".5"/><path d="M38 78 q0 12 9 14 q9 2 11 -6 l-1 -8z" fill="url(#legGrad3)" stroke="var(--cur)" stroke-opacity=".45" stroke-width="1.2"/></g>
+                  <g id="tiptoeFootR"><rect x="65" y="28" width="17" height="50" rx="8" fill="url(#legGrad3)"/><circle cx="73.5" cy="34" r="7" fill="#9db4de" opacity=".5"/><path d="M82 78 q0 12 -9 14 q-9 2 -11 -6 l1 -8z" fill="url(#legGrad3)" stroke="var(--cur)" stroke-opacity=".45" stroke-width="1.2"/></g>
                 </g>
                 <g class="core-glow"><circle class="g-halo" cx="60" cy="84" r="18" fill="#fb923c" opacity=".14"/><circle class="g-ring" cx="60" cy="84" r="11" fill="none" stroke="#fb923c" stroke-width="2" opacity=".5"/><circle class="g-core" cx="60" cy="84" r="6" fill="#fb923c" opacity=".9"/></g>
                 <text x="60" y="118" text-anchor="middle" font-size="9" fill="#a8bfe2">踮脚 · 比目鱼肌</text>
@@ -441,6 +491,37 @@ input[type=text]{width:170px}
       <div class="settings">
         <button class="set-back" id="projBack">← 返回项目选择</button>
         <div class="set-title" id="projSetTitle">提肛节奏训练 · 设置</div>
+        <div class="card" id="modeCard" style="display:none">
+          <h3>双脚 / 单脚模式</h3>
+          <div class="mode-switch">
+            <button type="button" class="mode-btn on" id="modeDual">双脚模式<small>双脚同步 · 单轨</small></button>
+            <button type="button" class="mode-btn" id="modeSingle">单脚模式<small>双轨 · 节拍编排</small></button>
+            <button type="button" class="mode-btn" id="modeRandom">随机模式<small>节拍完全随机</small></button>
+          </div>
+          <div class="mode-tip" id="modeTip">双脚一起动，跟一条下落条即可。</div>
+        </div>
+        <div class="card" id="randomCard" style="display:none">
+          <h3>随机模式<small>每次训练都不同</small></h3>
+          <div class="random-note"><b>节拍穿插进行。</b>训练分三个阶段，每个阶段内会不断从「交替轮换 / 双脚齐动 / 连左连右 / 左右连击 / 混合搭配」中随机抽取编排并穿插执行，连续两段不重复；每次打开训练都是全新组合，避免枯燥。</div>
+        </div>
+        <div class="card" id="patternCard" style="display:none">
+          <h3>双脚节拍编排<small>左右脚如何配合 · 独立保存</small></h3>
+          <div class="pat-grid" id="patGrid"></div>
+          <div class="row" id="groupNRow" style="display:none"><div class="k">连续几下为一组<small>连左连右模式专用</small></div><div class="v"><input type="number" class="cnum" id="groupN" min="2" max="5" value="3"> 下</div></div>
+          <div class="mode-tip" id="patTip"></div>
+        </div>
+        <div class="card" id="feetCard" style="display:none">
+          <h3>左脚节奏<small>单脚模式专用 · 独立保存</small></h3>
+          <div class="row"><div class="k">01 <span id="lvNameL0">慢动作</span><small>拍数 ≥ 2 为按住条</small></div><div class="v"><input type="number" class="cnum" id="repL0" min="1" max="60"> 次<input type="number" class="cnum" id="beatL0" min="1" max="6"> 拍</div></div>
+          <div class="row"><div class="k">02 <span id="lvNameL1">快动作</span><small>1 拍 = 短条</small></div><div class="v"><input type="number" class="cnum" id="repL1" min="1" max="60"> 次<input type="number" class="cnum" id="beatL1" min="1" max="6"> 拍</div></div>
+          <div class="row"><div class="k">03 <span id="lvNameL2">保持</span><small>长条 · 保持到尾端</small></div><div class="v"><input type="number" class="cnum" id="repL2" min="1" max="60"> 次<input type="number" class="cnum" id="beatL2" min="1" max="6"> 拍</div></div>
+          <div class="row"><div class="k">长条段间隔</div><div class="v"><input type="number" class="cnum" id="gapL" min="0" max="4"> 拍</div></div>
+          <h3 style="margin-top:20px">右脚节奏<small>独立节拍与下落条</small></h3>
+          <div class="row"><div class="k">01 <span id="lvNameR0">慢动作</span></div><div class="v"><input type="number" class="cnum" id="repR0" min="1" max="60"> 次<input type="number" class="cnum" id="beatR0" min="1" max="6"> 拍</div></div>
+          <div class="row"><div class="k">02 <span id="lvNameR1">快动作</span></div><div class="v"><input type="number" class="cnum" id="repR1" min="1" max="60"> 次<input type="number" class="cnum" id="beatR1" min="1" max="6"> 拍</div></div>
+          <div class="row"><div class="k">03 <span id="lvNameR2">保持</span></div><div class="v"><input type="number" class="cnum" id="repR2" min="1" max="60"> 次<input type="number" class="cnum" id="beatR2" min="1" max="6"> 拍</div></div>
+          <div class="row"><div class="k">长条段间隔</div><div class="v"><input type="number" class="cnum" id="gapR" min="0" max="4"> 拍</div></div>
+        </div>
         <div class="card">
           <h3>节奏</h3>
           <div class="row"><div class="k">速度 BPM<small>默认 75，越小越慢越舒缓</small></div><div class="v" id="bpmVal">75</div></div>
@@ -448,15 +529,15 @@ input[type=text]{width:170px}
           <div class="row"><div class="k">节拍音量</div><div class="v" id="volVal">70%</div></div>
           <div class="row" style="border:none;padding-top:0"><input type="range" id="volRange" min="0" max="100" step="5" value="70" style="width:100%"></div>
           <div class="row"><div class="k">节拍音<small>到判定线即响，与滑块同步</small></div><label class="toggle"><input type="checkbox" id="soundOn"><span class="sl"></span></label></div>
-          <div class="row"><div class="k">音色</div><div class="v"><select id="toneSel" style="background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px"><option value="crisp">清脆</option><option value="soft">柔和</option><option value="drum">鼓点</option></select></div></div>
+          <div class="row"><div class="k">音色</div><div class="v"><select id="toneSel" style="background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px"><option value="crisp">清脆</option><option value="soft">柔和</option><option value="drum">鼓点</option><option value="wood">木鱼</option><option value="bell">铃铛</option><option value="snap">响指</option><option value="tick">滴答</option><option value="pure">纯音</option></select></div></div>
           <div class="row" style="border:none;justify-content:space-between;align-items:center"><div class="k">试听节拍<small>确认设备已出声</small></div><button id="soundTest" style="background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:7px 14px;font-size:12px;cursor:pointer">▶ 试听</button></div>
           <div class="row" style="border-top:1px solid var(--line);margin-top:6px;padding-top:12px"><div class="k">背景音乐<small>和弦铺底 · 与节拍同步</small></div><label class="toggle"><input type="checkbox" id="bgmOn"><span class="sl"></span></label></div>
-          <div class="row"><div class="k">音乐风格</div><div class="v"><select id="bgmStyle" style="background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px"><option value="0">晨光 · 舒缓</option><option value="1">霓虹 · 律动</option><option value="2">森林 · 空灵</option><option value="3">星际 · 宽广</option></select></div></div>
+          <div class="row"><div class="k">音乐风格</div><div class="v"><select id="bgmStyle" style="background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px"><option value="0">晨光 · 舒缓</option><option value="1">霓虹 · 律动</option><option value="2">森林 · 空灵</option><option value="3">星际 · 宽广</option><option value="4">午后 · 慵懒</option><option value="5">潮汐 · 起伏</option><option value="6">竹林 · 清脆</option><option value="7">午夜 · 深邃</option></select></div></div>
           <div class="row"><div class="k">音乐音量</div><div class="v" id="bgmVolVal">35%</div></div>
           <div class="row" style="border:none;padding-top:0"><input type="range" id="bgmVolRange" min="0" max="100" step="5" value="35" style="width:100%"></div>
           <div class="row" style="border:none;justify-content:space-between;align-items:center"><div class="k">试听背景音乐<small>循环播放 · 可随时停止</small></div><button id="bgmTest" style="background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:7px 14px;font-size:12px;cursor:pointer;min-width:78px">▶ 试听</button></div>
         </div>
-        <div class="card">
+        <div class="card" id="customCard">
           <h3>关卡自定义<small style="font-weight:400;color:var(--muted);font-size:11px;margin-left:8px">节拍时长随 BPM 自动换算</small></h3>
           <div class="row"><div class="k">01 <span id="lvName0">慢收</span><small>长条 · 拍数 ≥ 2 为按住条</small></div><div class="v"><input type="number" class="cnum" id="rep0" min="1" max="60"> 次<input type="number" class="cnum" id="beat0" min="1" max="6"> 拍</div></div>
           <div class="row"><div class="k">02 <span id="lvName1">快提</span><small>1 拍 = 短条，快速一收一放</small></div><div class="v"><input type="number" class="cnum" id="rep1" min="1" max="60"> 次<input type="number" class="cnum" id="beat1" min="1" max="6"> 拍</div></div>
@@ -548,9 +629,30 @@ input[type=text]{width:170px}
   };
 
   /* ---------- Defaults ---------- */
-  var DEF_PROJECT = { bpm:75, volume:0.7, soundOn:true, tone:"crisp", bgmOn:true, bgmVol:0.35, bgmStyle:0, reps:[15,25,10], beats:[2,1,2], gap:1 };
+  var DEF_PROJECT = { bpm:75, volume:0.7, soundOn:true, tone:"crisp", bgmOn:true, bgmVol:0.35, bgmStyle:0, reps:[15,25,10], beats:[2,1,2], gap:1, pattern:"mix", groupN:3 };
+  var PATTERNS = {
+    alt:{name:"交替轮换",hint:"左 → 右 → 左 → 右，一下一下轮换"},
+    together:{name:"双脚齐动",hint:"左右脚同时起落，节奏最稳"},
+    group:{name:"连左连右",hint:"连续几下左脚，再连续几下右脚"},
+    quick:{name:"左右连击",hint:"左右左右快速短拍，节奏更密"},
+    mix:{name:"混合搭配",hint:"双脚齐动与左右交替穿插组合"}
+  };
+  function patternSeq(s, patOverride){
+    var p=patOverride||(s&&s.pattern)||"mix";
+    if(p==="together") return ["LR"];
+    if(p==="group"){ var a=[],n=clampInt(s&&s.groupN,2,5,3),i; for(i=0;i<n;i++) a.push("L"); for(i=0;i<n;i++) a.push("R"); return a; }
+    if(p==="mix") return ["LR","L","R"];
+    return ["L","R"];
+  }
+  function patternNotesFor(n,s,patOverride){
+    var seq=patternSeq(s,patOverride), c=0;
+    for(var i=0;i<n;i++) c += (seq[i%seq.length]==="LR")?2:1;
+    return c;
+  }
+  var DEF_FEET = { L:{reps:[15,25,10],beats:[2,1,2],gap:1}, R:{reps:[15,25,10],beats:[2,1,2],gap:1} };
   var DEF_GLOBAL  = { remindOn:false, times:["08:00","12:30","21:00"], notifyText:"该活动一下了", stealth:false };
   var OLD_DEF = { bpm:75, volume:0.7, soundOn:true, tone:"crisp", bgmOn:true, bgmVol:0.35, bgmStyle:0, notifyText:"该活动一下了", stealth:false, remindOn:false, times:["08:00","12:30","21:00"], reps:[15,25,10], beats:[2,1,2], gap:1, v:3 };
+  function hasFeet(pid){ return pid==="ankle"||pid==="tiptoe"; }
 
   var data = load();
   var activePid = "pelvic";
@@ -561,7 +663,15 @@ input[type=text]{width:170px}
     if(Array.isArray(t)) for(var i=0;i<3;i++) if(/^\d{2}:\d{2}$/.test(t[i]||"")) out[i]=t[i];
     return out;
   }
-  function normalizeProject(s){
+  function normalizeFootSet(o){
+    var s={}, d=DEF_PROJECT;
+    s.reps=Array.isArray(o&&o.reps)?o.reps.slice():d.reps.slice();
+    s.beats=Array.isArray(o&&o.beats)?o.beats.slice():d.beats.slice();
+    for(var i=0;i<3;i++){ s.reps[i]=clampInt(s.reps[i],1,60,d.reps[i]); s.beats[i]=clampInt(s.beats[i],1,6,d.beats[i]); }
+    s.gap=clampInt(o&&o.gap,0,4,d.gap);
+    return s;
+  }
+  function normalizeSettings(s){
     var p=Object.assign({},DEF_PROJECT,s||{});
     p.reps=Array.isArray(p.reps)?p.reps.slice():DEF_PROJECT.reps.slice();
     p.beats=Array.isArray(p.beats)?p.beats.slice():DEF_PROJECT.beats.slice();
@@ -570,8 +680,21 @@ input[type=text]{width:170px}
     p.gap=clampInt(p.gap,0,4,DEF_PROJECT.gap);
     p.volume=clampNum(p.volume,0,1,DEF_PROJECT.volume);
     p.bgmVol=clampNum(p.bgmVol,0,1,DEF_PROJECT.bgmVol);
-    p.bgmStyle=clampInt(p.bgmStyle,0,3,0);
+    p.bgmStyle=clampInt(p.bgmStyle,0,7,0);
+    p.pattern=PATTERNS[p.pattern]?p.pattern:"mix";
+    p.groupN=clampInt(p.groupN,2,5,3);
     return p;
+  }
+  function normalizeProject(p, feetEnabled){
+    p=p||{};
+    function pack(src){
+      var o=normalizeSettings(src||{}), fs=(src&&src.feet)||{};
+      o.feet={L:normalizeFootSet(fs.L||DEF_FEET.L),R:normalizeFootSet(fs.R||DEF_FEET.R)};
+      return o;
+    }
+    if(!p.dual && !p.single) return {mode:"dual",dual:pack(p),single:pack({}),random:pack({})};
+    var mode=(feetEnabled&&(p.mode==="single"||p.mode==="random"))?p.mode:"dual";
+    return {mode:mode,dual:pack(p.dual),single:pack(p.single),random:pack(p.random||p.single)};
   }
   function normalizeCheckins(c){
     var out={};
@@ -590,7 +713,7 @@ input[type=text]{width:170px}
         var g=Object.assign({},DEF_GLOBAL,o.global||{});
         g.times=normalizeTimes(g.times);
         var projects={};
-        for(var i=0;i<PID_LIST.length;i++){ var pid=PID_LIST[i]; projects[pid]=normalizeProject((o.projects||{})[pid]||{}); }
+        for(var i=0;i<PID_LIST.length;i++){ var pid=PID_LIST[i]; projects[pid]=normalizeProject((o.projects||{})[pid]||{}, hasFeet(pid)); }
         return {v:4,global:g,projects:projects,checkins:normalizeCheckins(o.checkins||{})};
       }
       var oldS=Object.assign({},OLD_DEF,o.settings||{});
@@ -599,16 +722,18 @@ input[type=text]{width:170px}
       var pel={};
       var keys=["bpm","volume","soundOn","tone","bgmOn","bgmVol","bgmStyle","reps","beats","gap"];
       for(var j=0;j<keys.length;j++){ var kk=keys[j]; if(oldS[kk]!==undefined) pel[kk]=oldS[kk]; }
-      var projs={ pelvic:normalizeProject(pel), ankle:normalizeProject({}), tiptoe:normalizeProject({}) };
+      var projs={ pelvic:normalizeProject(pel,false), ankle:normalizeProject({},true), tiptoe:normalizeProject({},true) };
       return {v:4,global:ng,projects:projs,checkins:normalizeCheckins(o.checkins||{})};
     }catch(e){
       var ps={};
-      for(var q=0;q<PID_LIST.length;q++) ps[PID_LIST[q]]=normalizeProject({});
+      for(var q=0;q<PID_LIST.length;q++) ps[PID_LIST[q]]=normalizeProject({}, hasFeet(PID_LIST[q]));
       return {v:4,global:Object.assign({},DEF_GLOBAL,{times:DEF_GLOBAL.times.slice()}),projects:ps,checkins:{}};
     }
   }
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(e){} }
-  function curSet(){ return data.projects[activePid] || data.projects.pelvic; }
+  function getMode(){ var p=data.projects[activePid]||data.projects.pelvic; return (hasFeet(activePid)&&(p.mode==="single"||p.mode==="random"))?p.mode:"dual"; }
+  function curSet(){ var p=data.projects[activePid]||data.projects.pelvic; if(!p.dual) return p; return p[getMode()]||p.dual; }
+  function curFeet(){ var s=curSet(); return s.feet||{L:{reps:s.reps,beats:s.beats,gap:s.gap},R:{reps:s.reps,beats:s.beats,gap:s.gap}}; }
   function dayKey(d){ var y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,"0"), day=String(d.getDate()).padStart(2,"0"); return y+"-"+m+"-"+day; }
   function pointsOn(k){ var c=data.checkins[k]; return c ? ((c.pelvic||0)+(c.ankle||0)+(c.tiptoe||0)) : 0; }
   function todayPoints(){ return pointsOn(dayKey(new Date())); }
@@ -630,6 +755,7 @@ input[type=text]{width:170px}
 
   /* ---------- Views ---------- */
   function show(name){
+    if(name!=="pick"){ var mo=$("modePickOverlay"); if(mo) mo.classList.remove("on"); }
     if(cdState && name!=="train") cancelCountdown();
     if(name!=="done") fwStop();
     if(name!=="settings" && name!=="projset" && typeof stopBgmPreview==="function"){ try{ stopBgmPreview(); }catch(e){} }
@@ -691,7 +817,7 @@ input[type=text]{width:170px}
       (function(pid){
         var pr=PROJECTS[pid];
         var card=document.createElement("div"); card.className="pcard";
-        var cog=document.createElement("button"); cog.className="pcog"; cog.textContent="⚙"; cog.title=pr.full+" 设置";
+        var cog=document.createElement("button"); cog.className="pcog"; cog.innerHTML='<span class="cog-ic">⚙</span>设置'; cog.title=pr.full+" 设置";
         cog.addEventListener("click",function(e){ e.stopPropagation(); activePid=pid; show("projset"); });
         var ico=document.createElement("div"); ico.className="pico"; ico.innerHTML=pr.icon;
         var nm=document.createElement("div"); nm.className="pname"; nm.textContent=pr.full;
@@ -714,6 +840,7 @@ input[type=text]{width:170px}
     $("trainTitle").textContent=pr.full;
     $("actLabel").textContent=pr.relax;
     $("actSub").textContent=pr.relaxSub;
+    var pbh=$("patBadge"); if(pbh && (!session || !session.running || !session.pattern)) pbh.textContent="";
     for(var i=0;i<PID_LIST.length;i++){
       var sv=$("buddy-"+PID_LIST[i]); if(sv) sv.classList.toggle("on", PID_LIST[i]===activePid);
     }
@@ -731,9 +858,36 @@ input[type=text]{width:170px}
   function applyBrand(){ $("brandName").textContent = data.global.stealth ? "专注计时器" : "工分"; }
 
   /* ---------- Settings: per project ---------- */
+  function renderPatternUI(s){
+    var box=$("patGrid"); box.textContent="";
+    for(var key in PATTERNS){
+      (function(k){
+        var b=document.createElement("button");
+        b.type="button";
+        b.className="pat-btn"+((s.pattern||"mix")===k?" on":"");
+        var bb=document.createElement("b"); bb.textContent=PATTERNS[k].name;
+        var sm=document.createElement("small"); sm.textContent=PATTERNS[k].hint;
+        b.appendChild(bb); b.appendChild(sm);
+        b.addEventListener("click",function(){ curSet().pattern=k; save(); renderPatternUI(curSet()); updatePlanSummary(); });
+        box.appendChild(b);
+      })(key);
+    }
+    $("groupNRow").style.display=(s.pattern==="group")?"":"none";
+    $("groupN").value=s.groupN||3;
+    $("patTip").textContent=PATTERNS[s.pattern||"mix"].hint;
+  }
   function applyProjectSettingsToUI(){
-    var s=curSet(), pr=PROJECTS[activePid];
-    $("projSetTitle").innerHTML=pr.full+" · <span>设置</span>";
+    var s=curSet(), pr=PROJECTS[activePid], md=getMode(), canFeet=hasFeet(activePid);
+    $("modeCard").style.display=canFeet?"":"none";
+    $("patternCard").style.display=(canFeet&&md==="single")?"":"none";
+    $("randomCard").style.display=(canFeet&&md==="random")?"":"none";
+    $("feetCard").style.display="none";
+    $("customCard").style.display="";
+    $("modeDual").classList.toggle("on",md==="dual");
+    $("modeSingle").classList.toggle("on",md==="single");
+    $("modeRandom").classList.toggle("on",md==="random");
+    $("modeTip").textContent=md==="random"?"节拍完全随机：三个阶段内多种编排穿插进行，每次都不同。":(md==="single"?"双脚分开双轨，可选用 5 种节拍编排，默认混合搭配。":"双脚同步 · 单条下落轨，节奏简单。");
+    $("projSetTitle").innerHTML=pr.full+(canFeet?" · <span>"+(md==="random"?"随机模式":md==="single"?"单脚模式":"双脚模式")+"</span>":"")+" · <span>设置</span>";
     $("bpmRange").value=s.bpm; $("bpmVal").textContent=s.bpm;
     $("volRange").value=Math.round(s.volume*100); $("volVal").textContent=Math.round(s.volume*100)+"%";
     $("soundOn").checked = s.soundOn!==false;
@@ -745,13 +899,20 @@ input[type=text]{width:170px}
     $("gapNum").value=s.gap;
     updatePlanSummary();
   }
-  function totalReps(){ var s=curSet(),n=0; for(var i=0;i<3;i++) n+=s.reps[i]; return n; }
+  function totalReps(){
+    var md=getMode(), s=curSet(), sum=0;
+    for(var i=0;i<3;i++) sum+=s.reps[i];
+    if(md==="dual"||!hasFeet(activePid)) return sum;
+    return patternNotesFor(sum,s,md==="random"?null:s.pattern);
+  }
   function planSeconds(){
-    var s=curSet(), spb=60/s.bpm, beats=8;
-    for(var i=0;i<3;i++){
-      if(i>0) beats+=2;
-      beats+=s.reps[i]*s.beats[i];
-      if(s.beats[i]>1) beats+=Math.max(0,s.reps[i]-1)*s.gap;
+    var md=getMode(), s=curSet(), spb=60/s.bpm, beats=8;
+    var qk=(md==="single"&&s.pattern==="quick");
+    for(var j=0;j<3;j++){
+      if(j>0) beats+=2;
+      var nbj=qk?1:s.beats[j];
+      beats+=s.reps[j]*nbj;
+      if(nbj>1) beats+=Math.max(0,s.reps[j]-1)*s.gap;
     }
     return Math.round(beats*spb);
   }
@@ -781,9 +942,27 @@ input[type=text]{width:170px}
   })(si); }
   $("gapNum").addEventListener("change",function(){ curSet().gap=clampInt(this.value,0,4,DEF_PROJECT.gap); this.value=curSet().gap; save(); updatePlanSummary(); });
   $("planReset").addEventListener("click",function(){
-    curSet().reps=DEF_PROJECT.reps.slice(); curSet().beats=DEF_PROJECT.beats.slice(); curSet().gap=DEF_PROJECT.gap;
+    var s=curSet();
+    s.reps=DEF_PROJECT.reps.slice(); s.beats=DEF_PROJECT.beats.slice(); s.gap=DEF_PROJECT.gap;
+    if(s.feet) s.feet={L:normalizeFootSet(DEF_FEET.L),R:normalizeFootSet(DEF_FEET.R)};
     save(); applyProjectSettingsToUI();
   });
+  $("groupN").addEventListener("change",function(){ curSet().groupN=clampInt(this.value,2,5,3); this.value=curSet().groupN; save(); updatePlanSummary(); });
+  $("mpDual").addEventListener("click",function(){ pickMode("dual"); });
+  $("mpSingle").addEventListener("click",function(){ pickMode("single"); });
+  $("mpRandom").addEventListener("click",function(){ pickMode("random"); });
+  $("mpCancel").addEventListener("click",function(){ closeModePick(); });
+  $("modeDual").addEventListener("click",function(){ var p=data.projects[activePid]; if(!hasFeet(activePid)||p.mode==="dual") return; p.mode="dual"; save(); applyProjectSettingsToUI(); });
+  $("modeSingle").addEventListener("click",function(){ var p=data.projects[activePid]; if(!hasFeet(activePid)||p.mode==="single") return; p.mode="single"; save(); applyProjectSettingsToUI(); });
+  $("modeRandom").addEventListener("click",function(){ var p=data.projects[activePid]; if(!hasFeet(activePid)||p.mode==="random") return; p.mode="random"; save(); applyProjectSettingsToUI(); });
+  for(var fi=0;fi<2;fi++){ (function(side){
+    var k=side?"R":"L";
+    for(var i2=0;i2<3;i2++){ (function(idx){
+      $("rep"+k+idx).addEventListener("change",function(){ var f=curFeet()[k]; f.reps[idx]=clampInt(this.value,1,60,DEF_PROJECT.reps[idx]); this.value=f.reps[idx]; save(); updatePlanSummary(); });
+      $("beat"+k+idx).addEventListener("change",function(){ var f=curFeet()[k]; f.beats[idx]=clampInt(this.value,1,6,DEF_PROJECT.beats[idx]); this.value=f.beats[idx]; save(); updatePlanSummary(); });
+    })(i2); }
+    $("gap"+k).addEventListener("change",function(){ var f=curFeet()[k]; f.gap=clampInt(this.value,0,4,DEF_PROJECT.gap); this.value=f.gap; save(); updatePlanSummary(); });
+  })(fi); }
   $("projBack").addEventListener("click",function(){ show("pick"); });
 
   $("stealthOn").addEventListener("change",function(){ data.global.stealth=this.checked; save(); applyBrand(); });
@@ -921,16 +1100,22 @@ input[type=text]{width:170px}
     }catch(e){ noiseBuf=null; }
     return noiseBuf;
   }
-  function playHit(kind, level, strong, when){
+  function playHit(kind, level, strong, when, foot){
     if(curSet().soundOn===false) return;
     var c=ensureAudio(); if(!c) return;
     var t=(typeof when==="number")?when:c.currentTime;
     var tone=curSet().tone||"crisp";
     var P;
-    if(tone==="soft") P={f:[440,523,349], td:.10, nd:.012, cut:2200, gain:.5};
-    else if(tone==="drum") P={f:[160,120,96], td:.14, nd:.030, cut:900, gain:1.0};
-    else P={f:[740,1046,620], td:.060, nd:.018, cut:5200, gain:.85};
+    if(tone==="soft") P={f:[440,523,349], td:.10, nd:.012, cut:2200, gain:.5, type:"sine"};
+    else if(tone==="drum") P={f:[160,120,96], td:.14, nd:.030, cut:900, gain:1.0, type:"sine"};
+    else if(tone==="wood") P={f:[440,587,330], td:.045, nd:.006, cut:1500, gain:.9, type:"triangle"};
+    else if(tone==="bell") P={f:[880,1175,784], td:.42, nd:.003, cut:8000, gain:.4, type:"sine"};
+    else if(tone==="snap") P={f:[1200,1500,900], td:.03, nd:.008, cut:6000, gain:.7, type:"triangle"};
+    else if(tone==="tick") P={f:[1600,1900,1300], td:.025, nd:.004, cut:9000, gain:.5, type:"square"};
+    else if(tone==="pure") P={f:[523,659,392], td:.18, nd:.002, cut:6000, gain:.35, type:"sine"};
+    else P={f:[740,1046,620], td:.060, nd:.018, cut:5200, gain:.85, type:"triangle"};
     var base=P.f[(level||0)%3] || P.f[0];
+    if(foot==="L") base*=0.84; else if(foot==="R") base*=1.19;
     if(kind==="prep") base=P.f[0]*0.82;
     else if(kind==="transition") base=P.f[1]*1.15;
     else if(kind==="release") base=P.f[2]*0.9;
@@ -951,7 +1136,7 @@ input[type=text]{width:170px}
     }catch(e){}
     try{
       var osc=c.createOscillator(), g=c.createGain();
-      osc.type=(tone==="drum")?"sine":(tone==="soft"?"sine":"triangle");
+      osc.type=P.type||"triangle";
       osc.frequency.setValueAtTime(base*1.18,t);
       osc.frequency.exponentialRampToValueAtTime(Math.max(40,base*0.72),t+P.td);
       g.gain.setValueAtTime(Math.max(amp,0.001),t);
@@ -964,7 +1149,11 @@ input[type=text]{width:170px}
     { name:"晨光 · 舒缓", chords:[[261.63,329.63,392.00],[196.00,246.94,392.00],[220.00,261.63,329.63],[174.61,220.00,261.63]], bass:[130.81,98.00,110.00,87.31], padType:"triangle", padVol:0.09, pad2Vol:0.05, arpVol:0.045, arpMul:2 },
     { name:"霓虹 · 律动", chords:[[261.63,311.13,392.00],[233.08,293.66,349.23],[207.65,261.63,311.13],[174.61,220.00,261.63]], bass:[130.81,116.54,103.83,87.31], padType:"sawtooth", padVol:0.045, pad2Vol:0.03, arpVol:0.075, arpMul:4 },
     { name:"森林 · 空灵", chords:[[220.00,329.63,440.00],[196.00,293.66,392.00],[174.61,261.63,349.23],[164.81,246.94,329.63]], bass:[110.00,98.00,87.31,82.41], padType:"sine", padVol:0.11, pad2Vol:0.06, arpVol:0.05, arpMul:4 },
-    { name:"星际 · 宽广", chords:[[261.63,329.63,493.88],[220.00,261.63,440.00],[196.00,246.94,392.00],[174.61,220.00,349.23]], bass:[130.81,110.00,98.00,87.31], padType:"triangle", padVol:0.10, pad2Vol:0.07, arpVol:0.035, arpMul:2 }
+    { name:"星际 · 宽广", chords:[[261.63,329.63,493.88],[220.00,261.63,440.00],[196.00,246.94,392.00],[174.61,220.00,349.23]], bass:[130.81,110.00,98.00,87.31], padType:"triangle", padVol:0.10, pad2Vol:0.07, arpVol:0.035, arpMul:2 },
+    { name:"午后 · 慵懒", chords:[[293.66,349.23,440.00],[261.63,329.63,392.00],[220.00,293.66,349.23],[246.94,311.13,392.00]], bass:[146.83,130.81,110.00,123.47], padType:"sine", padVol:0.10, pad2Vol:0.06, arpVol:0.030, arpMul:2 },
+    { name:"潮汐 · 起伏", chords:[[196.00,246.94,293.66],[174.61,220.00,261.63],[164.81,207.65,246.94],[146.83,196.00,233.08]], bass:[98.00,87.31,82.41,73.42], padType:"triangle", padVol:0.12, pad2Vol:0.07, arpVol:0.028, arpMul:1 },
+    { name:"竹林 · 清脆", chords:[[329.63,392.00,493.88],[293.66,349.23,440.00],[261.63,329.63,392.00],[246.94,293.66,369.99]], bass:[164.81,146.83,130.81,123.47], padType:"sine", padVol:0.06, pad2Vol:0.04, arpVol:0.090, arpMul:4 },
+    { name:"午夜 · 深邃", chords:[[220.00,261.63,329.63],[207.65,246.94,311.13],[185.00,220.00,277.18],[174.61,207.65,261.63]], bass:[110.00,103.83,92.50,87.31], padType:"sawtooth", padVol:0.035, pad2Vol:0.025, arpVol:0.040, arpMul:2 }
   ];
   function bgmPreset(){ var i=curSet().bgmStyle||0; return BGM_PRESETS[i]||BGM_PRESETS[0]; }
   function bgmTone(c, mg, when, freq, dur, vol, type, detune){
@@ -1023,31 +1212,94 @@ input[type=text]{width:170px}
   }
 
   /* ---------- Timeline / Training ---------- */
+  var RANDOM_POOL=["alt","together","group","quick","mix"], lastRandomPattern=null;
+  /* 随机模式：每次抽取一段编排块（左右轮换 / 双脚齐动 / 连左连右 / 左右连击 / 混合搭配） */
+  function randomBlock(s, prevPat){
+    var pool=RANDOM_POOL.slice();
+    if(prevPat && pool.length>1) pool=pool.filter(function(k){ return k!==prevPat; });
+    var k=pool[Math.floor(Math.random()*pool.length)];
+    lastRandomPattern=k;
+    return {pat:k, seq:patternSeq(s,k), short:(k==="quick")};
+  }
   function buildTimeline(bpm){
     var spb=60/bpm, beats=[], notes=[], t=0.25, bc=0;
     var levels=PROJECTS[activePid].levels;
-    function pushBeat(o){ o.time=t; o.down=(bc%4===0); beats.push(o); bc++; t+=spb; }
+    function pushBeat(o,foot){ o.time=t; o.down=(bc%4===0); if(foot) o.foot=foot; beats.push(o); bc++; t+=spb; }
     for(var p=4;p>=1;p--){ pushBeat({kind:"prep",prep:p,action:null,level:0}); }
-    var g=0, reps=curSet().reps, bpb=curSet().beats, gap=curSet().gap;
-    for(var li=0;li<levels.length;li++){
-      var lv=levels[li], nReps=reps[li], nBeats=bpb[li];
-      if(li>0){ pushBeat({kind:"transition",action:null,level:li}); pushBeat({kind:"transition",action:null,level:li}); }
+    var md=getMode(), s=curSet(), g=0;
+    var randomMode=(md==="random");
+    var pat=(md==="single")?s.pattern||"mix":null;
+    var randBlocks=[];
+    function addNote(level,foot,repsArr,beatsArr,gap){
+      var lv=levels[level], nReps=repsArr[level], nBeats=beatsArr[level], isShort=(nBeats===1);
       for(var r=0;r<nReps;r++){
         g++;
-        var repStart=t, isShort=(nBeats===1);
-        notes.push({ time:repStart, dur:nBeats*spb, short:isShort, level:li, rep:g, color:lv.color, cue:lv.cue, name:lv.name, hit:false, el:null });
+        var repStart=t;
+        notes.push({ time:repStart, dur:nBeats*spb, short:isShort, level:level, rep:g, foot:foot, color:lv.color, cue:lv.cue, name:lv.name, hit:false, el:null });
         for(var b=0;b<nBeats;b++){
-          var action = isShort ? "pulse" : (b%2===0?"contract":"release");
-          pushBeat({kind:"train",action:action,level:li,rep:g});
+          var action=isShort?"pulse":(b%2===0?"contract":"release");
+          pushBeat({kind:"train",action:action,level:level,rep:g},foot);
         }
-        if(!isShort && gap>0){ for(var q=0;q<gap;q++) pushBeat({kind:"rest",action:null,level:li,rep:g}); }
+        if(!isShort&&gap>0){ for(var q=0;q<gap;q++) pushBeat({kind:"rest",action:null,level:level,rep:g},foot); }
       }
     }
-    return {beats:beats, notes:notes, spb:spb, endTime:t, total:g};
+    function pushFootRep(level,f,nb,lv){
+      var isShort=(nb===1), repStart=t, sides=(f==="LR")?["L","R"]:[f];
+      for(var sd=0;sd<sides.length;sd++){
+        var ft=sides[sd]; g++;
+        notes.push({time:repStart,dur:nb*spb,short:isShort,level:level,rep:g,foot:ft,color:lv.color,cue:lv.cue+(ft?("（"+(ft==="L"?"左":"右")+"）"):""),name:lv.name,hit:false,el:null});
+      }
+      var beatFoot=(f==="LR")?"L":f;
+      for(var b2=0;b2<nb;b2++){ var action2=isShort?"pulse":(b2%2===0?"contract":"release"); pushBeat({kind:"train",action:action2,level:level,rep:g},beatFoot); }
+      if(!isShort&&s.gap>0){ for(var q2=0;q2<s.gap;q2++) pushBeat({kind:"rest",action:null,level:level,rep:g},beatFoot); }
+    }
+    if(randomMode){
+      for(var lj=0;lj<levels.length;lj++){
+        if(lj>0){ pushBeat({kind:"transition",action:null,level:lj}); pushBeat({kind:"transition",action:null,level:lj}); }
+        var remain=s.reps[lj], prevPat=null, blk=null, bidx=0;
+        while(remain>0){
+          if(!blk || bidx>=blk.seq.length){
+            blk=randomBlock(s,prevPat); prevPat=blk.pat; bidx=0;
+            if(randBlocks.indexOf(blk.pat)<0) randBlocks.push(blk.pat);
+          }
+          var f=blk.seq[bidx++]; remain--;
+          pushFootRep(lj,f,blk.short?1:s.beats[lj],levels[lj]);
+        }
+      }
+    } else if(!pat){
+      for(var li=0;li<levels.length;li++){
+        if(li>0){ pushBeat({kind:"transition",action:null,level:li}); pushBeat({kind:"transition",action:null,level:li}); }
+        addNote(li,null,s.reps,s.beats,s.gap);
+      }
+    } else {
+      var seq=patternSeq(s,pat), pidx=0, quick=(pat==="quick");
+      for(var lk=0;lk<levels.length;lk++){
+        if(lk>0){ pushBeat({kind:"transition",action:null,level:lk}); pushBeat({kind:"transition",action:null,level:lk}); }
+        var nb=quick?1:s.beats[lk];
+        for(var r2=0;r2<s.reps[lk];r2++) pushFootRep(lk,seq[pidx++%seq.length],nb,levels[lk]);
+      }
+    }
+    return {beats:beats, notes:notes, spb:spb, endTime:t, total:g, single:(!!pat||randomMode), pattern:randomMode?null:pat, randomSeq:randomMode?randBlocks:null};
   }
   function ease(t){ t=Math.max(0,Math.min(1,t)); return t*t*(3-2*t); }
   function wallNow(){ return (window.performance && performance.now) ? performance.now()/1000 : Date.now()/1000; }
   var HIT_ANIM=0.26;
+  var modePickPid=null;
+  function openModePick(pid){
+    modePickPid=pid;
+    $("mpProject").textContent=PROJECTS[pid].full;
+    var last=(data.projects[pid]&&data.projects[pid].mode)||"dual";
+    $("mpDual").classList.toggle("rec",last==="dual");
+    $("mpSingle").classList.toggle("rec",last==="single");
+    $("mpRandom").classList.toggle("rec",last==="random");
+    $("modePickOverlay").classList.add("on");
+  }
+  function closeModePick(){ $("modePickOverlay").classList.remove("on"); modePickPid=null; }
+  function pickMode(m){
+    var pid=modePickPid; if(!pid) return;
+    data.projects[pid].mode=m; save(); closeModePick();
+    startCountdown(function(){ startNow(); });
+  }
   function startTraining(pid){
     if(pid){
       if(session && session.running){
@@ -1059,6 +1311,7 @@ input[type=text]{width:170px}
         stopSession();
       }
       activePid=pid;
+      if(hasFeet(pid)){ openModePick(pid); return; }
     }
     if((session && session.running) || cdState) return;
     startCountdown(function(){ startNow(); });
@@ -1066,19 +1319,32 @@ input[type=text]{width:170px}
   function startNow(){
     var tl=buildTimeline(curSet().bpm);
     var wBase=wallNow();
-    session={running:true,wBase:wBase,beats:tl.beats,notes:tl.notes,spb:tl.spb,endTime:tl.endTime,total:tl.total,raf:0,sfxIdx:0,bgmIdx:0,paused:false,pauseAt:0,pid:activePid};
+    var dualTrack=hasFeet(activePid);
+    session={running:true,wBase:wBase,beats:tl.beats,notes:tl.notes,spb:tl.spb,endTime:tl.endTime,total:tl.total,raf:0,sfxIdx:0,bgmIdx:0,paused:false,pauseAt:0,pid:activePid,single:!!tl.single,dualFoot:dualTrack,pattern:tl.pattern||null};
+    var lane0=$("lane"); if(lane0) lane0.classList.toggle("dual",dualTrack);
     var po0=document.getElementById("pauseOverlay"); if(po0) po0.classList.remove("on");
     var pb0=document.getElementById("pauseBtn"); if(pb0) pb0.textContent="⏸ 暂停";
     $("tProgress").style.width="0%";
     $("tCount").textContent="0";
     $("tTotal").textContent=tl.total;
+    var pbEl=$("patBadge");
+    if(pbEl){
+      if(tl.randomSeq && tl.randomSeq.length){
+        var rn=[];
+        for(var ri=0;ri<tl.randomSeq.length;ri++){ var rnm=(PATTERNS[tl.randomSeq[ri]]||{}).name||tl.randomSeq[ri]; if(rn.indexOf(rnm)<0) rn.push(rnm); }
+        pbEl.textContent="本次穿插："+rn.join(" / ")+" · 每次不同";
+      } else if(tl.pattern){
+        pbEl.textContent="节拍编排："+((PATTERNS[tl.pattern]||{}).name||tl.pattern);
+      } else pbEl.textContent="";
+    }
     renderTrainHead();
     var layer=$("notes"); layer.textContent="";
     for(var n=0;n<tl.notes.length;n++){
       var note=tl.notes[n], el=document.createElement("div");
-      el.className="note "+(note.short?"short":"long");
+      el.className="note "+(note.short?"short":"long")+(note.foot?(" foot-"+note.foot):"");
       var seqHue=(note.rep%8)*13 - 45;
-      var noteCol="hsl("+((note.level*24+seqHue+360)%360)+",92%,60%)";
+      var footHue=note.foot==="L"?-16:(note.foot==="R"?16:0);
+      var noteCol="hsl("+((note.level*24+seqHue+footHue+360)%360)+",92%,60%)";
       note.dynColor=noteCol;
       el.style.setProperty("--nc",noteCol);
       el.style.display="none";
@@ -1147,8 +1413,9 @@ input[type=text]{width:170px}
           el.classList.remove("holding");
         }
       }
-      if(now>=nt.time && !nt.sounded){ playHit(nt.short?"pulse":"contract", nt.level, (nt.rep-1)%4===0); fxBurst(laneW/2*fxDpr, judgeY*fxDpr, nt.dynColor||nt.color, !nt.short); nt.sounded=true; }
-      if(!nt.short && now>=nt.time+nt.dur && !nt.released){ playHit("release", nt.level, false); fxBurst(laneW/2*fxDpr, judgeY*fxDpr, nt.dynColor||nt.color, false); nt.released=true; }
+      var fxX=(nt.foot==="L"?0.23:(nt.foot==="R"?0.77:0.5))*laneW*fxDpr;
+      if(now>=nt.time && !nt.sounded){ playHit(nt.short?"pulse":"contract", nt.level, (nt.rep-1)%4===0, undefined, nt.foot); fxBurst(fxX, judgeY*fxDpr, nt.dynColor||nt.color, !nt.short); nt.sounded=true; }
+      if(!nt.short && now>=nt.time+nt.dur && !nt.released){ playHit("release", nt.level, false, undefined, nt.foot); fxBurst(fxX, judgeY*fxDpr, nt.dynColor||nt.color, false); nt.released=true; }
       if(now>=nt.time && now<nt.time+nt.dur && !active) active=nt;
       if(!nextN && nt.time>now) nextN=nt;
       if(now>=nt.time+nt.dur && (!lastDone || nt.time>lastDone.time)) lastDone=nt;
@@ -1220,14 +1487,26 @@ input[type=text]{width:170px}
       if(ring){ ring.setAttribute("stroke",color); ring.setAttribute("opacity",(0.4+k*0.4).toFixed(2)); }
       if(core){ core.setAttribute("fill",color); core.setAttribute("opacity",(0.6+k*0.4).toFixed(2)); }
       var mov=svg.querySelector(".anim-core");
+      var ftr=active&&active.foot?active.foot:null;
+      var dualFoot=!!(session&&session.dualFoot);
       if(mov){
         if(pid==="pelvic"){
           var sc=(1-k*0.015).toFixed(3), ox=(60-60*sc).toFixed(1), oy=(60-60*sc-k*3).toFixed(1);
           mov.setAttribute("transform","translate("+ox+","+oy+") scale("+sc+")");
         }else if(pid==="ankle"){
-          mov.setAttribute("transform","translate(0,"+(-k*5).toFixed(1)+")");
+          mov.setAttribute("transform",(dualFoot&&ftr)?"translate(0,0)":"translate(0,"+(-k*5).toFixed(1)+")");
+          var al=$("ankleFootL"), ar=$("ankleFootR");
+          if(al&&ar){
+            al.setAttribute("transform","translate(0,"+((dualFoot&&ftr==="L")?-k*7:0).toFixed(1)+")");
+            ar.setAttribute("transform","translate(0,"+((dualFoot&&ftr==="R")?-k*7:0).toFixed(1)+")");
+          }
         }else if(pid==="tiptoe"){
-          mov.setAttribute("transform","translate(0,"+(-k*7).toFixed(1)+")");
+          mov.setAttribute("transform",(dualFoot&&ftr)?"translate(0,0)":"translate(0,"+(-k*7).toFixed(1)+")");
+          var tlF=$("tiptoeFootL"), trF=$("tiptoeFootR");
+          if(tlF&&trF){
+            tlF.setAttribute("transform","translate(0,"+((dualFoot&&ftr==="L")?-k*9:0).toFixed(1)+")");
+            trF.setAttribute("transform","translate(0,"+((dualFoot&&ftr==="R")?-k*9:0).toFixed(1)+")");
+          }
         }
       }
     }
