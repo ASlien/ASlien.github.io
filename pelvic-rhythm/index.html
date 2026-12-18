@@ -289,6 +289,22 @@ input[type=text]{width:170px}
 .toggle input:checked+.sl::before{transform:translateX(20px)}
 .times{display:flex;gap:8px;flex-wrap:wrap}
 .times input{max-width:110px}
+/* ---- reminder settings ---- */
+.time-list{display:flex;flex-direction:column;gap:8px}
+.time-block{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.time-block .tb-no{font-family:"Outfit",sans-serif;font-size:12px;color:var(--accent);min-width:26px}
+.time-block input[type=time]{flex:1;max-width:none;border:none;background:transparent;padding:4px 0}
+.time-del{width:30px;height:30px;flex:0 0 30px;border-radius:9px;border:1px solid rgba(248,113,113,.35);background:rgba(248,113,113,.10);color:#f87171;font-size:15px;line-height:1;cursor:pointer}
+.time-del:active{background:rgba(248,113,113,.22)}
+.time-add{width:100%;margin-top:10px;background:transparent;border:1px dashed var(--accent);color:var(--accent);border-radius:12px;padding:11px;font-size:13px;font-weight:700;cursor:pointer}
+.time-add:active{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.time-add:disabled{border-color:var(--line);color:var(--muted);cursor:default}
+.remind-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rm-btn{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:14px;padding:12px 8px;font-size:13px;font-weight:700;cursor:pointer;line-height:1.3}
+.rm-btn small{display:block;font-size:10px;font-weight:400;margin-top:5px;color:var(--muted)}
+.rm-btn.on{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.rm-btn.on small{color:var(--accent)}
+.iv-next{font-size:11px;color:var(--muted);line-height:1.6;margin-top:10px;padding:8px 10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px}
 .badge-soon{font-size:11px;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:3px 8px}
 .disclaimer{font-size:11px;color:var(--muted);line-height:1.7;padding:4px 6px 16px}
 .set-back{width:100%;margin-bottom:16px;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:14px;padding:12px;font-size:13px;cursor:pointer}
@@ -557,11 +573,34 @@ input[type=text]{width:170px}
         <div class="card">
           <h3>提醒</h3>
           <div class="row"><div class="k">定时提醒<small>网页版仅在页面打开时有效</small></div><label class="toggle"><input type="checkbox" id="remindOn"><span class="sl"></span></label></div>
-          <div class="row"><div class="k">提醒时间</div><div class="times">
-            <input type="time" id="time0" value="08:00"><input type="time" id="time1" value="12:30"><input type="time" id="time2" value="21:00">
-          </div></div>
-          <div class="row" style="border:none"><div class="k">隐蔽通知文案<small>默认不含敏感字样</small></div></div>
-          <input type="text" id="notifyText" value="该活动一下了" style="width:100%;max-width:none">
+          <div class="row" style="border:none"><div class="k">每日通知我攒工分<small>当天工分未满 3 分时，每天提醒一次</small></div><label class="toggle"><input type="checkbox" id="dailyNotify"><span class="sl"></span></label></div>
+          <div id="dailyCard" style="display:none">
+            <div class="row"><div class="k">每日通知时间</div><input type="time" id="dailyTime" value="20:00"></div>
+            <div class="row" style="border:none"><div class="k">每日通知文案<small>自定义提醒文字</small></div></div>
+            <input type="text" id="dailyText" style="width:100%;max-width:none">
+          </div>
+        </div>
+        <div class="card" id="remindCard">
+          <h3>定时提醒方式</h3>
+          <div class="remind-switch">
+            <button type="button" class="rm-btn on" id="rmTimes">按时间点<small>可添加多个时间点</small></button>
+            <button type="button" class="rm-btn" id="rmInterval">隔一段时间<small>开始时间 + 间隔</small></button>
+          </div>
+          <div class="mode-tip">两种方式只能选择一种：切换后仅按当前方式提醒，各自的通知文案单独保存。</div>
+          <div id="timesPane">
+            <div class="row" style="border:none;padding-bottom:6px"><div class="k">提醒时间点<small>每个时间点提醒一次，可自由增删</small></div></div>
+            <div class="time-list" id="timeList"></div>
+            <button type="button" class="time-add" id="addTime">＋ 添加时间点</button>
+            <div class="row" style="border:none;padding-top:14px"><div class="k">通知文案<small>按时间点提醒时使用</small></div></div>
+            <input type="text" id="timesText" style="width:100%;max-width:none">
+          </div>
+          <div id="ivPane" style="display:none">
+            <div class="row"><div class="k">开始时间点<small>每天从这个时间开始</small></div><input type="time" id="ivStart" value="09:00"></div>
+            <div class="row"><div class="k">提醒间隔<small>每隔多久提醒下一次</small></div><div class="v"><input class="cnum" type="number" id="ivEvery" value="60"> 分钟</div></div>
+            <div class="iv-next" id="ivNext"></div>
+            <div class="row" style="border:none;padding-top:14px"><div class="k">通知文案<small>间隔提醒时使用</small></div></div>
+            <input type="text" id="ivText" style="width:100%;max-width:none">
+          </div>
         </div>
         <div class="card">
           <h3>隐蔽模式</h3>
@@ -650,7 +689,20 @@ input[type=text]{width:170px}
     return c;
   }
   var DEF_FEET = { L:{reps:[15,25,10],beats:[2,1,2],gap:1}, R:{reps:[15,25,10],beats:[2,1,2],gap:1} };
-  var DEF_GLOBAL  = { remindOn:false, times:["08:00","12:30","21:00"], notifyText:"该活动一下了", stealth:false };
+  var DEF_GLOBAL  = {
+    remindOn:false,
+    remindMode:"times",              /* "times" | "interval"，互斥 */
+    times:["08:00","12:30","21:00"], /* 时间点模式：可增删多个 */
+    timesText:"该活动一下了",          /* 时间点模式通知文案 */
+    ivStart:"09:00",                 /* 间隔模式：开始时间点 */
+    ivEvery:60,                      /* 间隔模式：间隔分钟 */
+    ivText:"该活动一下了",             /* 间隔模式通知文案 */
+    dailyNotify:false,               /* 每日通知我攒工分 */
+    dailyTime:"20:00",
+    dailyText:"今天的工分还没攒满，来练一组吧",
+    notifyText:"该活动一下了",        /* 兼容旧版字段 */
+    stealth:false
+  };
   var OLD_DEF = { bpm:75, volume:0.7, soundOn:true, tone:"crisp", bgmOn:true, bgmVol:0.35, bgmStyle:0, notifyText:"该活动一下了", stealth:false, remindOn:false, times:["08:00","12:30","21:00"], reps:[15,25,10], beats:[2,1,2], gap:1, v:3 };
   function hasFeet(pid){ return pid==="ankle"||pid==="tiptoe"; }
 
@@ -659,9 +711,27 @@ input[type=text]{width:170px}
   function clampInt(v,lo,hi,def){ v=parseInt(v,10); return isFinite(v)?Math.max(lo,Math.min(hi,v)):def; }
   function clampNum(v,lo,hi,def){ v=parseFloat(v); return isFinite(v)?Math.max(lo,Math.min(hi,v)):def; }
   function normalizeTimes(t){
-    var out=DEF_GLOBAL.times.slice();
-    if(Array.isArray(t)) for(var i=0;i<3;i++) if(/^\d{2}:\d{2}$/.test(t[i]||"")) out[i]=t[i];
+    var out=[];
+    if(Array.isArray(t)) for(var i=0;i<t.length && out.length<12;i++){
+      if(/^\d{2}:\d{2}$/.test(t[i]||"")) out.push(t[i]);
+    }
+    if(!out.length) out=DEF_GLOBAL.times.slice();
     return out;
+  }
+  function normalizeHHMM(v,def){ return /^\d{2}:\d{2}$/.test(v||"")?v:def; }
+  function normalizeGlobal(g){
+    g=g||{};
+    var o=Object.assign({},DEF_GLOBAL,g);
+    o.times=normalizeTimes(o.times);
+    o.remindMode=(o.remindMode==="interval")?"interval":"times";
+    o.ivEvery=clampInt(o.ivEvery,5,240,DEF_GLOBAL.ivEvery);
+    o.ivStart=normalizeHHMM(o.ivStart,DEF_GLOBAL.ivStart);
+    o.dailyTime=normalizeHHMM(o.dailyTime,DEF_GLOBAL.dailyTime);
+    /* 旧版只有 notifyText：迁移为两种模式各自的初始文案；新版字段优先 */
+    o.timesText=String(g.timesText||g.notifyText||DEF_GLOBAL.timesText);
+    o.ivText=String(g.ivText||g.notifyText||DEF_GLOBAL.ivText);
+    o.dailyText=String(g.dailyText||DEF_GLOBAL.dailyText);
+    return o;
   }
   function normalizeFootSet(o){
     var s={}, d=DEF_PROJECT;
@@ -710,15 +780,14 @@ input[type=text]{width:170px}
     try{
       var raw=localStorage.getItem(KEY), o=raw?JSON.parse(raw):{};
       if(o.v===4 && o.projects && o.global){
-        var g=Object.assign({},DEF_GLOBAL,o.global||{});
-        g.times=normalizeTimes(g.times);
+        var g=normalizeGlobal(o.global||{});
         var projects={};
         for(var i=0;i<PID_LIST.length;i++){ var pid=PID_LIST[i]; projects[pid]=normalizeProject((o.projects||{})[pid]||{}, hasFeet(pid)); }
         return {v:4,global:g,projects:projects,checkins:normalizeCheckins(o.checkins||{})};
       }
       var oldS=Object.assign({},OLD_DEF,o.settings||{});
       if(oldS.v!==3 && oldS.bpm===100) oldS.bpm=DEF_PROJECT.bpm;
-      var ng={ remindOn:!!oldS.remindOn, times:normalizeTimes(oldS.times), notifyText:oldS.notifyText||DEF_GLOBAL.notifyText, stealth:!!oldS.stealth };
+      var ng=normalizeGlobal({ remindOn:!!oldS.remindOn, times:normalizeTimes(oldS.times), notifyText:oldS.notifyText||DEF_GLOBAL.notifyText, stealth:!!oldS.stealth });
       var pel={};
       var keys=["bpm","volume","soundOn","tone","bgmOn","bgmVol","bgmStyle","reps","beats","gap"];
       for(var j=0;j<keys.length;j++){ var kk=keys[j]; if(oldS[kk]!==undefined) pel[kk]=oldS[kk]; }
@@ -727,7 +796,7 @@ input[type=text]{width:170px}
     }catch(e){
       var ps={};
       for(var q=0;q<PID_LIST.length;q++) ps[PID_LIST[q]]=normalizeProject({}, hasFeet(PID_LIST[q]));
-      return {v:4,global:Object.assign({},DEF_GLOBAL,{times:DEF_GLOBAL.times.slice()}),projects:ps,checkins:{}};
+      return {v:4,global:normalizeGlobal({}),projects:ps,checkins:{}};
     }
   }
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(e){} }
@@ -847,12 +916,59 @@ input[type=text]{width:170px}
   }
 
   /* ---------- Settings: global ---------- */
+  function renderTimeList(){
+    var box=$("timeList"); box.textContent="";
+    var ts=data.global.times;
+    for(var i=0;i<ts.length;i++){ (function(idx){
+      var row=document.createElement("div"); row.className="time-block";
+      var no=document.createElement("span"); no.className="tb-no"; no.textContent=String(idx+1).padStart(2,"0");
+      var inp=document.createElement("input"); inp.type="time"; inp.value=ts[idx];
+      inp.addEventListener("change",function(){ data.global.times[idx]=normalizeHHMM(this.value,DEF_GLOBAL.times[0]); save(); });
+      var del=document.createElement("button"); del.type="button"; del.className="time-del"; del.textContent="✕"; del.title="删除该时间点";
+      del.addEventListener("click",function(){
+        if(data.global.times.length<=1) return;
+        data.global.times.splice(idx,1); save(); renderTimeList();
+      });
+      row.appendChild(no); row.appendChild(inp); row.appendChild(del);
+      box.appendChild(row);
+    })(i); }
+    var full=ts.length>=12;
+    $("addTime").disabled=full;
+    $("addTime").textContent=full?"已达上限（12 个时间点）":"＋ 添加时间点";
+  }
+  function fmtMin(m){
+    if(m>=1440) return "次日";
+    return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+  }
+  function ivNextText(){
+    var g=data.global;
+    if(g.remindMode!=="interval") return "";
+    var st=toMin(g.ivStart), ev=g.ivEvery;
+    return "从 "+g.ivStart+" 开始，每 "+ev+" 分钟提醒一次（"+g.ivStart+" → "+fmtMin(st+ev)+" → "+fmtMin(st+2*ev)+" …），当日有效，次日从开始时间重新计算。";
+  }
+  function renderRemindUI(){
+    var g=data.global, md=g.remindMode;
+    $("rmTimes").classList.toggle("on", md==="times");
+    $("rmInterval").classList.toggle("on", md==="interval");
+    $("timesPane").style.display=(md==="times")?"":"none";
+    $("ivPane").style.display=(md==="interval")?"":"none";
+    $("remindCard").style.opacity=g.remindOn?"1":".55";
+    $("dailyCard").style.display=g.dailyNotify?"":"none";
+    $("dailyTime").value=g.dailyTime;
+    $("dailyText").value=g.dailyText;
+    $("timesText").value=g.timesText;
+    $("ivText").value=g.ivText;
+    $("ivStart").value=g.ivStart;
+    $("ivEvery").value=g.ivEvery;
+    $("ivNext").textContent=ivNextText();
+    renderTimeList();
+  }
   function applyGlobalSettingsToUI(){
     var g=data.global;
     $("remindOn").checked=g.remindOn;
+    $("dailyNotify").checked=g.dailyNotify;
     $("stealthOn").checked=g.stealth;
-    $("notifyText").value=g.notifyText;
-    for(var i=0;i<3;i++) $("time"+i).value=g.times[i];
+    renderRemindUI();
     applyBrand();
   }
   function applyBrand(){ $("brandName").textContent = data.global.stealth ? "专注计时器" : "工分"; }
@@ -967,15 +1083,58 @@ input[type=text]{width:170px}
   $("projBack").addEventListener("click",function(){ show("pick"); });
 
   $("stealthOn").addEventListener("change",function(){ data.global.stealth=this.checked; save(); applyBrand(); });
-  $("notifyText").addEventListener("change",function(){ data.global.notifyText=this.value||DEF_GLOBAL.notifyText; save(); });
-  for(var ti=0;ti<3;ti++){ (function(idx){
-    $("time"+idx).addEventListener("change",function(){ data.global.times[idx]=this.value; save(); });
-  })(ti); }
+  /* 两种提醒方式各自独立的通知文案接口 */
+  $("timesText").addEventListener("change",function(){ data.global.timesText=this.value||DEF_GLOBAL.timesText; this.value=data.global.timesText; save(); });
+  $("ivText").addEventListener("change",function(){ data.global.ivText=this.value||DEF_GLOBAL.ivText; this.value=data.global.ivText; save(); });
+  $("dailyText").addEventListener("change",function(){ data.global.dailyText=this.value||DEF_GLOBAL.dailyText; this.value=data.global.dailyText; save(); });
+  $("dailyTime").addEventListener("change",function(){ data.global.dailyTime=normalizeHHMM(this.value,DEF_GLOBAL.dailyTime); save(); });
+  $("ivStart").addEventListener("change",function(){ data.global.ivStart=normalizeHHMM(this.value,DEF_GLOBAL.ivStart); save(); $("ivNext").textContent=ivNextText(); });
+  $("ivEvery").addEventListener("change",function(){ data.global.ivEvery=clampInt(this.value,5,240,DEF_GLOBAL.ivEvery); this.value=data.global.ivEvery; save(); $("ivNext").textContent=ivNextText(); });
+  $("addTime").addEventListener("click",function(){
+    var ts=data.global.times;
+    if(ts.length>=12) return;
+    var last=ts[ts.length-1].split(":"), m=(+last[0])*60+(+last[1])+60;
+    if(m>=1440) m=0;
+    ts.push(String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"));
+    save(); renderTimeList();
+  });
+  function setRemindMode(md){ data.global.remindMode=md; lastSlot=""; save(); renderRemindUI(); }
+  $("rmTimes").addEventListener("click",function(){ setRemindMode("times"); });
+  $("rmInterval").addEventListener("click",function(){ setRemindMode("interval"); });
   $("remindOn").addEventListener("change",function(){
     var on=this.checked;
     if(on && "Notification" in window && Notification.permission==="default"){ Notification.requestPermission(); }
-    data.global.remindOn=on; save();
+    data.global.remindOn=on; save(); renderRemindUI();
   });
+  $("dailyNotify").addEventListener("change",function(){
+    var on=this.checked;
+    if(on && "Notification" in window && Notification.permission==="default"){ Notification.requestPermission(); }
+    data.global.dailyNotify=on; save(); renderRemindUI();
+  });
+
+  /* ---------- Screen Wake Lock: keep screen on during training ---------- */
+  var wakeLock=null, wakeWant=false;
+  function wakeOn(){
+    wakeWant=true;
+    if(wakeLock) return;
+    if(typeof navigator==="undefined" || !navigator.wakeLock || !navigator.wakeLock.request) return;
+    try{
+      navigator.wakeLock.request("screen").then(function(l){
+        wakeLock=l;
+        try{ l.addEventListener("release",function(){ if(wakeLock===l) wakeLock=null; }); }catch(e){}
+        if(!wakeWant){ try{ l.release(); }catch(e){} wakeLock=null; }
+      }).catch(function(){ wakeLock=null; });
+    }catch(e){}
+  }
+  function wakeOff(){
+    wakeWant=false;
+    if(wakeLock){ try{ wakeLock.release(); }catch(e){} wakeLock=null; }
+  }
+  if(typeof document!=="undefined" && document.addEventListener){
+    document.addEventListener("visibilitychange",function(){
+      if(document.visibilityState==="visible" && wakeWant && session && session.running) wakeOn();
+    });
+  }
 
   /* ---------- Countdown 3s ---------- */
   var cdState=null;
@@ -990,6 +1149,7 @@ input[type=text]{width:170px}
   function startCountdown(done){
     var ov=document.getElementById("cdOverlay"), numEl=document.getElementById("cdNum"), prog=document.getElementById("cdProg");
     if(!ov||!numEl||!prog){ done(); return; }
+    wakeOn();
     cancelCountdown(); ov.classList.add("on");
     show("train");
     ensureAudio();
@@ -1558,6 +1718,7 @@ input[type=text]{width:170px}
   function togglePause(){ if(session&&session.paused) resumeTraining(); else pauseTraining(false); }
 
   function stopSession(){
+    wakeOff();
     cancelCountdown();
     fxParts=[]; fxRings=[];
     var cv=document.getElementById("fx"); if(cv){ try{ cv.getContext("2d").clearRect(0,0,cv.width,cv.height); }catch(e){} }
@@ -1640,14 +1801,32 @@ input[type=text]{width:170px}
   }
 
   /* ---------- Reminder ---------- */
-  var lastSlot="";
+  var lastSlot="", lastDaily="";
+  function hhmm(d){ return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
+  function toMin(s){ var p=String(s||"").split(":"); return (+p[0])*60+(+p[1]); }
+  function fireNotify(text,body){
+    if(!("Notification" in window)||Notification.permission!=="granted") return false;
+    try{ new Notification(text||DEF_GLOBAL.notifyText,{body:body||"点击可回到训练"}); }catch(e){}
+    return true;
+  }
   setInterval(function(){
-    if(!data.global.remindOn) return;
-    if(!("Notification" in window)||Notification.permission!=="granted") return;
-    var d=new Date(), hh=String(d.getHours()).padStart(2,"0"), mm=String(d.getMinutes()).padStart(2,"0"), slot=hh+":"+mm;
-    if(data.global.times.indexOf(slot)>=0 && slot!==lastSlot){
-      try{ new Notification(data.global.notifyText,{body:"点击可回到训练"}); }catch(e){}
-      lastSlot=slot;
+    var g=data.global, d=new Date(), slot=hhmm(d), mins=d.getHours()*60+d.getMinutes();
+    /* 1) 每日通知我攒工分：独立开关，当日工分未满 3 分时每天一次 */
+    if(g.dailyNotify && slot===g.dailyTime && lastDaily!==dayKey(d)+slot && todayPoints()<3){
+      if(fireNotify(g.dailyText,"今天还差 "+(3-todayPoints())+" 分，点击可回到训练")) lastDaily=dayKey(d)+slot;
+    }
+    if(!g.remindOn) return;
+    /* 2) 定时提醒：两种模式互斥，只按当前选中方式触发 */
+    if(g.remindMode==="times"){
+      if(g.times.indexOf(slot)>=0 && slot!==lastSlot){
+        if(fireNotify(g.timesText)) lastSlot=slot;
+      }
+    }else{
+      var st=toMin(g.ivStart), ev=g.ivEvery;
+      if(mins>=st && ev>0 && ((mins-st)%ev)===0){
+        var tag="iv:"+dayKey(d)+":"+slot;
+        if(lastSlot!==tag){ if(fireNotify(g.ivText,"每 "+ev+" 分钟一次 · 点击可回到训练")) lastSlot=tag; }
+      }
     }
   },20000);
 
@@ -1660,7 +1839,7 @@ input[type=text]{width:170px}
   $("pauseBtn").addEventListener("click",togglePause);
   $("pauseResume").addEventListener("click",resumeTraining);
   $("pauseQuit").addEventListener("click",function(){ abort(); });
-  $("cdCancel").addEventListener("click",function(){ cancelCountdown(); show("pick"); });
+  $("cdCancel").addEventListener("click",function(){ wakeOff(); cancelCountdown(); show("pick"); });
   $("doneHome").addEventListener("click",function(){ show("home"); });
 
   applyBrand();
