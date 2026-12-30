@@ -1,1047 +1,891 @@
 <!DOCTYPE html>
-
-
-
-  
-
-
-<html class="theme-next pisces use-motion" lang>
-<head><meta name="generator" content="Hexo 3.8.0">
-  <meta charset="UTF-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#222">
-
-
-
-
-
-
-
-
-
-<meta http-equiv="Cache-Control" content="no-transform">
-<meta http-equiv="Cache-Control" content="no-siteapp">
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-  
-  <link href="/lib/fancybox/source/jquery.fancybox.css?v=2.1.5" rel="stylesheet" type="text/css">
-
-
-
-
-
-
-
-<link href="/lib/font-awesome/css/font-awesome.min.css?v=4.6.2" rel="stylesheet" type="text/css">
-
-<link href="/css/main.css?v=5.1.4" rel="stylesheet" type="text/css">
-
-
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png?v=5.1.4">
-
-
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png?v=5.1.4">
-
-
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png?v=5.1.4">
-
-
-  <link rel="mask-icon" href="/images/logo.svg?v=5.1.4" color="#222">
-
-
-
-
-
-  <meta name="keywords" content="Hexo, NexT">
-
-
-
-
-
-
-
-
-
-
-<meta name="description" content="ASlien Personal Page wenjian065">
-<meta property="og:type" content="website">
-<meta property="og:title" content="ASlien">
-<meta property="og:url" content="http://yoursite.com/index.html">
-<meta property="og:site_name" content="ASlien">
-<meta property="og:description" content="ASlien Personal Page wenjian065">
-<meta property="og:locale" content="default">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="ASlien">
-<meta name="twitter:description" content="ASlien Personal Page wenjian065">
-
-
-
-<script type="text/javascript" id="hexo.configurations">
-  var NexT = window.NexT || {};
-  var CONFIG = {
-    root: '/',
-    scheme: 'Pisces',
-    version: '5.1.4',
-    sidebar: {"position":"left","display":"post","offset":12,"b2t":false,"scrollpercent":false,"onmobile":false},
-    fancybox: true,
-    tabs: true,
-    motion: {"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},
-    duoshuo: {
-      userId: '0',
-      author: 'Author'
-    },
-    algolia: {
-      applicationID: '',
-      apiKey: '',
-      indexName: '',
-      hits: {"per_page":10},
-      labels: {"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}
-    }
-  };
-</script>
-
-
-
-  <link rel="canonical" href="http://yoursite.com/">
-
-
-
-
-
-  <title>ASlien</title>
-  
-
-
-
-
-
-
-
-
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070B14">
+<meta name="description" content="ASlien 的个人专属应用网站：关于作者、工分在线网页版、starCheck 观星台、智能体缓存清理助手。">
+<title>ASlien · 个人应用空间</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070B14'/%3E%3Cpath d='M32 12l4.6 13.4L50 30l-13.4 4.6L32 48l-4.6-13.4L14 30l13.4-4.6z' fill='%235AD8E8'/%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   ASlien · Personal App Hub
+   设计基调：夜间天文台（与 starCheck 同源），青蓝微光 + 花开暖意
+   ============================================================ */
+:root{
+  --bg:#070B14;
+  --bg-soft:#0B1220;
+  --surface:rgba(14,22,38,.72);
+  --surface-strong:rgba(17,27,46,.94);
+  --line:rgba(120,170,210,.14);
+  --line-strong:rgba(90,216,232,.36);
+  --text:#E8F1FA;
+  --text-dim:#9AAEC4;
+  --text-faint:#637A94;
+  --cyan:#5AD8E8;
+  --mint:#4FDDA5;
+  --amber:#F5B971;
+  --violet:#B39DFF;
+  --blossom:#F2B8C6;
+  --radius:22px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-soft:cubic-bezier(.4,0,.2,1);
+  --shadow:0 24px 70px -28px rgba(0,0,0,.85);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+body.modal-open{overflow:hidden}
+::selection{background:rgba(90,216,232,.28);color:#fff}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* ---------- 背景层 ---------- */
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.72}
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aurora span{
+  position:absolute;border-radius:50%;filter:blur(90px);opacity:.22;
+  will-change:transform;
+}
+.aurora .a1{width:48vw;height:48vw;left:-14vw;top:-18vw;background:radial-gradient(circle,#2B8CA8,transparent 68%);animation:drift1 26s var(--ease-soft) infinite alternate}
+.aurora .a2{width:42vw;height:42vw;right:-12vw;top:12vh;background:radial-gradient(circle,#1E6E63,transparent 68%);animation:drift2 32s var(--ease-soft) infinite alternate}
+.aurora .a3{width:36vw;height:36vw;left:24vw;bottom:-18vw;background:radial-gradient(circle,#7D5A9E,transparent 70%);opacity:.14;animation:drift3 38s var(--ease-soft) infinite alternate}
+@keyframes drift1{to{transform:translate(8vw,6vh) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-7vw,9vh) scale(1.08)}}
+@keyframes drift3{to{transform:translate(6vw,-8vh) scale(1.15)}}
+.grid-overlay{
+  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(120,170,210,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,210,.045) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 10%,transparent 100%);
+}
+.scroll-progress{
+  position:fixed;top:0;left:0;height:2px;width:0;z-index:60;
+  background:linear-gradient(90deg,var(--cyan),var(--mint),var(--blossom));
+  box-shadow:0 0 12px rgba(90,216,232,.7);
+  transition:width .08s linear;
+}
+
+/* ---------- 导航 ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px clamp(20px,5vw,64px);
+  transition:background .45s var(--ease),border-color .45s var(--ease),padding .45s var(--ease);
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{
+  background:rgba(7,11,20,.76);
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  border-bottom-color:var(--line);
+  padding-top:12px;padding-bottom:12px;
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.04em}
+.brand-mark{
+  width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(135deg,rgba(90,216,232,.18),rgba(79,221,165,.08));
+  border:1px solid rgba(90,216,232,.32);
+  box-shadow:0 0 24px -8px rgba(90,216,232,.5);
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease);
+}
+.brand:hover .brand-mark{transform:rotate(90deg) scale(1.06);box-shadow:0 0 32px -6px rgba(90,216,232,.75)}
+.brand-mark svg{width:20px;height:20px;color:var(--cyan)}
+.brand-name{font-size:16px}
+.brand-name em{font-style:normal;color:var(--text-faint);font-weight:500;font-size:12px;margin-left:8px;letter-spacing:.12em}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-links a{
+  position:relative;padding:8px 14px;border-radius:10px;font-size:13.5px;color:var(--text-dim);
+  transition:color .3s var(--ease),background .3s var(--ease);
+}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:rgba(255,255,255,.05)}
+.nav-links a.active::after{
+  content:"";position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--cyan),var(--mint));
+}
+.nav-gh{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 14px;margin-left:8px;
+  border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--text-dim);
+  transition:all .35s var(--ease);
+}
+.nav-gh:hover{border-color:var(--line-strong);color:var(--cyan);background:rgba(90,216,232,.07);transform:translateY(-1px)}
+.nav-gh svg{width:16px;height:16px}
+
+/* ---------- 容器 ---------- */
+.wrap{position:relative;z-index:2;width:min(1200px,calc(100% - 48px));margin:0 auto}
+
+/* ---------- Hero ---------- */
+.hero{min-height:min(88vh,760px);display:flex;flex-direction:column;justify-content:center;padding:140px 0 80px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:9px;align-self:flex-start;
+  padding:7px 15px;border-radius:999px;font-size:12.5px;letter-spacing:.04em;
+  color:var(--cyan);background:rgba(90,216,232,.08);border:1px solid rgba(90,216,232,.22);
+  opacity:0;transform:translateY(14px);animation:rise .8s var(--ease) .1s forwards;
+}
+.pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(79,221,165,.6);animation:pulse 2.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(79,221,165,0)}100%{box-shadow:0 0 0 0 rgba(79,221,165,0)}}
+.hero-title{
+  margin-top:28px;font-size:clamp(52px,9vw,108px);line-height:1.02;font-weight:800;letter-spacing:-.045em;
+  opacity:0;transform:translateY(26px);animation:rise .95s var(--ease) .2s forwards;
+}
+.hero-title .accent{
+  background:linear-gradient(115deg,var(--cyan) 5%,#B9F3E4 48%,var(--blossom) 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-subline{
+  margin-top:18px;font-size:clamp(18px,2.4vw,26px);font-weight:500;color:var(--text-dim);
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  opacity:0;transform:translateY(22px);animation:rise .95s var(--ease) .32s forwards;
+}
+.hero-subline .flower{width:22px;height:22px;color:var(--blossom);flex:none;animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:rotate(-8deg) scale(1);opacity:.85}50%{transform:rotate(8deg) scale(1.12);opacity:1}}
+.hero-quote{
+  margin-top:26px;max-width:640px;font-size:15px;color:var(--text-faint);
+  border-left:2px solid rgba(242,184,198,.45);padding-left:18px;line-height:1.9;
+  opacity:0;transform:translateY(20px);animation:rise .95s var(--ease) .44s forwards;
+}
+.hero-quote strong{color:var(--blossom);font-weight:500}
+.hero-actions{
+  margin-top:38px;display:flex;gap:14px;flex-wrap:wrap;
+  opacity:0;transform:translateY(20px);animation:rise .95s var(--ease) .56s forwards;
+}
+.btn{
+  position:relative;display:inline-flex;align-items:center;gap:10px;
+  padding:13px 24px;border-radius:13px;font-size:14px;font-weight:600;
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease),background .4s var(--ease),border-color .4s var(--ease);
+  overflow:hidden;
+}
+.btn svg{width:17px;height:17px;transition:transform .4s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn-primary{
+  background:linear-gradient(120deg,var(--cyan),#8AEAD4);color:#06131B;
+  box-shadow:0 10px 34px -12px rgba(90,216,232,.75);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 42px -10px rgba(90,216,232,.9)}
+.btn-ghost{border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--text-dim)}
+.btn-ghost:hover{border-color:var(--line-strong);color:var(--text);background:rgba(90,216,232,.06);transform:translateY(-3px)}
+.hero-meta{
+  margin-top:64px;display:flex;gap:36px;flex-wrap:wrap;
+  opacity:0;transform:translateY(20px);animation:rise .95s var(--ease) .68s forwards;
+}
+.meta-item{display:flex;flex-direction:column;gap:2px}
+.meta-num{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.meta-num span{font-size:12px;color:var(--cyan);font-weight:500;margin-left:4px}
+.meta-label{font-size:12px;color:var(--text-faint);letter-spacing:.08em}
+@keyframes rise{to{opacity:1;transform:translateY(0)}}
+
+/* ---------- 区块标题 ---------- */
+.section{padding:60px 0}
+.section-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:32px;flex-wrap:wrap;
+}
+.section-kicker{
+  display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;letter-spacing:.2em;
+  color:var(--cyan);text-transform:uppercase;margin-bottom:10px;
+}
+.section-kicker::before{content:"";width:20px;height:1px;background:var(--cyan)}
+.section-title{font-size:clamp(26px,3.6vw,36px);font-weight:700;letter-spacing:-.02em}
+.section-note{font-size:13.5px;color:var(--text-faint);max-width:340px;text-align:right}
+
+/* ---------- 应用卡片网格 ---------- */
+.app-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;perspective:1400px}
+.app-card{
+  --accent:var(--cyan);
+  --mx:50%;--my:50%;
+  position:relative;display:flex;flex-direction:column;min-height:318px;
+  padding:28px;border-radius:var(--radius);
+  background:var(--surface);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  overflow:hidden;cursor:pointer;isolation:isolate;
+  transform-style:preserve-3d;
+  transition:transform .55s var(--ease),border-color .45s var(--ease),box-shadow .55s var(--ease),background .45s var(--ease);
+  opacity:0;translate:0 30px;
+}
+.app-card.revealed{opacity:1;translate:0 0;transition:opacity .8s var(--ease),translate .8s var(--ease),transform .55s var(--ease),border-color .45s var(--ease),box-shadow .55s var(--ease),background .45s var(--ease)}
+.app-card::before{
+  content:"";position:absolute;inset:0;z-index:-1;opacity:0;
+  background:radial-gradient(360px circle at var(--mx) var(--my),color-mix(in srgb,var(--accent) 16%,transparent),transparent 65%);
+  transition:opacity .45s var(--ease);
+}
+.app-card::after{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),transparent 42%);
+  pointer-events:none;
+}
+.app-card:hover{
+  border-color:color-mix(in srgb,var(--accent) 48%,transparent);
+  box-shadow:0 30px 80px -28px rgba(0,0,0,.95),0 0 40px -18px color-mix(in srgb,var(--accent) 55%,transparent);
+}
+.app-card:hover::before{opacity:1}
+.app-card:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.icon-box{
+  position:relative;width:62px;height:62px;border-radius:18px;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--accent) 12%,transparent);
+  border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);
+  color:var(--accent);
+  transition:transform .6s var(--ease),box-shadow .6s var(--ease),background .6s var(--ease);
+}
+.icon-box::after{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;opacity:0;
+  background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--accent) 32%,transparent),transparent 70%);
+  transition:opacity .6s var(--ease);
+}
+.app-card:hover .icon-box{transform:translateZ(26px) rotate(-4deg) scale(1.06);box-shadow:0 12px 34px -12px color-mix(in srgb,var(--accent) 70%,transparent)}
+.app-card:hover .icon-box::after{opacity:1}
+.icon-box svg{width:30px;height:30px;position:relative;z-index:1}
+.card-index{
+  font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--text-faint);
+  font-variant-numeric:tabular-nums;padding-top:4px;
+}
+.card-body{margin-top:26px;flex:1;transform:translateZ(14px)}
+.card-title-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card-title{font-size:21px;font-weight:700;letter-spacing:-.01em}
+.status-pill{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;
+  font-size:10.5px;font-weight:600;letter-spacing:.03em;
+  border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);
+  color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent);
+}
+.status-pill.waiting{color:var(--text-faint);border-color:var(--line);background:rgba(255,255,255,.025)}
+.status-pill .dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+.card-en{font-size:11px;letter-spacing:.16em;color:var(--text-faint);text-transform:uppercase;margin-top:3px;font-weight:600}
+.card-desc{margin-top:14px;font-size:13.5px;color:var(--text-dim);line-height:1.8}
+.card-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+.tag{
+  font-size:11px;padding:4px 10px;border-radius:7px;color:var(--text-faint);
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.055);
+}
+.card-foot{
+  margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.06);
+  display:flex;align-items:center;justify-content:space-between;
+  transform:translateZ(14px);
+}
+.card-cta{font-size:12.5px;font-weight:600;color:var(--accent);display:inline-flex;align-items:center;gap:7px}
+.card-cta svg{width:15px;height:15px;transition:transform .4s var(--ease)}
+.app-card:hover .card-cta svg{transform:translate(4px,-2px)}
+.card-mini-links{display:flex;gap:8px}
+.mini-link{
+  width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
+  border:1px solid var(--line);color:var(--text-faint);
+  transition:all .3s var(--ease);
+}
+.mini-link svg{width:14px;height:14px}
+.mini-link:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%,transparent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+/* 特色卡片预览条 */
+.card-preview{
+  margin-top:18px;height:96px;border-radius:12px;overflow:hidden;position:relative;
+  border:1px solid rgba(255,255,255,.08);background:#0A101C;
+}
+.card-preview img{width:100%;height:100%;object-fit:cover;object-position:top center;opacity:.85;transition:transform .8s var(--ease),opacity .5s var(--ease)}
+.app-card:hover .card-preview img{transform:scale(1.06);opacity:1}
+.card-preview::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,16,28,.75))}
+.card-preview-label{position:absolute;left:12px;bottom:8px;z-index:1;font-size:10.5px;color:var(--text-dim);letter-spacing:.06em}
+
+/* ---------- 关于作者预览区 ---------- */
+.about-band{
+  position:relative;border-radius:26px;padding:clamp(30px,5vw,56px);
+  background:linear-gradient(125deg,rgba(19,30,50,.78),rgba(11,18,32,.62));
+  border:1px solid var(--line);overflow:hidden;
+  display:grid;grid-template-columns:auto 1fr;gap:clamp(22px,4vw,44px);align-items:center;
+}
+.about-band::after{
+  content:"";position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(242,184,198,.13),transparent 68%);pointer-events:none;
+}
+.avatar-ring{
+  width:96px;height:96px;border-radius:28px;padding:3px;
+  background:linear-gradient(135deg,var(--cyan),var(--blossom));
+  box-shadow:0 0 40px -14px rgba(90,216,232,.7);
+  flex:none;
+}
+.avatar-ring img,.avatar-fallback{
+  width:100%;height:100%;border-radius:25px;object-fit:cover;display:grid;place-items:center;
+  background:#0B1220;font-size:34px;font-weight:700;color:var(--cyan);
+}
+.about-band h3{font-size:clamp(20px,2.6vw,26px);font-weight:700;margin-bottom:10px}
+.about-band p{font-size:14px;color:var(--text-dim);max-width:760px;line-height:1.9}
+.about-band .btn{margin-top:22px}
+.about-band .btn svg{color:currentColor}
+
+/* ---------- 页脚 ---------- */
+footer{
+  position:relative;z-index:2;margin-top:40px;padding:36px 0 50px;
+  border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  font-size:12.5px;color:var(--text-faint);
+}
+.footer-left{display:flex;align-items:center;gap:12px}
+.footer-quote{color:var(--blossom);opacity:.85}
+.footer-links{display:flex;gap:18px}
+.footer-links a{transition:color .3s var(--ease)}
+.footer-links a:hover{color:var(--cyan)}
+
+/* ---------- 详情抽屉 / 模态 ---------- */
+.modal{
+  position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;
+  opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s;
+}
+.modal.open{opacity:1;visibility:visible}
+.modal-backdrop{
+  position:absolute;inset:0;background:rgba(3,6,12,.76);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.modal-panel{
+  --accent:var(--cyan);
+  position:relative;width:min(780px,100%);max-height:min(86vh,900px);
+  display:flex;flex-direction:column;border-radius:24px;
+  background:var(--surface-strong);border:1px solid color-mix(in srgb,var(--accent) 26%,var(--line));
+  box-shadow:0 40px 110px -30px rgba(0,0,0,.95),0 0 60px -30px color-mix(in srgb,var(--accent) 50%,transparent);
+  transform:translateY(28px) scale(.96);opacity:0;
+  transition:transform .55s var(--ease),opacity .45s var(--ease);
+  overflow:hidden;
+}
+.modal.open .modal-panel{transform:translateY(0) scale(1);opacity:1}
+.modal-head{
+  display:flex;align-items:center;gap:16px;padding:24px 28px;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 10%,transparent),transparent 60%);
+}
+.modal-head .icon-box{width:48px;height:48px;border-radius:14px;flex:none}
+.modal-head .icon-box svg{width:24px;height:24px}
+.modal-head-text{flex:1;min-width:0}
+.modal-head h2{font-size:20px;font-weight:700;line-height:1.3}
+.modal-head .modal-sub{font-size:11.5px;letter-spacing:.14em;color:var(--text-faint);text-transform:uppercase;font-weight:600}
+.modal-close{
+  width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;
+  border:1px solid var(--line);color:var(--text-dim);transition:all .3s var(--ease);
+}
+.modal-close:hover{color:var(--text);border-color:var(--line-strong);background:rgba(255,255,255,.06);transform:rotate(90deg)}
+.modal-close svg{width:16px;height:16px}
+.modal-scroll{overflow-y:auto;padding:28px;scrollbar-width:thin;scrollbar-color:rgba(90,216,232,.35) transparent}
+.modal-scroll::-webkit-scrollbar{width:6px}
+.modal-scroll::-webkit-scrollbar-thumb{background:rgba(90,216,232,.3);border-radius:6px}
+.modal-lead{font-size:14px;color:var(--text-dim);line-height:1.9;margin-bottom:22px}
+.modal-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn-sm{padding:10px 18px;font-size:13px;border-radius:11px}
+.modal-screenshot{width:100%;border-radius:14px;border:1px solid var(--line);margin-top:18px;display:block}
+.article-meta{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--text-faint);margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.article{font-size:14.5px;line-height:2;color:var(--text-dim)}
+.article h2{font-size:18px;color:var(--text);margin:30px 0 12px;font-weight:650;line-height:1.6}
+.article h3{font-size:15px;color:var(--text);margin:22px 0 8px;font-weight:600;line-height:1.8}
+.article p{margin:12px 0}
+.article .italic{font-style:italic;color:var(--blossom)}
+.article .closing{color:var(--cyan);font-weight:600}
+.info-list{display:grid;gap:10px;margin-top:18px}
+.info-row{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:12px 15px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line);
+  font-size:13px;
+}
+.info-row span:first-child{color:var(--text-faint)}
+.info-row span:last-child{color:var(--text);text-align:right}
+.feature-list{list-style:none;display:grid;gap:11px;margin-top:12px}
+.feature-list li{position:relative;padding-left:22px;font-size:13.5px;color:var(--text-dim);line-height:1.8}
+.feature-list li::before{
+  content:"";position:absolute;left:2px;top:10px;width:7px;height:7px;border-radius:2px;
+  background:var(--accent);transform:rotate(45deg);
+}
+.waiting-box{
+  margin-top:18px;padding:20px;border-radius:14px;
+  background:color-mix(in srgb,var(--accent) 7%,transparent);
+  border:1px dashed color-mix(in srgb,var(--accent) 32%,transparent);
+}
+.waiting-box h4{font-size:14px;color:var(--text);margin-bottom:8px}
+.waiting-box p{font-size:13px;color:var(--text-dim);line-height:1.85}
+.config-hint{
+  margin-top:16px;padding:14px 16px;border-radius:10px;background:rgba(0,0,0,.32);
+  border:1px solid var(--line);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-size:11.5px;color:var(--cyan);line-height:1.7;overflow-x:auto;
+}
+
+/* ---------- 入场动画 ---------- */
+.reveal{opacity:0;translate:0 26px}
+.reveal.revealed{opacity:1;translate:0 0;transition:opacity .85s var(--ease),translate .85s var(--ease)}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:860px){
+  .app-grid{grid-template-columns:1fr}
+  .about-band{grid-template-columns:1fr}
+  .section-note{text-align:left}
+  .nav-links a:not(.nav-gh){display:none}
+}
+@media(max-width:560px){
+  .wrap{width:calc(100% - 32px)}
+  .nav{padding:14px 16px}
+  .brand-name em{display:none}
+  .hero{min-height:auto;padding:118px 0 46px}
+  .hero-meta{gap:24px;margin-top:42px}
+  .app-card{padding:22px;min-height:280px}
+  .modal{padding:10px}
+  .modal-head{padding:18px}
+  .modal-scroll{padding:20px}
+  .avatar-ring{width:74px;height:74px;border-radius:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal,.app-card,.hero-badge,.hero-title,.hero-subline,.hero-quote,.hero-actions,.hero-meta{opacity:1!important;translate:0 0!important;transform:none!important}
+}
+</style>
 </head>
+<body>
 
-<body itemscope itemtype="http://schema.org/WebPage" lang="default">
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="scroll-progress" id="progress" aria-hidden="true"></div>
 
-  
-  
-    
-  
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="ASlien 首页">
+    <span class="brand-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.6 7.9L22.5 13l-7.9 2.6L12 23.5l-2.6-7.9L1.5 13l7.9-2.6z"/><circle cx="12" cy="13" r="1.6" fill="currentColor" stroke="none"/></svg>
+    </span>
+    <span class="brand-name">ASlien<em>APP HUB</em></span>
+  </a>
+  <nav class="nav-links" aria-label="主导航">
+    <a href="#top" class="active">首页</a>
+    <a href="#apps">应用</a>
+    <a href="#about">关于作者</a>
+    <a class="nav-gh" href="https://github.com/ASlien" target="_blank" rel="noopener noreferrer" aria-label="GitHub 主页">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.01c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      <span>GitHub</span>
+    </a>
+  </nav>
+</header>
 
-  <div class="container sidebar-position-left 
-  page-home">
-    <div class="headband"></div>
-
-    <header id="header" class="header" itemscope itemtype="http://schema.org/WPHeader">
-      <div class="header-inner"><div class="site-brand-wrapper">
-  <div class="site-meta ">
-    
-
-    <div class="custom-logo-site-title">
-      <a href="/" class="brand" rel="start">
-        <span class="logo-line-before"><i></i></span>
-        <span class="site-title">ASlien</span>
-        <span class="logo-line-after"><i></i></span>
+<main id="top">
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-badge"><span class="pulse-dot"></span> 个人专属应用空间 · 持续构建中</div>
+    <h1 class="hero-title">ASlien<span class="accent">.</span></h1>
+    <div class="hero-subline">
+      <svg class="flower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M12 9.8C9.5 5.5 10.5 2.5 12 2.5s2.5 3 0 7.3zM14.2 12c4.3-2.5 7.3-1.5 7.3 0s-3 2.5-7.3 0zM12 14.2c2.5 4.3 1.5 7.3 0 7.3s-2.5-3 0-7.3zM9.8 12c-4.3 2.5-7.3 1.5-7.3 0s3-2.5 7.3 0z"/><path d="M10.4 10.4C7 8.6 5.5 5.6 6.3 4.8s3.8.7 5.6 4.1zM13.6 10.4c2.8-3.4 5.8-4.9 6.6-4.1s-.7 3.8-4.1 5.6zM13.6 13.6c2.8 3.4 4.3 6.4 3.5 7.2s-3.8-.7-5.6-4.1zM10.4 13.6c-2.8 3.4-5.8 4.9-6.6 4.1s.7-3.8 4.1-5.6z"/></svg>
+      <span>岁月如梭，自在一生</span>
+    </div>
+    <p class="hero-quote"><strong>「我仍未忘记，那天花开的日子。」</strong><br>从塞班时代的手机主题，到今天自己写下的工具与应用 —— 这里收拢着一路走来的作品。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#apps">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        探索我的应用
       </a>
+      <button class="btn btn-ghost" data-open="about">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        关于作者
+      </button>
     </div>
-      
-        <p class="site-subtitle">INST</p>
-      
-  </div>
-
-  <div class="site-nav-toggle">
-    <button>
-      <span class="btn-bar"></span>
-      <span class="btn-bar"></span>
-      <span class="btn-bar"></span>
-    </button>
-  </div>
-</div>
-
-<nav class="site-nav">
-  
-
-  
-    <ul id="menu" class="menu">
-      
-        
-        <li class="menu-item menu-item-home">
-          <a href="/" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-home"></i> <br>
-            
-            Home
-          </a>
-        </li>
-      
-        
-        <li class="menu-item menu-item-archives">
-          <a href="/archives/" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-archive"></i> <br>
-            
-            Archives
-          </a>
-        </li>
-      
-
-      
-        <li class="menu-item menu-item-search">
-          
-            <a href="javascript:;" class="popup-trigger">
-          
-            
-              <i class="menu-item-icon fa fa-search fa-fw"></i> <br>
-            
-            Search
-          </a>
-        </li>
-      
-    </ul>
-  
-
-  
-    <div class="site-search">
-      
-  <div class="popup search-popup local-search-popup">
-  <div class="local-search-header clearfix">
-    <span class="search-icon">
-      <i class="fa fa-search"></i>
-    </span>
-    <span class="popup-btn-close">
-      <i class="fa fa-times-circle"></i>
-    </span>
-    <div class="local-search-input-wrapper">
-      <input autocomplete="off" placeholder="Searching..." spellcheck="false" type="text" id="local-search-input">
+    <div class="hero-meta">
+      <div class="meta-item"><div class="meta-num" id="app-count">04<span>个</span></div><div class="meta-label">应用与专栏</div></div>
+      <div class="meta-item"><div class="meta-num">2009<span>年起</span></div><div class="meta-label">折腾软件与社区</div></div>
+      <div class="meta-item"><div class="meta-num">2019<span>年</span></div><div class="meta-label">写下第一篇自述</div></div>
     </div>
-  </div>
-  <div id="local-search-result"></div>
-</div>
-
-
-
-    </div>
-  
-</nav>
-
-
-
- </div>
-    </header>
-
-    <main id="main" class="main">
-      <div class="main-inner">
-        <div class="content-wrap">
-          <div id="content" class="content">
-            
-  <section id="posts" class="posts-expand">
-    
-      
-
-  
-
-  
-  
-  
-
-  <article class="post post-type-normal" itemscope itemtype="http://schema.org/Article">
-  
-  
-  
-  <div class="post-block">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/03/03/Hello/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="name" content="ASlien">
-      <meta itemprop="description" content>
-      <meta itemprop="image" content="/images/avatar.gif">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="ASlien">
-    </span>
-
-    
-      <header class="post-header">
-
-        
-        
-          <h1 class="post-title" itemprop="name headline">
-                
-                <a class="post-title-link" href="/2019/03/03/Hello/" itemprop="url">ASlien</a></h1>
-        
-
-        <div class="post-meta">
-          <span class="post-time">
-            
-              <span class="post-meta-item-icon">
-                <i class="fa fa-calendar-o"></i>
-              </span>
-              
-                <span class="post-meta-item-text">Posted on</span>
-              
-              <time title="Post created" itemprop="dateCreated datePublished" datetime="2019-03-03T21:05:31+08:00">
-                2019-03-03
-              </time>
-            
-
-            
-
-            
-          </span>
-
-          
-
-          
-            
-          
-
-          
-          
-
-          
-
-          
-
-          
-
-        </div>
-      </header>
-    
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-      
-
-      
-        
-          
-          我仍未忘记,那天花开的日子.一名计算机专业研究生，爱好骑行，电子产品，音乐和摆弄各种软件工具系统。自2009年开始为当时老泡椒社区S40的塘主（版主）和塞班论坛的版主。主要做手机主题和国内游戏软件的破解。经历过诺基亚伴随塞班和泡椒的兴衰。2012年进入当时的拇指玩做问答社区的版主，管理问答板块事宜，
-          ...
-          <!--noindex-->
-          <div class="post-button text-center">
-            <a class="btn" href="/2019/03/03/Hello/#more" rel="contents">
-              Read more &raquo;
-            </a>
-          </div>
-          <!--/noindex-->
-        
-      
-    </div>
-    
-    
-    
-
-    
-
-    
-
-    
-
-    <footer class="post-footer">
-      
-
-      
-
-      
-
-      
-      
-        <div class="post-eof"></div>
-      
-    </footer>
-  </div>
-  
-  
-  
-  </article>
-
-
-    
   </section>
 
-  
-
-
-          </div>
-          
-
-
-          
-
-        </div>
-        
-          
-  
-  <div class="sidebar-toggle">
-    <div class="sidebar-toggle-line-wrap">
-      <span class="sidebar-toggle-line sidebar-toggle-line-first"></span>
-      <span class="sidebar-toggle-line sidebar-toggle-line-middle"></span>
-      <span class="sidebar-toggle-line sidebar-toggle-line-last"></span>
+  <!-- APPS -->
+  <section class="section wrap" id="apps">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-kicker">Applications</div>
+        <h2 class="section-title">我的应用</h2>
+      </div>
+      <p class="section-note">点击任意卡片查看详情，或直接跳转到对应的 GitHub 项目。</p>
     </div>
+    <div class="app-grid" id="app-grid"></div>
+  </section>
+
+  <!-- ABOUT BAND -->
+  <section class="section wrap" id="about">
+    <div class="about-band reveal">
+      <div class="avatar-ring">
+        <img src="https://avatars.githubusercontent.com/u/12602958?v=4" alt="ASlien 头像" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'avatar-fallback',textContent:'A'}))">
+      </div>
+      <div>
+        <div class="section-kicker">About the Author</div>
+        <h3>关于作者 · ASlien</h3>
+        <p>一名计算机专业研究生，爱好骑行、电子产品、音乐和摆弄各种软件工具系统。自 2009 年泡椒社区与塞班论坛起步，一路做过版主、ROM 适配、汉化，如今把兴趣沉淀成自己写的工具。下方完整保留 2019 年发布于本站的那篇自述原文。</p>
+        <button class="btn btn-ghost" data-open="about">
+          阅读原文全文
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="footer-left">
+    <span>© <span id="year"></span> ASlien</span>
+    <span class="footer-quote">· 望大家末要失本心，砥砺前行</span>
   </div>
+  <div class="footer-links">
+    <a href="https://github.com/ASlien" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://aslien.github.io/2019/03/03/Hello/" target="_blank" rel="noopener noreferrer">原文博客</a>
+    <a href="#top">回到顶部</a>
+  </div>
+</footer>
 
-  <aside id="sidebar" class="sidebar">
-    
-    <div class="sidebar-inner">
+<!-- 详情模态 -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" id="modal-panel">
+    <div class="modal-head">
+      <div class="icon-box" id="modal-icon"></div>
+      <div class="modal-head-text">
+        <h2 id="modal-title"></h2>
+        <div class="modal-sub" id="modal-sub"></div>
+      </div>
+      <button class="modal-close" data-close aria-label="关闭详情">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-scroll" id="modal-body"></div>
+  </div>
+</div>
 
-      
-
-      
-
-      <section class="site-overview-wrap sidebar-panel sidebar-panel-active">
-        <div class="site-overview">
-          <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
-            
-              <p class="site-author-name" itemprop="name">ASlien</p>
-              <p class="site-description motion-element" itemprop="description">ASlien Personal Page wenjian065</p>
-          </div>
-
-          <nav class="site-state motion-element">
-
-            
-              <div class="site-state-item site-state-posts">
-              
-                <a href="/archives/">
-              
-                  <span class="site-state-item-count">1</span>
-                  <span class="site-state-item-name">posts</span>
-                </a>
-              </div>
-            
-
-            
-
-            
-
-          </nav>
-
-          
-
-          
-
-          
-          
-
-          
-          
-
-          <div id="player1" class="aplayer"></div>
-<script src="/js/src/APlayer.min.js"></script>
-<script type="text/javascript">
-var ap = new APlayer({
-    element: document.getElementById('player1'),                       // Optional, player element
-    narrow: false,                                                     // Optional, narrow style
-    autoplay: true,                                                    // Optional, autoplay song(s), not supported by mobile browsers
-    showlrc: 0,                                                        // Optional, show lrc, can be 0, 1, 2, see: ###With lrc
-    mutex: true,                                                       // Optional, pause other players when this player playing
-    theme: '#e6d0b2',                                                  // Optional, theme color, default: #b7daff
-    mode: 'random',                                                    // Optional, play mode, can be `random` `single` `circulation`(loop) `order`(no loop), default: `circulation`
-    preload: 'metadata',                                               // Optional, the way to load music, can be 'none' 'metadata' 'auto', default: 'auto'
-    listmaxheight: '51px',                                             // Optional, max height of play list
-    music: {                                                           // Required, music info, see: ###With playlist
-        title: 'ASlien',                                          // Required, music title
-        author: 'ASlien',                                              // Required, music author
-        url: 'http://stream.p4.no/p5oslo_mp3_hq',                // Required, music url
-        pic: '/images/visitor.jpg',                                   // Optional, music picture
+<script>
+/* ============================================================
+   项目配置区：新增或替换仓库时，只需修改 SITE_CONFIG.projects
+   repo 填仓库名即可自动生成 GitHub 与 Releases 链接；留 null 显示「待接入」
+   ============================================================ */
+const SITE_CONFIG = {
+  owner: "ASlien",
+  projects: [
+    {
+      id: "about",
+      index: "01",
+      title: "关于作者",
+      en: "About · The Author",
+      accent: "#5AD8E8",
+      icon: "book",
+      status: "已发布",
+      waiting: false,
+      desc: "直接用本站 2019 年发布的那篇自述原文：从塞班、泡椒到Thumb玩、安智、机锋与 360，一路走来的完整记录。",
+      tags: ["自述原文", "2019-03-03", "个人档案"],
+      cta: "阅读原文",
+      url: "https://aslien.github.io/2019/03/03/Hello/",
+      repo: null
+    },
+    {
+      id: "gongfen",
+      index: "02",
+      title: "工分在线网页版",
+      en: "Gongfen Online · Web",
+      accent: "#F5B971",
+      icon: "clock",
+      status: "待接入",
+      waiting: true,
+      desc: "工分在线的网页版本入口。仓库上传后，卡片会自动切换为可访问状态并接入 GitHub 链接。",
+      tags: ["Web 应用", "入口预留"],
+      cta: "查看详情",
+      url: null,
+      repo: null
+    },
+    {
+      id: "starcheck",
+      index: "03",
+      title: "starCheck · 观星台",
+      en: "GitHub Starred Release Tracker",
+      accent: "#4FDDA5",
+      icon: "star",
+      status: "v1.1.4",
+      waiting: false,
+      desc: "只盯着你 Star 过的仓库：整表对账最新 Release、版本基线、北京时间与更新提醒。Windows / macOS / Android 三端一致。",
+      tags: ["TypeScript", "Electron", "MIT", "472 tests"],
+      cta: "打开项目",
+      url: "https://github.com/ASlien/starCheck",
+      repo: "starCheck",
+      preview: "https://raw.githubusercontent.com/ASlien/starCheck/main/docs/screenshots/console-desktop-dark.png",
+      previewLabel: "夜间天文台 · 主控制台"
+    },
+    {
+      id: "cache-cleaner",
+      index: "04",
+      title: "智能体缓存清理助手",
+      en: "Agent Cache Cleaner",
+      accent: "#B39DFF",
+      icon: "broom",
+      status: "待上传",
+      waiting: true,
+      desc: "面向智能体运行缓存的清理助手。仓库上传后在此一键接入，无需改动页面结构。",
+      tags: ["工具", "入口预留"],
+      cta: "查看详情",
+      url: null,
+      repo: null
     }
+  ]
+};
+
+/* ---------- 图标库（纯 SVG 线性图标） ---------- */
+const ICONS = {
+  book: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5A2.5 2.5 0 0 1 7.5 5H26v22H7.5A2.5 2.5 0 0 1 5 24.5v-17z"/><path d="M5 24.5A2.5 2.5 0 0 1 7.5 22H26"/><path d="M10.5 10h10M10.5 14h7"/><path d="M22.5 4.5v17l-3-2.2-3 2.2v-17"/></svg>',
+  clock: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="17" r="10.5"/><path d="M16 10.5V17l4.5 2.7"/><path d="M12.5 3.5h7"/><path d="M16 3.5v3"/><path d="M23.5 8.2l1.8-1.8"/><path d="M13 29h6"/></svg>',
+  star: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="4"/><circle cx="16" cy="16" r="10.5" stroke-dasharray="3 4"/><path d="M16 2v4M16 26v4M2 16h4M26 16h4"/><path d="M6.2 6.2l2.8 2.8M23 23l2.8 2.8M25.8 6.2L23 9M9 23l-2.8 2.8"/><circle cx="16" cy="16" r="1.3" fill="currentColor" stroke="none"/></svg>',
+  broom: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 4.5l6 6-9.5 9.5-6-6z"/><path d="M12 14l6 6"/><path d="M11.8 14.2L6.5 19.5c-1.7 1.7-1.4 4.2-1 6.8.2 1 .9 1.7 1.9 1.9 2.6.4 5.1.7 6.8-1l5.3-5.3"/><path d="M7.5 22.5l4 4M10 20l4 4"/><path d="M24.5 4l3.5-1.5L26.5 6"/></svg>',
+  github: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.01c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>',
+  external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>'
+};
+
+const REPO_BASE = "https://github.com/" + SITE_CONFIG.owner;
+const repoUrl = name => REPO_BASE + "/" + name;
+const releasesUrl = name => repoUrl(name) + "/releases";
+
+/* ---------- 渲染卡片 ---------- */
+const grid = document.getElementById("app-grid");
+SITE_CONFIG.projects.forEach((p, i) => {
+  const gh = p.repo ? repoUrl(p.repo) : null;
+  const card = document.createElement("article");
+  card.className = "app-card";
+  card.tabIndex = 0;
+  card.setAttribute("role", "button");
+  card.setAttribute("aria-label", p.title + "，查看详情");
+  card.dataset.id = p.id;
+  card.style.setProperty("--accent", p.accent);
+  card.style.transitionDelay = (i * 90) + "ms";
+  card.innerHTML = `
+    <div class="card-top">
+      <div class="icon-box">${ICONS[p.icon] || ICONS.star}</div>
+      <div class="card-index">${p.index} / 0${SITE_CONFIG.projects.length}</div>
+    </div>
+    <div class="card-body">
+      <div class="card-title-row">
+        <h3 class="card-title">${p.title}</h3>
+        <span class="status-pill ${p.waiting ? "waiting" : ""}"><span class="dot"></span>${p.status}</span>
+      </div>
+      <div class="card-en">${p.en}</div>
+      <p class="card-desc">${p.desc}</p>
+      <div class="card-tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+      ${p.preview ? `<div class="card-preview"><img src="${p.preview}" alt="${p.previewLabel}" loading="lazy"><span class="card-preview-label">${p.previewLabel}</span></div>` : ""}
+    </div>
+    <div class="card-foot">
+      <span class="card-cta">${p.cta} ${ICONS.arrow}</span>
+      <div class="card-mini-links">
+        ${gh ? `<a class="mini-link" href="${gh}" target="_blank" rel="noopener noreferrer" title="GitHub 仓库" aria-label="${p.title} GitHub 仓库" data-stop>${ICONS.github}</a>` : ""}
+        ${p.url && !gh ? `<a class="mini-link" href="${p.url}" target="_blank" rel="noopener noreferrer" title="打开原文" aria-label="打开原文" data-stop>${ICONS.external}</a>` : ""}
+      </div>
+    </div>`;
+  card.addEventListener("click", e => {
+    if (e.target.closest("[data-stop]")) return;
+    openModal(p.id);
+  });
+  card.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(p.id); }
+  });
+  grid.appendChild(card);
 });
-</script>
 
-        </div>
-      </section>
-
-      
-
-      
-
-    </div>
-  </aside>
-
-
-        
-      </div>
-    </main>
-
-    <footer id="footer" class="footer">
-      <div class="footer-inner">
-        <div class="copyright">&copy; <span itemprop="copyrightYear">2019</span>
-  <span class="with-love">
-    <i class="fa fa-user"></i>
-  </span>
-  <span class="author" itemprop="copyrightHolder">ASlien</span>
-
-  
-</div>
-
-
-
-
-
-
-
-
-
-        
-<div class="busuanzi-count">
-  <script async src="https://dn-lbstatics.qbox.me/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-
-  
-    <span class="site-uv">
-      <i class="fa fa-user"></i>
-      <span class="busuanzi-value" id="busuanzi_value_site_uv"></span>
-      
-    </span>
-  
-
-  
-    <span class="site-pv">
-      <i class="fa fa-eye"></i>
-      <span class="busuanzi-value" id="busuanzi_value_site_pv"></span>
-      
-    </span>
-  
-</div>
-
-
-
-
-
-
-
-
-        
-      </div>
-    </footer>
-
-    
-      <div class="back-to-top">
-        <i class="fa fa-arrow-up"></i>
-        
-      </div>
-    
-
-    
-
-  </div>
-
-  
-
-<script type="text/javascript">
-  if (Object.prototype.toString.call(window.Promise) !== '[object Function]') {
-    window.Promise = null;
-  }
-</script>
-
-
-
-
-
-
-
-
-
-  
-
-
-
-
-  
-  
-
-
-
-
-
-
-
-
-
-  
-  
-    <script type="text/javascript" src="/lib/jquery/index.js?v=2.1.3"></script>
-  
-
-  
-  
-    <script type="text/javascript" src="/lib/fastclick/lib/fastclick.min.js?v=1.0.6"></script>
-  
-
-  
-  
-    <script type="text/javascript" src="/lib/jquery_lazyload/jquery.lazyload.js?v=1.9.7"></script>
-  
-
-  
-  
-    <script type="text/javascript" src="/lib/velocity/velocity.min.js?v=1.2.1"></script>
-  
-
-  
-  
-    <script type="text/javascript" src="/lib/velocity/velocity.ui.min.js?v=1.2.1"></script>
-  
-
-  
-  
-    <script type="text/javascript" src="/lib/fancybox/source/jquery.fancybox.pack.js?v=2.1.5"></script>
-  
-
-  
-  
-    <script type="text/javascript" src="/lib/three/three.min.js"></script>
-  
-
-  
-  
-    <script type="text/javascript" src="/lib/three/three-waves.min.js"></script>
-  
-
-
-  
-
-
-  <script type="text/javascript" src="/js/src/utils.js?v=5.1.4"></script>
-
-  <script type="text/javascript" src="/js/src/motion.js?v=5.1.4"></script>
-
-
-
-  
-  
-
-
-  <script type="text/javascript" src="/js/src/affix.js?v=5.1.4"></script>
-
-  <script type="text/javascript" src="/js/src/schemes/pisces.js?v=5.1.4"></script>
-
-
-
-  
-
-  
-
-
-  <script type="text/javascript" src="/js/src/bootstrap.js?v=5.1.4"></script>
-
-
-
-  
-
-
-  
-
-
-
-
-	
-
-
-
-
-
-  
-
-
-
-
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-  
-
-  <script type="text/javascript">
-    // Popup Window;
-    var isfetched = false;
-    var isXml = true;
-    // Search DB path;
-    var search_path = "";
-    if (search_path.length === 0) {
-      search_path = "search.xml";
-    } else if (/json$/i.test(search_path)) {
-      isXml = false;
-    }
-    var path = "/" + search_path;
-    // monitor main search box;
-
-    var onPopupClose = function (e) {
-      $('.popup').hide();
-      $('#local-search-input').val('');
-      $('.search-result-list').remove();
-      $('#no-result').remove();
-      $(".local-search-pop-overlay").remove();
-      $('body').css('overflow', '');
-    }
-
-    function proceedsearch() {
-      $("body")
-        .append('<div class="search-popup-overlay local-search-pop-overlay"></div>')
-        .css('overflow', 'hidden');
-      $('.search-popup-overlay').click(onPopupClose);
-      $('.popup').toggle();
-      var $localSearchInput = $('#local-search-input');
-      $localSearchInput.attr("autocapitalize", "none");
-      $localSearchInput.attr("autocorrect", "off");
-      $localSearchInput.focus();
-    }
-
-    // search function;
-    var searchFunc = function(path, search_id, content_id) {
-      'use strict';
-
-      // start loading animation
-      $("body")
-        .append('<div class="search-popup-overlay local-search-pop-overlay">' +
-          '<div id="search-loading-icon">' +
-          '<i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>' +
-          '</div>' +
-          '</div>')
-        .css('overflow', 'hidden');
-      $("#search-loading-icon").css('margin', '20% auto 0 auto').css('text-align', 'center');
-
-      $.ajax({
-        url: path,
-        dataType: isXml ? "xml" : "json",
-        async: true,
-        success: function(res) {
-          // get the contents from search data
-          isfetched = true;
-          $('.popup').detach().appendTo('.header-inner');
-          var datas = isXml ? $("entry", res).map(function() {
-            return {
-              title: $("title", this).text(),
-              content: $("content",this).text(),
-              url: $("url" , this).text()
-            };
-          }).get() : res;
-          var input = document.getElementById(search_id);
-          var resultContent = document.getElementById(content_id);
-          var inputEventFunction = function() {
-            var searchText = input.value.trim().toLowerCase();
-            var keywords = searchText.split(/[\s\-]+/);
-            if (keywords.length > 1) {
-              keywords.push(searchText);
-            }
-            var resultItems = [];
-            if (searchText.length > 0) {
-              // perform local searching
-              datas.forEach(function(data) {
-                var isMatch = false;
-                var hitCount = 0;
-                var searchTextCount = 0;
-                var title = data.title.trim();
-                var titleInLowerCase = title.toLowerCase();
-                var content = data.content.trim().replace(/<[^>]+>/g,"");
-                var contentInLowerCase = content.toLowerCase();
-                var articleUrl = decodeURIComponent(data.url);
-                var indexOfTitle = [];
-                var indexOfContent = [];
-                // only match articles with not empty titles
-                if(title != '') {
-                  keywords.forEach(function(keyword) {
-                    function getIndexByWord(word, text, caseSensitive) {
-                      var wordLen = word.length;
-                      if (wordLen === 0) {
-                        return [];
-                      }
-                      var startPosition = 0, position = [], index = [];
-                      if (!caseSensitive) {
-                        text = text.toLowerCase();
-                        word = word.toLowerCase();
-                      }
-                      while ((position = text.indexOf(word, startPosition)) > -1) {
-                        index.push({position: position, word: word});
-                        startPosition = position + wordLen;
-                      }
-                      return index;
-                    }
-
-                    indexOfTitle = indexOfTitle.concat(getIndexByWord(keyword, titleInLowerCase, false));
-                    indexOfContent = indexOfContent.concat(getIndexByWord(keyword, contentInLowerCase, false));
-                  });
-                  if (indexOfTitle.length > 0 || indexOfContent.length > 0) {
-                    isMatch = true;
-                    hitCount = indexOfTitle.length + indexOfContent.length;
-                  }
-                }
-
-                // show search results
-
-                if (isMatch) {
-                  // sort index by position of keyword
-
-                  [indexOfTitle, indexOfContent].forEach(function (index) {
-                    index.sort(function (itemLeft, itemRight) {
-                      if (itemRight.position !== itemLeft.position) {
-                        return itemRight.position - itemLeft.position;
-                      } else {
-                        return itemLeft.word.length - itemRight.word.length;
-                      }
-                    });
-                  });
-
-                  // merge hits into slices
-
-                  function mergeIntoSlice(text, start, end, index) {
-                    var item = index[index.length - 1];
-                    var position = item.position;
-                    var word = item.word;
-                    var hits = [];
-                    var searchTextCountInSlice = 0;
-                    while (position + word.length <= end && index.length != 0) {
-                      if (word === searchText) {
-                        searchTextCountInSlice++;
-                      }
-                      hits.push({position: position, length: word.length});
-                      var wordEnd = position + word.length;
-
-                      // move to next position of hit
-
-                      index.pop();
-                      while (index.length != 0) {
-                        item = index[index.length - 1];
-                        position = item.position;
-                        word = item.word;
-                        if (wordEnd > position) {
-                          index.pop();
-                        } else {
-                          break;
-                        }
-                      }
-                    }
-                    searchTextCount += searchTextCountInSlice;
-                    return {
-                      hits: hits,
-                      start: start,
-                      end: end,
-                      searchTextCount: searchTextCountInSlice
-                    };
-                  }
-
-                  var slicesOfTitle = [];
-                  if (indexOfTitle.length != 0) {
-                    slicesOfTitle.push(mergeIntoSlice(title, 0, title.length, indexOfTitle));
-                  }
-
-                  var slicesOfContent = [];
-                  while (indexOfContent.length != 0) {
-                    var item = indexOfContent[indexOfContent.length - 1];
-                    var position = item.position;
-                    var word = item.word;
-                    // cut out 100 characters
-                    var start = position - 20;
-                    var end = position + 80;
-                    if(start < 0){
-                      start = 0;
-                    }
-                    if (end < position + word.length) {
-                      end = position + word.length;
-                    }
-                    if(end > content.length){
-                      end = content.length;
-                    }
-                    slicesOfContent.push(mergeIntoSlice(content, start, end, indexOfContent));
-                  }
-
-                  // sort slices in content by search text's count and hits' count
-
-                  slicesOfContent.sort(function (sliceLeft, sliceRight) {
-                    if (sliceLeft.searchTextCount !== sliceRight.searchTextCount) {
-                      return sliceRight.searchTextCount - sliceLeft.searchTextCount;
-                    } else if (sliceLeft.hits.length !== sliceRight.hits.length) {
-                      return sliceRight.hits.length - sliceLeft.hits.length;
-                    } else {
-                      return sliceLeft.start - sliceRight.start;
-                    }
-                  });
-
-                  // select top N slices in content
-
-                  var upperBound = parseInt('1');
-                  if (upperBound >= 0) {
-                    slicesOfContent = slicesOfContent.slice(0, upperBound);
-                  }
-
-                  // highlight title and content
-
-                  function highlightKeyword(text, slice) {
-                    var result = '';
-                    var prevEnd = slice.start;
-                    slice.hits.forEach(function (hit) {
-                      result += text.substring(prevEnd, hit.position);
-                      var end = hit.position + hit.length;
-                      result += '<b class="search-keyword">' + text.substring(hit.position, end) + '</b>';
-                      prevEnd = end;
-                    });
-                    result += text.substring(prevEnd, slice.end);
-                    return result;
-                  }
-
-                  var resultItem = '';
-
-                  if (slicesOfTitle.length != 0) {
-                    resultItem += "<li><a href='" + articleUrl + "' class='search-result-title'>" + highlightKeyword(title, slicesOfTitle[0]) + "</a>";
-                  } else {
-                    resultItem += "<li><a href='" + articleUrl + "' class='search-result-title'>" + title + "</a>";
-                  }
-
-                  slicesOfContent.forEach(function (slice) {
-                    resultItem += "<a href='" + articleUrl + "'>" +
-                      "<p class=\"search-result\">" + highlightKeyword(content, slice) +
-                      "...</p>" + "</a>";
-                  });
-
-                  resultItem += "</li>";
-                  resultItems.push({
-                    item: resultItem,
-                    searchTextCount: searchTextCount,
-                    hitCount: hitCount,
-                    id: resultItems.length
-                  });
-                }
-              })
-            };
-            if (keywords.length === 1 && keywords[0] === "") {
-              resultContent.innerHTML = '<div id="no-result"><i class="fa fa-search fa-5x" /></div>'
-            } else if (resultItems.length === 0) {
-              resultContent.innerHTML = '<div id="no-result"><i class="fa fa-frown-o fa-5x" /></div>'
-            } else {
-              resultItems.sort(function (resultLeft, resultRight) {
-                if (resultLeft.searchTextCount !== resultRight.searchTextCount) {
-                  return resultRight.searchTextCount - resultLeft.searchTextCount;
-                } else if (resultLeft.hitCount !== resultRight.hitCount) {
-                  return resultRight.hitCount - resultLeft.hitCount;
-                } else {
-                  return resultRight.id - resultLeft.id;
-                }
-              });
-              var searchResultList = '<ul class=\"search-result-list\">';
-              resultItems.forEach(function (result) {
-                searchResultList += result.item;
-              })
-              searchResultList += "</ul>";
-              resultContent.innerHTML = searchResultList;
-            }
-          }
-
-          if ('auto' === 'auto') {
-            input.addEventListener('input', inputEventFunction);
-          } else {
-            $('.search-icon').click(inputEventFunction);
-            input.addEventListener('keypress', function (event) {
-              if (event.keyCode === 13) {
-                inputEventFunction();
-              }
-            });
-          }
-
-          // remove loading animation
-          $(".local-search-pop-overlay").remove();
-          $('body').css('overflow', '');
-
-          proceedsearch();
-        }
+/* ---------- 丝滑交互：光斑跟随 + 3D 微倾斜 ---------- */
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pointerFine = matchMedia("(pointer: fine)").matches;
+if (pointerFine && !reduceMotion) {
+  document.querySelectorAll(".app-card").forEach(card => {
+    let raf = 0, tx = 0, ty = 0;
+    card.addEventListener("pointermove", e => {
+      const r = card.getBoundingClientRect();
+      const px = e.clientX - r.left, py = e.clientY - r.top;
+      card.style.setProperty("--mx", px + "px");
+      card.style.setProperty("--my", py + "px");
+      tx = ((py / r.height) - .5) * -5;
+      ty = ((px / r.width) - .5) * 5;
+      if (!raf) raf = requestAnimationFrame(() => {
+        card.style.transform = `rotateX(${tx.toFixed(2)}deg) rotateY(${ty.toFixed(2)}deg) translateY(-4px)`;
+        raf = 0;
       });
-    }
-
-    // handle and trigger popup window;
-    $('.popup-trigger').click(function(e) {
-      e.stopPropagation();
-      if (isfetched === false) {
-        searchFunc(path, 'local-search-input', 'local-search-result');
-      } else {
-        proceedsearch();
-      };
     });
-
-    $('.popup-btn-close').click(onPopupClose);
-    $('.popup').click(function(e){
-      e.stopPropagation();
+    card.addEventListener("pointerleave", () => {
+      if (raf) cancelAnimationFrame(raf), raf = 0;
+      card.style.transform = "";
+      card.style.setProperty("--mx", "50%");
+      card.style.setProperty("--my", "50%");
     });
-    $(document).on('keyup', function (event) {
-      var shouldDismissSearchPopup = event.which === 27 &&
-        $('.search-popup').is(':visible');
-      if (shouldDismissSearchPopup) {
-        onPopupClose();
+  });
+}
+
+/* ---------- 入场揭示 ---------- */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add("revealed"); io.unobserve(en.target); }
+  });
+}, { threshold: .12, rootMargin: "0px 0px -30px 0px" });
+document.querySelectorAll(".reveal, .app-card").forEach(el => io.observe(el));
+
+/* ---------- 导航高亮 + 滚动进度 ---------- */
+const nav = document.getElementById("nav"), progress = document.getElementById("progress");
+const navLinks = [...document.querySelectorAll(".nav-links a[href^='#']")];
+const sections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+function onScroll() {
+  const y = scrollY;
+  nav.classList.toggle("scrolled", y > 24);
+  const max = document.documentElement.scrollHeight - innerHeight;
+  progress.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
+  let cur = sections[0];
+  for (const s of sections) if (s.getBoundingClientRect().top <= 160) cur = s;
+  navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur.id));
+}
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ---------- 背景星尘 canvas ---------- */
+(function stars() {
+  const c = document.getElementById("stars"), ctx = c.getContext("2d");
+  let w, h, pts = [], raf;
+  const mouse = { x: -999, y: -999 };
+  function size() {
+    w = c.width = innerWidth * devicePixelRatio;
+    h = c.height = innerHeight * devicePixelRatio;
+    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    w /= devicePixelRatio; h /= devicePixelRatio;
+    const n = Math.min(95, Math.floor(w * h / 16000));
+    pts = Array.from({ length: n }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      r: Math.random() * 1.35 + .35,
+      vx: (Math.random() - .5) * .09, vy: (Math.random() - .5) * .09,
+      a: Math.random() * .55 + .18, ph: Math.random() * 6.28
+    }));
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, w, h);
+    for (const p of pts) {
+      if (!reduceMotion) { p.x += p.vx; p.y += p.vy; }
+      if (p.x < -4) p.x = w + 4; if (p.x > w + 4) p.x = -4;
+      if (p.y < -4) p.y = h + 4; if (p.y > h + 4) p.y = -4;
+      const tw = reduceMotion ? 1 : .75 + .25 * Math.sin(t * .0012 + p.ph);
+      const dx = p.x - mouse.x, dy = p.y - mouse.y;
+      const d2 = dx * dx + dy * dy;
+      const near = d2 < 110 * 110 ? 1 - Math.sqrt(d2) / 110 : 0;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r + near * .9, 0, 6.283);
+      ctx.fillStyle = near > .1 ? `rgba(138,234,212,${Math.min(1, p.a * tw + near * .55)})` : `rgba(190,222,245,${p.a * tw})`;
+      ctx.fill();
+      if (near > .35) {
+        ctx.beginPath(); ctx.moveTo(mouse.x, mouse.y); ctx.lineTo(p.x, p.y);
+        ctx.strokeStyle = `rgba(90,216,232,${near * .14})`; ctx.lineWidth = .6; ctx.stroke();
       }
-    });
-  </script>
+    }
+    raf = requestAnimationFrame(draw);
+  }
+  addEventListener("resize", size);
+  if (pointerFine) addEventListener("pointermove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  addEventListener("pointerleave", () => { mouse.x = mouse.y = -999; });
+  size(); draw(0);
+  if (reduceMotion) cancelAnimationFrame(raf);
+})();
 
+/* ---------- 详情内容 ---------- */
+function aboutHTML() {
+  return `
+    <div class="article-meta"><span>发布于 2019-03-03</span><span>原文标题：ASlien</span><span>来源：aslien.github.io</span></div>
+    <div class="article">
+      <h2><span class="italic">我仍未忘记,那天花开的日子.</span></h2>
+      <h3>一名计算机专业研究生，爱好骑行，电子产品，音乐和摆弄各种软件工具系统。</h3>
+      <p>自2009年开始为当时老泡椒社区S40的塘主（版主）和塞班论坛的版主。主要做手机主题和国内游戏软件的破解。经历过诺基亚伴随塞班和泡椒的兴衰。</p>
+      <h3>2012年进入当时的拇指玩做问答社区的版主，管理问答板块事宜，后作为拇指玩校园大使宣传，同时发布游戏软件资源，当时为安卓手机游戏的爆发时期。</h3>
+      <h3>同年加入安智论坛机型版主做手机ROM适配美化。适配发布过 A3000和 G12的手机 ROM。</h3>
+      <h3>同时在2012年秋进入机锋论坛汉化版做安卓游戏软件的汉化工作，发布大大小小的游戏软件。现已转到机锋论坛小米版块。</h3>
+      <h3>2013年作为志愿者加入360，后转为360极速浏览器版主。</h3>
+      <h3>后受邀加入烙印社区版主管理相关事宜。</h3>
+      <h2>至今经历过大大小小，也已经褪去了很多稚嫩，目前做自己喜欢的就足够了，人越长大就会越来越封闭自己，偶尔看看论坛，上网扯扯皮，看看动漫，收集一些自己喜欢的东西。时间慢慢褪去了我的动力。</h2>
+      <h2 class="closing">望大家末要失本心，永远记得当初心中花开的那天，砥砺前行。岁月如梭，自在一生。</h2>
+    </div>
+    <div class="modal-actions">
+      <a class="btn btn-primary btn-sm" href="https://aslien.github.io/2019/03/03/Hello/" target="_blank" rel="noopener noreferrer">打开博客原文 ${ICONS.external}</a>
+    </div>`;
+}
+function starcheckHTML() {
+  return `
+    <p class="modal-lead">把「我 Star 过的仓库哪些发了新版本」变成一张清晰、安静的观星台。只扫描当前账号已 Star 的仓库，不搜索、不推荐、不读取其他用户数据。</p>
+    <ul class="feature-list">
+      <li>OAuth Device Flow / Personal Access Token 登录，不接触 Client Secret</li>
+      <li>整表对账同步最新 Release，时间统一为北京时间（UTC+8），单仓失败保留旧数据</li>
+      <li>版本基线对比、更新记录悬停即看、分类 / 筛选 / 搜索 / 排序</li>
+      <li>Windows / macOS / Android / Web 三端一致交互，深色「夜间天文台」与浅色「晨光台站」</li>
+      <li>自动检查更新与 Windows 安装版应用内自动更新，支持下载线路测速与加速代理</li>
+      <li>离线可读缓存，472 项测试通过，MIT 许可</li>
+    </ul>
+    <img class="modal-screenshot" src="https://raw.githubusercontent.com/ASlien/starCheck/main/docs/screenshots/console-desktop-dark.png" alt="starCheck 主控制台深色界面" loading="lazy">
+    <div class="modal-actions">
+      <a class="btn btn-primary btn-sm" href="${repoUrl("starCheck")}" target="_blank" rel="noopener noreferrer">GitHub 仓库 ${ICONS.external}</a>
+      <a class="btn btn-ghost btn-sm" href="${releasesUrl("starCheck")}" target="_blank" rel="noopener noreferrer">下载 Releases ${ICONS.arrow}</a>
+    </div>`;
+}
+function waitingHTML(p) {
+  const extra = p.id === "gongfen"
+    ? `<ul class="feature-list">
+      <li>网页版入口：仓库就绪后自动开放直接访问</li>
+      <li>与本站其他应用共用同一套深空视觉与丝滑动效</li>
+    </ul>`
+    : `<ul class="feature-list">
+      <li>智能体运行缓存的清理助手，仓库上传后自动接入</li>
+      <li>与本站其他应用共用同一套深空视觉与丝滑动效</li>
+    </ul>`;
+  return `
+    <p class="modal-lead">${p.desc}</p>
+    ${extra}
+    <div class="info-list">
+      <div class="info-row"><span>当前状态</span><span>${p.status}</span></div>
+      <div class="info-row"><span>所属账号</span><span>${SITE_CONFIG.owner}</span></div>
+      <div class="info-row"><span>入口方式</span><span>仓库上传后一键接入</span></div>
+    </div>
+    <div class="waiting-box">
+      <h4>仓库上传后如何接入</h4>
+      <p>在本页 <code>SITE_CONFIG.projects</code> 中把该项目的 <code>repo</code> 填为仓库名（或把 <code>url</code> 填为完整地址），卡片会立即变为可点击的正式入口，并自动生成 GitHub 图标按钮，无需改动其他代码。</p>
+      <div class="config-hint">repo: "${p.id === "gongfen" ? "your-gongfen-repo" : "your-cache-cleaner-repo"}"   // 或 url: "https://..."</div>
+    </div>
+    <div class="modal-actions">
+      <a class="btn btn-ghost btn-sm" href="${REPO_BASE}?tab=repositories" target="_blank" rel="noopener noreferrer">浏览 ASlien 的仓库 ${ICONS.external}</a>
+    </div>`;
+}
 
-
-
-
-  
-
-  
-
-  
-
-  
-  
-
-  
-
-  
-
-  
-
-  <script src="/js/src/Aplayer-Controler.js"></script>
-<div id="AP-controler"></div>
-<script type="text/javascript">
-var myapc=new APlayer_Controler({
-		APC_dom:$('#AP-controler'),
-		aplayer:ap, //此为绑定的aplayer对象
-		attach_right:true,
-		position:{top:'300px',bottom:''},
-		fixed:true,
-		btn_width:100,
-		btn_height:120,
-    img_src:['https://t1.picb.cc/uploads/2019/02/18/VhsfTw.gif',
-				'https://t1.picb.cc/uploads/2019/02/18/VhzJAe.gif',
-				'https://t1.picb.cc/uploads/2019/02/18/VhzVBs.gif',
-				'https://t1.picb.cc/uploads/2019/02/18/Vhzt46.gif',
-				'https://t1.picb.cc/uploads/2019/02/18/VhzZbT.gif'],
-		img_style:{repeat:'no-repeat',position:'center',size:'contain'},
-		ctrls_color:'rgba(173,255,47,0.8)',
-		ctrls_hover_color:'rgba(255,140,0,0.7)',
-		tips_on:true,
-		tips_width:140,
-		tips_height:25,
-		tips_color:'rgba(255,255,255,0.6)',
-		tips_content:{},
-		timeout:30
-	});
+/* ---------- 模态开关 ---------- */
+const modal = document.getElementById("modal");
+const panel = document.getElementById("modal-panel");
+let lastFocus = null;
+function openModal(id) {
+  const p = SITE_CONFIG.projects.find(x => x.id === id);
+  if (!p) return;
+  lastFocus = document.activeElement;
+  panel.style.setProperty("--accent", p.accent);
+  document.getElementById("modal-icon").innerHTML = ICONS[p.icon] || ICONS.star;
+  document.getElementById("modal-title").textContent = p.title;
+  document.getElementById("modal-sub").textContent = p.en + " · " + p.status;
+  const body = document.getElementById("modal-body");
+  body.innerHTML = p.id === "about" ? aboutHTML()
+    : p.id === "starcheck" ? starcheckHTML()
+    : waitingHTML(p);
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
+  body.scrollTop = 0;
+  document.querySelector(".modal-close").focus();
+}
+function closeModal() {
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("modal-open");
+  if (lastFocus) lastFocus.focus();
+}
+document.querySelectorAll("[data-close]").forEach(el => el.addEventListener("click", closeModal));
+document.querySelectorAll("[data-open]").forEach(el => el.addEventListener("click", () => openModal(el.dataset.open)));
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+  if (e.key === "Tab" && modal.classList.contains("open")) {
+    const f = [...panel.querySelectorAll('a[href],button:not([disabled])')];
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
 </script>
 </body>
 </html>
