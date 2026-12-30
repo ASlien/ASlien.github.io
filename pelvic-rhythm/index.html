@@ -61,20 +61,25 @@ main{flex:1}
 .stat .lab{color:var(--muted);font-size:11px;margin-top:8px;white-space:nowrap}
 .section-t{font-size:13px;color:var(--muted);letter-spacing:.08em;margin:26px 4px 12px;display:flex;align-items:center;gap:8px}
 .section-t::before{content:"";width:3px;height:14px;border-radius:3px;background:linear-gradient(var(--accent),var(--accent2))}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
-@media(max-width:640px){.cal{grid-template-columns:1fr}.cal{display:flex;flex-wrap:wrap}}
-.cal .day{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:"Outfit",sans-serif;font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:9px;min-width:34px;flex:0 0 calc((100% - 42px)/7)}
-.cal .day .dnum{font-size:12px;line-height:1}
-.cal .day .dots{display:flex;gap:2px;height:5px;align-items:center}
-.cal .day .dots i{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.10);display:block}
-.cal .day .dots i.p.on{background:var(--accent);box-shadow:0 0 5px var(--accent)}
-.cal .day .dots i.a.on{background:var(--accent2);box-shadow:0 0 5px var(--accent2)}
-.cal .day .dots i.t.on{background:var(--accent3);box-shadow:0 0 5px var(--accent3)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+@media(max-width:640px){.cal{display:flex;flex-wrap:wrap}}
+.cal .day{height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 2px;font-family:"Outfit",sans-serif;font-size:13px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:9px;min-width:34px;flex:0 0 calc((100% - 36px)/7);transition:border-color .2s,background .2s}
+.cal .day .chk{display:block;height:12px;line-height:12px;font-size:12px;font-weight:700;color:#4ade80;opacity:0;text-shadow:0 0 8px rgba(74,222,128,.5)}
+.cal .day .dnum{font-size:13px;line-height:1.05}
+.cal .day .dots{display:flex;gap:4px;height:8px;align-items:center}
+.cal .day .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.12);display:block;transition:transform .2s}
+.cal .day .dots i.p.on{background:var(--accent);box-shadow:0 0 6px var(--accent)}
+.cal .day .dots i.a.on{background:var(--accent2);box-shadow:0 0 6px var(--accent2)}
+.cal .day .dots i.t.on{background:var(--accent3);box-shadow:0 0 6px var(--accent3)}
 .cal .day.done{color:#eef3fa;border-color:rgba(255,255,255,.14);background:linear-gradient(160deg,var(--panel2),var(--bg2))}
+.cal .day.all-done{color:#eef3fa;border-color:rgba(74,222,128,.45);background:linear-gradient(160deg,rgba(74,222,128,.14),var(--panel2) 72%)}
+.cal .day.all-done .chk{opacity:1}
 .cal .day.today{outline:2px solid var(--accent3);outline-offset:1px}
+.section-t .all-tag{margin-left:auto;font-size:11px;color:#4ade80;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.35);padding:3px 9px;border-radius:999px;letter-spacing:0;white-space:nowrap}
 .legend{display:flex;gap:14px;margin:10px 4px 0;font-size:11px;color:var(--muted);flex-wrap:wrap}
 .legend span{display:flex;align-items:center;gap:5px}
 .legend i{width:7px;height:7px;border-radius:50%;display:block}
+.legend .chk-legend{color:#4ade80;font-size:12px;font-weight:700;line-height:1}
 .proj-list{margin-top:22px;background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:8px 16px}
 .proj-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .proj-row:last-child{border-bottom:none}
@@ -233,6 +238,7 @@ body::before{content:"";position:fixed;inset:-40%;z-index:-1;pointer-events:none
 .buddy .buddy-svg.on{display:block}
 .core-glow{transform-origin:60px 86px;transition:transform .06s linear}
 .g-halo,.g-ring,.g-core{transition:opacity .07s linear}
+.leg-glow,.leg-arrow{transition:opacity .07s linear}
 .buddy-state{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px}
 .buddy-state b{font-family:"Outfit","Noto Sans SC",sans-serif;font-size:26px;color:var(--cur);display:block;height:30px;line-height:30px;transition:color .12s linear}
 .buddy-state span{font-size:12px;color:var(--muted);height:17px;line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -342,12 +348,13 @@ input[type=text]{width:170px}
         <div class="stat b"><div class="num"><span id="sToday">0</span><small>/3</small></div><div class="lab">今日工分</div></div>
         <div class="stat c"><div class="num" id="sStreak">0</div><div class="lab">连续打卡天数</div></div>
       </div>
-      <div class="section-t">最近 14 天</div>
+      <div class="section-t">最近 14 天<span class="all-tag" id="allDoneTag" hidden>✓ 今日全部完成</span></div>
       <div class="cal" id="cal"></div>
       <div class="legend">
         <span><i style="background:var(--accent)"></i>提肛</span>
         <span><i style="background:var(--accent2)"></i>勾脚</span>
         <span><i style="background:var(--accent3)"></i>踮脚</span>
+        <span><b class="chk-legend">✓</b>三项全完成</span>
       </div>
       <div class="proj-list" id="projectList"></div>
       <div style="height:8px"></div>
@@ -418,31 +425,81 @@ input[type=text]{width:170px}
                 <g id="relaxWave" opacity="0"><circle cx="60" cy="88" r="20" fill="none" stroke="#a78bfa" stroke-width="1.4" opacity=".7"/></g>
                 <text x="60" y="118" text-anchor="middle" font-size="9" fill="#a8bfe2">盆底发力</text>
               </svg>
-              <!-- 勾脚：两只脚向上勾 -->
-              <svg class="buddy-svg" id="buddy-ankle" viewBox="0 0 120 120" role="img" aria-label="勾脚跟练示意">
-                <defs><linearGradient id="legGrad2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f9ac6"/><stop offset="1" stop-color="#3b4a6b"/></linearGradient></defs>
-                <ellipse cx="60" cy="106" rx="36" ry="5" fill="#2b3550" opacity=".6"/>
-                <rect x="38" y="30" width="17" height="50" rx="8" fill="url(#legGrad2)"/>
-                <rect x="65" y="30" width="17" height="50" rx="8" fill="url(#legGrad2)"/>
-                <circle cx="46.5" cy="36" r="7" fill="#9db4de" opacity=".5"/>
-                <circle cx="73.5" cy="36" r="7" fill="#9db4de" opacity=".5"/>
+              <!-- 勾脚：侧坐穿鞋 · 放大腿脚 / 拉开双足错位 / 脚尖上翘 -->
+              <svg class="buddy-svg" id="buddy-ankle" viewBox="0 0 120 120" role="img" aria-label="侧坐勾脚跟练示意">
+                <defs>
+                  <linearGradient id="legGrad2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#89a4d2"/><stop offset="1" stop-color="#3b4a6b"/></linearGradient>
+                  <linearGradient id="shoeGrad2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7faff"/><stop offset="1" stop-color="#a9bce0"/></linearGradient>
+                </defs>
+                <ellipse cx="68" cy="105" rx="42" ry="4.5" fill="#2b3550" opacity=".6"/>
+                <path d="M12 54 V30 q0 -3 3 -3 h3 v27" fill="none" stroke="#344363" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
+                <rect x="10" y="53" width="44" height="6" rx="3" fill="#344363" opacity=".72"/>
+                <path d="M16 59 v30 M50 59 v30" stroke="#2b3854" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
+                <path d="M32 47 q18 -5 38 6 q4 3 1 8 q-4 3 -10 1 q-17 -7 -30 -6z" fill="#44567e"/>
+                <path d="M62 60 q7 -2 12 2 l-1 24 q-6 3 -11 0z" fill="#44567e"/>
+                <path d="M62 82 h12" stroke="#8fa7d4" stroke-width="1.6" opacity=".7"/>
+                <path d="M36 43 q20 -5 42 7 q4 3 1 8 q-4 3 -10 1 q-19 -7 -34 -7z" fill="url(#legGrad2)"/>
+                <path d="M72 58 q8 -2 14 2 l-1 26 q-7 3 -13 0z" fill="url(#legGrad2)"/>
+                <path d="M76 64 q7 2 7 11" fill="none" stroke="#c7d8f5" stroke-width="1.6" opacity=".5"/>
+                <path d="M72 82 h14" stroke="#c7d8f5" stroke-width="1.6" opacity=".75"/>
+                <circle cx="79" cy="85" r="5.5" fill="url(#legGrad2)"/>
                 <g class="anim-core" id="ankleFeet">
-                  <g id="ankleFootL"><path d="M46 80 q-15 -2 -19 -13 q-1 -4 3 -3 q10 5 17 12z" fill="url(#legGrad2)" stroke="var(--cur)" stroke-opacity=".45" stroke-width="1.2"/></g>
-                  <g id="ankleFootR"><path d="M74 80 q15 -2 19 -13 q1 -4 -3 -3 q-10 5 -17 12z" fill="url(#legGrad2)" stroke="var(--cur)" stroke-opacity=".45" stroke-width="1.2"/></g>
+                  <g id="ankleFootL" opacity=".82">
+                    <path d="M56 92 q1 -4 7 -4 l20 0 q8 0 10 4 q2 4 -3 5 l-32 0 q-4 -1 -2 -5z" fill="#bfd2f2"/>
+                    <path d="M57 84 q3 -3 10 -2 l9 3 q9 2 15 6 q3 2 1 5 l-34 0 q-3 -2 -2 -7z" fill="#7d97c6" stroke="#536c9b" stroke-width="1"/>
+                    <path d="M88 90 q6 1 9 5 l-9 0z" fill="#fbbf24" opacity=".8"/>
+                    <path d="M70 84 l4 3 M75 83 l4 3 M80 84 l4 3" stroke="#c7d8f5" stroke-width="1.1"/>
+                    <path d="M60 100 v-2 M67 100 v-2 M74 100 v-2 M81 100 v-2 M88 100 v-2" stroke="#8fa7d4" stroke-width="1" opacity=".6"/>
+                  </g>
+                  <g id="ankleFootR">
+                    <path d="M66 93 q1 -4 8 -4 l22 0 q8 0 10 4 q2 4 -3 5 l-35 0 q-4 -1 -2 -5z" fill="#e5eeff" stroke="#7f9ac6" stroke-width=".8"/>
+                    <path d="M67 85 q3 -3 11 -2 l10 3 q9 2 15 6 q3 2 1 5 l-37 0 q-3 -2 -2 -7z" fill="url(#shoeGrad2)" stroke="#7f9ac6" stroke-width="1"/>
+                    <path d="M98 91 q6 1 9 5 l-10 0z" fill="#fb923c" opacity=".85"/>
+                    <path d="M81 85 l4 3 M86 84 l4 3 M91 85 l4 3" stroke="#5c78ab" stroke-width="1.3" stroke-linecap="round"/>
+                    <path d="M70 101 v-2 M77 101 v-2 M84 101 v-2 M91 101 v-2 M98 101 v-2" stroke="#8fa7d4" stroke-width="1" opacity=".6"/>
+                  </g>
                 </g>
-                <g class="core-glow"><circle class="g-halo" cx="60" cy="84" r="18" fill="#a78bfa" opacity=".14"/><circle class="g-ring" cx="60" cy="84" r="11" fill="none" stroke="#a78bfa" stroke-width="2" opacity=".5"/><circle class="g-core" cx="60" cy="84" r="6" fill="#a78bfa" opacity=".9"/></g>
-                <text x="60" y="118" text-anchor="middle" font-size="9" fill="#a8bfe2">勾脚 · 小腿发力</text>
+                <g class="leg-glow" id="ankleGlowL"><circle class="g-halo" cx="65" cy="74" r="10" fill="#a78bfa" opacity="0"/><circle class="g-ring" cx="65" cy="74" r="5.5" fill="none" stroke="#a78bfa" stroke-width="1.4" opacity="0"/><circle class="g-core" cx="65" cy="74" r="2.5" fill="#a78bfa" opacity="0"/></g>
+                <g class="leg-glow" id="ankleGlowR"><circle class="g-halo" cx="83" cy="70" r="10" fill="#a78bfa" opacity="0"/><circle class="g-ring" cx="83" cy="70" r="5.5" fill="none" stroke="#a78bfa" stroke-width="1.4" opacity="0"/><circle class="g-core" cx="83" cy="70" r="2.5" fill="#a78bfa" opacity="0"/></g>
+                <g class="leg-arrow" id="ankleArcL" opacity="0"><path d="M88 82 q4 -12 -3 -19" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/><path d="M82 68 l3 -5 m-3 5 l5 1" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/><text x="79" y="59" text-anchor="middle" font-size="7" fill="#fbbf24">左</text></g>
+                <g class="leg-arrow" id="ankleArcR" opacity="0"><path d="M108 91 q7 -13 -2 -21" fill="none" stroke="#fb923c" stroke-width="2" stroke-linecap="round"/><path d="M104 70 l2 5 m-2 -5 l5 1" fill="none" stroke="#fb923c" stroke-width="1.8" stroke-linecap="round"/><text x="112" y="66" text-anchor="middle" font-size="7" fill="#fb923c">右</text></g>
+                <text x="60" y="118" text-anchor="middle" font-size="9" fill="#a8bfe2">侧坐勾脚 · 脚尖上翘</text>
               </svg>
-              <!-- 踮脚：两只脚踮起 -->
-              <svg class="buddy-svg" id="buddy-tiptoe" viewBox="0 0 120 120" role="img" aria-label="踮脚跟练示意">
-                <defs><linearGradient id="legGrad3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa7d4"/><stop offset="1" stop-color="#3b4a6b"/></linearGradient></defs>
-                <ellipse cx="60" cy="106" rx="36" ry="5" fill="#2b3550" opacity=".6"/>
+              <!-- 踮脚：侧坐穿鞋 · 放大腿脚 / 脚跟抬起前掌撑地 -->
+              <svg class="buddy-svg" id="buddy-tiptoe" viewBox="0 0 120 120" role="img" aria-label="侧坐踮脚跟练示意">
+                <defs>
+                  <linearGradient id="legGrad3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa7d4"/><stop offset="1" stop-color="#3b4a6b"/></linearGradient>
+                  <linearGradient id="shoeGrad3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7faff"/><stop offset="1" stop-color="#a9bce0"/></linearGradient>
+                </defs>
+                <ellipse cx="68" cy="105" rx="42" ry="4.5" fill="#2b3550" opacity=".6"/>
+                <path d="M12 54 V30 q0 -3 3 -3 h3 v27" fill="none" stroke="#344363" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
+                <rect x="10" y="53" width="44" height="6" rx="3" fill="#344363" opacity=".72"/>
+                <path d="M16 59 v30 M50 59 v30" stroke="#2b3854" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
+                <path d="M32 47 q18 -5 38 6 q4 3 1 8 q-4 3 -10 1 q-17 -7 -30 -6z" fill="#44567e"/>
+                <g id="tiptoeShinL"><path d="M62 60 q7 -2 12 2 l-1 24 q-6 3 -11 0z" fill="#44567e"/><path d="M62 82 h12" stroke="#8fa7d4" stroke-width="1.6" opacity=".7"/><circle cx="68" cy="85" r="5" fill="#44567e"/></g>
+                <path d="M36 43 q20 -5 42 7 q4 3 1 8 q-4 3 -10 1 q-19 -7 -34 -7z" fill="url(#legGrad3)"/>
+                <g id="tiptoeShinR"><path d="M72 58 q8 -2 14 2 l-1 26 q-7 3 -13 0z" fill="url(#legGrad3)"/><path d="M76 64 q7 2 7 11" fill="none" stroke="#c7d8f5" stroke-width="1.6" opacity=".5"/><path d="M72 82 h14" stroke="#c7d8f5" stroke-width="1.6" opacity=".75"/><circle cx="79" cy="85" r="5.5" fill="url(#legGrad3)"/></g>
                 <g class="anim-core" id="tiptoeBody">
-                  <g id="tiptoeFootL"><rect x="38" y="28" width="17" height="50" rx="8" fill="url(#legGrad3)"/><circle cx="46.5" cy="34" r="7" fill="#9db4de" opacity=".5"/><path d="M38 78 q0 12 9 14 q9 2 11 -6 l-1 -8z" fill="url(#legGrad3)" stroke="var(--cur)" stroke-opacity=".45" stroke-width="1.2"/></g>
-                  <g id="tiptoeFootR"><rect x="65" y="28" width="17" height="50" rx="8" fill="url(#legGrad3)"/><circle cx="73.5" cy="34" r="7" fill="#9db4de" opacity=".5"/><path d="M82 78 q0 12 -9 14 q-9 2 -11 -6 l1 -8z" fill="url(#legGrad3)" stroke="var(--cur)" stroke-opacity=".45" stroke-width="1.2"/></g>
+                  <g id="tiptoeFootL" opacity=".82">
+                    <path d="M56 92 q1 -4 7 -4 l20 0 q8 0 10 4 q2 4 -3 5 l-32 0 q-4 -1 -2 -5z" fill="#bfd2f2"/>
+                    <path d="M57 84 q3 -3 10 -2 l9 3 q9 2 15 6 q3 2 1 5 l-34 0 q-3 -2 -2 -7z" fill="#7d97c6" stroke="#536c9b" stroke-width="1"/>
+                    <path d="M88 90 q6 1 9 5 l-9 0z" fill="#fb923c" opacity=".8"/>
+                    <path d="M70 84 l4 3 M75 83 l4 3 M80 84 l4 3" stroke="#c7d8f5" stroke-width="1.1"/>
+                    <path d="M60 100 v-2 M67 100 v-2 M74 100 v-2 M81 100 v-2 M88 100 v-2" stroke="#8fa7d4" stroke-width="1" opacity=".6"/>
+                  </g>
+                  <g id="tiptoeFootR">
+                    <path d="M66 93 q1 -4 8 -4 l22 0 q8 0 10 4 q2 4 -3 5 l-35 0 q-4 -1 -2 -5z" fill="#e5eeff" stroke="#7f9ac6" stroke-width=".8"/>
+                    <path d="M67 85 q3 -3 11 -2 l10 3 q9 2 15 6 q3 2 1 5 l-37 0 q-3 -2 -2 -7z" fill="url(#shoeGrad3)" stroke="#7f9ac6" stroke-width="1"/>
+                    <path d="M98 91 q6 1 9 5 l-10 0z" fill="#fb923c" opacity=".85"/>
+                    <path d="M81 85 l4 3 M86 84 l4 3 M91 85 l4 3" stroke="#5c78ab" stroke-width="1.3" stroke-linecap="round"/>
+                    <path d="M70 101 v-2 M77 101 v-2 M84 101 v-2 M91 101 v-2 M98 101 v-2" stroke="#8fa7d4" stroke-width="1" opacity=".6"/>
+                  </g>
                 </g>
-                <g class="core-glow"><circle class="g-halo" cx="60" cy="84" r="18" fill="#fb923c" opacity=".14"/><circle class="g-ring" cx="60" cy="84" r="11" fill="none" stroke="#fb923c" stroke-width="2" opacity=".5"/><circle class="g-core" cx="60" cy="84" r="6" fill="#fb923c" opacity=".9"/></g>
-                <text x="60" y="118" text-anchor="middle" font-size="9" fill="#a8bfe2">踮脚 · 比目鱼肌</text>
+                <g class="leg-glow" id="tiptoeGlowL"><circle class="g-halo" cx="65" cy="74" r="10" fill="#fb923c" opacity="0"/><circle class="g-ring" cx="65" cy="74" r="5.5" fill="none" stroke="#fb923c" stroke-width="1.4" opacity="0"/><circle class="g-core" cx="65" cy="74" r="2.5" fill="#fb923c" opacity="0"/></g>
+                <g class="leg-glow" id="tiptoeGlowR"><circle class="g-halo" cx="83" cy="70" r="10" fill="#fb923c" opacity="0"/><circle class="g-ring" cx="83" cy="70" r="5.5" fill="none" stroke="#fb923c" stroke-width="1.4" opacity="0"/><circle class="g-core" cx="83" cy="70" r="2.5" fill="#fb923c" opacity="0"/></g>
+                <g class="leg-arrow" id="tiptoeLiftL" opacity="0"><path d="M48 102 h46" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="3 3" opacity=".75"/><path d="M53 90 v9 m0 -9 l-3 3 m3 -3 l3 3" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/><text x="44" y="95" text-anchor="middle" font-size="7" fill="#fbbf24">左</text></g>
+                <g class="leg-arrow" id="tiptoeLiftR" opacity="0"><path d="M62 103 h46" stroke="#fb923c" stroke-width="1.4" stroke-dasharray="3 3" opacity=".85"/><path d="M67 91 v9 m0 -9 l-3 3 m3 -3 l3 3" fill="none" stroke="#fb923c" stroke-width="1.7" stroke-linecap="round"/><text x="75" y="87" text-anchor="middle" font-size="7" fill="#fb923c">右</text></g>
+                <text x="60" y="118" text-anchor="middle" font-size="9" fill="#a8bfe2">侧坐踮脚 · 脚跟抬起</text>
               </svg>
             </div>
             <div class="buddy-state">
@@ -549,8 +606,8 @@ input[type=text]{width:170px}
           <div class="row" style="border:none;justify-content:space-between;align-items:center"><div class="k">试听节拍<small>确认设备已出声</small></div><button id="soundTest" style="background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:7px 14px;font-size:12px;cursor:pointer">▶ 试听</button></div>
           <div class="row" style="border-top:1px solid var(--line);margin-top:6px;padding-top:12px"><div class="k">背景音乐<small>和弦铺底 · 与节拍同步</small></div><label class="toggle"><input type="checkbox" id="bgmOn"><span class="sl"></span></label></div>
           <div class="row"><div class="k">音乐风格</div><div class="v"><select id="bgmStyle" style="background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px"><option value="0">晨光 · 舒缓</option><option value="1">霓虹 · 律动</option><option value="2">森林 · 空灵</option><option value="3">星际 · 宽广</option><option value="4">午后 · 慵懒</option><option value="5">潮汐 · 起伏</option><option value="6">竹林 · 清脆</option><option value="7">午夜 · 深邃</option></select></div></div>
-          <div class="row"><div class="k">音乐音量</div><div class="v" id="bgmVolVal">35%</div></div>
-          <div class="row" style="border:none;padding-top:0"><input type="range" id="bgmVolRange" min="0" max="100" step="5" value="35" style="width:100%"></div>
+          <div class="row"><div class="k">音乐音量</div><div class="v" id="bgmVolVal">55%</div></div>
+          <div class="row" style="border:none;padding-top:0"><input type="range" id="bgmVolRange" min="0" max="100" step="5" value="55" style="width:100%"></div>
           <div class="row" style="border:none;justify-content:space-between;align-items:center"><div class="k">试听背景音乐<small>循环播放 · 可随时停止</small></div><button id="bgmTest" style="background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:7px 14px;font-size:12px;cursor:pointer;min-width:78px">▶ 试听</button></div>
         </div>
         <div class="card" id="customCard">
@@ -631,8 +688,8 @@ input[type=text]{width:170px}
 
   /* ---------- Project definitions ---------- */
   var ICON_PELVIC='<svg viewBox="0 0 60 60"><circle cx="30" cy="14" r="7" fill="#8fb3e8"/><path d="M30 22 c-8 0 -11 10 -10 20 l2 8 q8 3 16 0 l2 -8 c1 -10 -2 -20 -10 -20z" fill="#a9bce0"/><circle cx="30" cy="44" r="5" fill="#22d3ee" opacity=".85"/></svg>';
-  var ICON_ANKLE='<svg viewBox="0 0 60 60"><rect x="18" y="8" width="9" height="28" rx="4.5" fill="#8fa7d4"/><rect x="33" y="8" width="9" height="28" rx="4.5" fill="#8fa7d4"/><path d="M22 36 q-10 -1 -12 -9 q0 -3 3 -2 q6 4 11 8z" fill="#a9bce0"/><path d="M38 36 q10 -1 12 -9 q0 -3 -3 -2 q-6 4 -11 8z" fill="#a9bce0"/></svg>';
-  var ICON_TIPTOE='<svg viewBox="0 0 60 60"><rect x="18" y="6" width="9" height="30" rx="4.5" fill="#8fa7d4"/><rect x="33" y="6" width="9" height="30" rx="4.5" fill="#8fa7d4"/><path d="M18 36 q0 12 9 14 q6 1 7 -6 l-1 -8z" fill="#a9bce0"/><path d="M42 36 q0 12 -9 14 q-6 1 -7 -6 l1 -8z" fill="#a9bce0"/></svg>';
+  var ICON_ANKLE='<svg viewBox="0 0 60 60"><path d="M6 28 V12 h2.5 v16" fill="none" stroke="#3b4a6b" stroke-width="2" stroke-linecap="round" opacity=".6"/><rect x="5" y="27" width="24" height="3.5" rx="1.75" fill="#465982" opacity=".8"/><path d="M8 30.5 v17 M26 30.5 v17" stroke="#344363" stroke-width="1.8" stroke-linecap="round" opacity=".55"/><path d="M15 22 q10 -3 20 4 q2.5 2 0.5 5 l-4 0.5 q-9 -5 -17 -3z" fill="#6b82b0"/><rect x="33" y="29" width="6.5" height="14" rx="3" fill="#7f9ac6"/><g transform="rotate(-32 32 46)"><path d="M30 42 q1 -3 6 -2 l10 0 q4 0 5 4 q1 3 -2 3.5 l-20 0 q-2 -1 1 -5.5z" fill="#f0f5ff" stroke="#7f9ac6" stroke-width=".9"/><path d="M30 46 h20" stroke="#fbbf24" stroke-width="1.4"/><path d="M35 43 l2 2 M39 43 l2 2 M43 43 l2 2" stroke="#5c78ab" stroke-width=".8"/></g><path d="M53 40 q3 -6 0 -10" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  var ICON_TIPTOE='<svg viewBox="0 0 60 60"><path d="M6 28 V12 h2.5 v16" fill="none" stroke="#3b4a6b" stroke-width="2" stroke-linecap="round" opacity=".6"/><rect x="5" y="27" width="24" height="3.5" rx="1.75" fill="#465982" opacity=".8"/><path d="M8 30.5 v17 M26 30.5 v17" stroke="#344363" stroke-width="1.8" stroke-linecap="round" opacity=".55"/><path d="M15 22 q10 -3 20 4 q2.5 2 0.5 5 l-4 0.5 q-9 -5 -17 -3z" fill="#6b82b0"/><rect x="33" y="29" width="6.5" height="13" rx="3" fill="#8fa7d4"/><g transform="rotate(26 52 47)"><path d="M30 42 q1 -3 6 -2 l10 0 q4 0 5 4 q1 3 -2 3.5 l-20 0 q-2 -1 1 -5.5z" fill="#f0f5ff" stroke="#7f9ac6" stroke-width=".9"/><path d="M30 46 h20" stroke="#fb923c" stroke-width="1.4"/><path d="M35 43 l2 2 M39 43 l2 2 M43 43 l2 2" stroke="#5c78ab" stroke-width=".8"/></g><path d="M28 49 h26" stroke="#fb923c" stroke-width="1" stroke-dasharray="2 2" opacity=".8"/></svg>';
 
   var PROJECTS = {
     pelvic:{
@@ -668,7 +725,7 @@ input[type=text]{width:170px}
   };
 
   /* ---------- Defaults ---------- */
-  var DEF_PROJECT = { bpm:75, volume:0.7, soundOn:true, tone:"crisp", bgmOn:true, bgmVol:0.35, bgmStyle:0, reps:[15,25,10], beats:[2,1,2], gap:1, pattern:"mix", groupN:3 };
+  var DEF_PROJECT = { bpm:75, volume:0.7, soundOn:true, tone:"crisp", bgmOn:true, bgmVol:0.55, bgmStyle:0, reps:[15,25,10], beats:[2,1,2], gap:1, pattern:"mix", groupN:3 };
   var PATTERNS = {
     alt:{name:"交替轮换",hint:"左 → 右 → 左 → 右，一下一下轮换"},
     together:{name:"双脚齐动",hint:"左右脚同时起落，节奏最稳"},
@@ -703,7 +760,7 @@ input[type=text]{width:170px}
     notifyText:"该活动一下了",        /* 兼容旧版字段 */
     stealth:false
   };
-  var OLD_DEF = { bpm:75, volume:0.7, soundOn:true, tone:"crisp", bgmOn:true, bgmVol:0.35, bgmStyle:0, notifyText:"该活动一下了", stealth:false, remindOn:false, times:["08:00","12:30","21:00"], reps:[15,25,10], beats:[2,1,2], gap:1, v:3 };
+  var OLD_DEF = { bpm:75, volume:0.7, soundOn:true, tone:"crisp", bgmOn:true, bgmVol:0.55, bgmStyle:0, notifyText:"该活动一下了", stealth:false, remindOn:false, times:["08:00","12:30","21:00"], reps:[15,25,10], beats:[2,1,2], gap:1, v:3 };
   function hasFeet(pid){ return pid==="ankle"||pid==="tiptoe"; }
 
   var data = load();
@@ -851,7 +908,9 @@ input[type=text]{width:170px}
     for(var i=13;i>=0;i--){
       var d=new Date(today); d.setDate(today.getDate()-i);
       var k=dayKey(d), c=data.checkins[k]||{}, cell=document.createElement("div");
-      cell.className="day"+(pointsOn(k)?" done":"")+(i===0?" today":"");
+      var allDone=!!(c.pelvic&&c.ankle&&c.tiptoe);
+      cell.className="day"+(pointsOn(k)?" done":"")+(allDone?" all-done":"")+(i===0?" today":"");
+      var chk=document.createElement("span"); chk.className="chk"; chk.textContent=allDone?"✓":"";
       var num=document.createElement("span"); num.className="dnum"; num.textContent=String(d.getDate());
       var dots=document.createElement("span"); dots.className="dots";
       for(var j=0;j<PID_LIST.length;j++){
@@ -859,12 +918,13 @@ input[type=text]{width:170px}
         dot.className=({pelvic:"p",ankle:"a",tiptoe:"t"})[pid]+(c[pid]?" on":"");
         dots.appendChild(dot);
       }
-      cell.appendChild(num); cell.appendChild(dots);
-      cell.title=k+" · "+describeCheckins(c);
+      cell.appendChild(chk); cell.appendChild(num); cell.appendChild(dots);
+      cell.title=k+" · "+describeCheckins(c)+(allDone?" · 三项全完成":"");
       cal.appendChild(cell);
     }
     var list=$("projectList"); list.textContent="";
     var tc=data.checkins[dayKey(new Date())]||{};
+    $("allDoneTag").hidden=!(tc.pelvic&&tc.ankle&&tc.tiptoe);
     for(var p=0;p<PID_LIST.length;p++){
       var id=PID_LIST[p], pr=PROJECTS[id], row=document.createElement("div");
       row.className="proj-row";
@@ -1010,7 +1070,7 @@ input[type=text]{width:170px}
     $("toneSel").value = s.tone||"crisp";
     $("bgmOn").checked = s.bgmOn!==false;
     $("bgmStyle").value = String(s.bgmStyle||0);
-    $("bgmVolRange").value=Math.round((s.bgmVol===undefined?0.35:s.bgmVol)*100); $("bgmVolVal").textContent=$("bgmVolRange").value+"%";
+    $("bgmVolRange").value=Math.round((s.bgmVol===undefined?DEF_PROJECT.bgmVol:s.bgmVol)*100); $("bgmVolVal").textContent=$("bgmVolRange").value+"%";
     for(var i=0;i<3;i++){ $("lvName"+i).textContent=pr.levels[i].name; $("rep"+i).value=s.reps[i]; $("beat"+i).value=s.beats[i]; }
     $("gapNum").value=s.gap;
     renderPatternUI(s);
@@ -1051,7 +1111,7 @@ input[type=text]{width:170px}
   });
   $("bgmOn").addEventListener("change",function(){ curSet().bgmOn=this.checked; save(); });
   $("bgmStyle").addEventListener("change",function(){ curSet().bgmStyle=+this.value; save(); });
-  $("bgmVolRange").addEventListener("input",function(){ curSet().bgmVol=(+this.value)/100; $("bgmVolVal").textContent=this.value+"%"; if(bgmPrev&&bgmPrev.gain){try{bgmPrev.gain.gain.value=curSet().bgmVol;}catch(e){}} save(); });
+  $("bgmVolRange").addEventListener("input",function(){ curSet().bgmVol=(+this.value)/100; $("bgmVolVal").textContent=this.value+"%"; if(bgmPrev&&bgmPrev.gain){try{bgmPrev.gain.gain.value=bgmLevel();}catch(e){}} if(bgmBus&&actx){try{bgmBus.gain.value=bgmLevel();}catch(e){}} save(); });
   $("bgmTest").addEventListener("click",function(){ toggleBgmPreview(this); });
   for(var si=0;si<3;si++){ (function(idx){
     $("rep"+idx).addEventListener("change",function(){ curSet().reps[idx]=clampInt(this.value,1,60,DEF_PROJECT.reps[idx]); this.value=curSet().reps[idx]; save(); updatePlanSummary(); });
@@ -1239,7 +1299,14 @@ input[type=text]{width:170px}
   }
 
   /* ---------- Audio ---------- */
-  var actx=null, session=null, noiseBuf=null;
+  /* 混音平衡：提高背景音乐占比、收敛节拍瞬态，并加软限幅避免叠加削波 */
+  var BEAT_TRIM=0.62, BGM_BOOST=1.55, BGM_TONE_BOOST=1.45;
+  function bgmLevel(){
+    var v=curSet().bgmVol;
+    if(v===undefined) v=DEF_PROJECT.bgmVol;
+    return Math.min(1, Math.max(0, v*BGM_BOOST));
+  }
+  var actx=null, session=null, noiseBuf=null, masterComp=null;
   function ensureAudio(){
     try{
       if(!actx){
@@ -1250,6 +1317,18 @@ input[type=text]{width:170px}
       if(actx.state==="suspended" && actx.resume) actx.resume();
       return actx;
     }catch(e){ return null; }
+  }
+  function masterOut(c){
+    try{
+      if(!masterComp || masterComp._ctx!==c){
+        var cp=c.createDynamicsCompressor();
+        cp.threshold.value=-8; cp.knee.value=14; cp.ratio.value=3.5;
+        cp.attack.value=0.004; cp.release.value=0.18;
+        cp._ctx=c; cp.connect(c.destination);
+        masterComp=cp;
+      }
+      return masterComp;
+    }catch(e){ return c.destination; }
   }
   function getNoise(c){
     if(noiseBuf) return noiseBuf;
@@ -1280,8 +1359,9 @@ input[type=text]{width:170px}
     if(kind==="prep") base=P.f[0]*0.82;
     else if(kind==="transition") base=P.f[1]*1.15;
     else if(kind==="release") base=P.f[2]*0.9;
-    var amp=(strong?1:0.7)*P.gain*curSet().volume;
+    var amp=(strong?1:0.7)*P.gain*curSet().volume*BEAT_TRIM;
     if(amp<=0.001) return;
+    var out=masterOut(c);
     try{
       var nb=getNoise(c);
       if(nb){
@@ -1291,7 +1371,7 @@ input[type=text]{width:170px}
         var ng=c.createGain();
         ng.gain.setValueAtTime(Math.max(amp*0.55,0.0002),t);
         ng.gain.exponentialRampToValueAtTime(0.0001,t+P.nd);
-        ns.connect(hp); hp.connect(lp); lp.connect(ng); ng.connect(c.destination);
+        ns.connect(hp); hp.connect(lp); lp.connect(ng); ng.connect(out);
         ns.start(t); ns.stop(t+P.nd+0.01);
       }
     }catch(e){}
@@ -1302,7 +1382,7 @@ input[type=text]{width:170px}
       osc.frequency.exponentialRampToValueAtTime(Math.max(40,base*0.72),t+P.td);
       g.gain.setValueAtTime(Math.max(amp,0.001),t);
       g.gain.exponentialRampToValueAtTime(0.0001,t+P.td);
-      osc.connect(g); g.connect(c.destination);
+      osc.connect(g); g.connect(out);
       osc.start(t); osc.stop(t+P.td+0.01);
     }catch(e){}
   }
@@ -1331,18 +1411,19 @@ input[type=text]{width:170px}
     }catch(e){}
   }
   function scheduleBgmBeat(c, mg, when, beatIdx, spb){
-    var P=bgmPreset();
+    var P=bgmPreset(), B=BGM_TONE_BOOST;
     var bar=Math.floor(beatIdx/4)%P.chords.length, pos=((beatIdx%4)+4)%4;
     var chord=P.chords[bar], bass=P.bass[bar];
     if(pos===0){
       for(var i=0;i<chord.length;i++){
-        bgmTone(c,mg,when,chord[i],spb*3.9,P.padVol,P.padType,-4);
-        bgmTone(c,mg,when,chord[i],spb*3.9,P.pad2Vol,"sine",5);
+        bgmTone(c,mg,when,chord[i],spb*3.9,P.padVol*B,P.padType,-4);
+        bgmTone(c,mg,when,chord[i],spb*3.9,P.pad2Vol*B,"sine",5);
       }
+      bgmTone(c,mg,when+spb*0.02,chord[2]*2,spb*3.4,P.arpVol*0.6,"sine",6);
     }
-    bgmTone(c,mg,when,bass,(pos%2===0?0.9:0.5)*spb, pos%2===0?0.16:0.09, "sine");
+    bgmTone(c,mg,when,bass,(pos%2===0?0.9:0.5)*spb, (pos%2===0?0.16:0.09)*B, "sine");
     var arp=chord[pos%chord.length]*P.arpMul;
-    bgmTone(c,mg,when,arp,spb*0.55,P.arpVol,"sine");
+    bgmTone(c,mg,when,arp,spb*0.55,P.arpVol*B,"sine");
   }
   var bgmBus=null, bgmNextBeat=-1;
   var bgmPrev=null, bgmPrevTimer=null, bgmPrevBeat=0;
@@ -1357,7 +1438,7 @@ input[type=text]{width:170px}
   function toggleBgmPreview(btn){
     if(bgmPrev){ stopBgmPreview(); return; }
     var c=ensureAudio(); if(!c) return;
-    var mg=c.createGain(); mg.gain.value=(curSet().bgmVol===undefined?0.35:curSet().bgmVol); mg.connect(c.destination);
+    var mg=c.createGain(); mg.gain.value=bgmLevel(); mg.connect(masterOut(c));
     bgmPrev=mg; bgmPrev._ctx=c; bgmPrevBeat=0;
     btn.textContent="⏹ 停止"; btn.style.color="var(--accent3)";
     var spb=60/curSet().bpm;
@@ -1365,10 +1446,9 @@ input[type=text]{width:170px}
     tick(); bgmPrevTimer=setInterval(tick, spb*1000);
   }
   function ensureBgmBus(c){
-    if(!bgmBus || bgmBus._ctx!==c){ bgmBus=c.createGain(); bgmBus._ctx=c; bgmBus.connect(c.destination); }
-    var v=curSet().bgmVol===undefined?0.35:curSet().bgmVol;
+    if(!bgmBus || bgmBus._ctx!==c){ bgmBus=c.createGain(); bgmBus._ctx=c; bgmBus.connect(masterOut(c)); }
     try{ bgmBus.gain.cancelScheduledValues(c.currentTime); }catch(e){}
-    bgmBus.gain.value=v;
+    bgmBus.gain.value=bgmLevel();
     return bgmBus;
   }
 
@@ -1408,7 +1488,7 @@ input[type=text]{width:170px}
       var isShort=(nb===1), repStart=t, sides=(f==="LR")?["L","R"]:[f];
       for(var sd=0;sd<sides.length;sd++){
         var ft=sides[sd]; g++;
-        notes.push({time:repStart,dur:nb*spb,short:isShort,level:level,rep:g,foot:ft,color:lv.color,cue:lv.cue+(ft?("（"+(ft==="L"?"左":"右")+"）"):""),name:lv.name,hit:false,el:null});
+        notes.push({time:repStart,dur:nb*spb,short:isShort,level:level,rep:g,foot:ft,bothFeet:(f==="LR"),color:lv.color,cue:lv.cue+(f==="LR"?"（双脚）":(ft?("（"+(ft==="L"?"左":"右")+"）"):"")),name:lv.name,hit:false,el:null});
       }
       var beatFoot=(f==="LR")?"L":f;
       for(var b2=0;b2<nb;b2++){ var action2=isShort?"pulse":(b2%2===0?"contract":"release"); pushBeat({kind:"train",action:action2,level:level,rep:g},beatFoot); }
@@ -1575,8 +1655,8 @@ input[type=text]{width:170px}
         }
       }
       var fxX=(nt.foot==="L"?0.23:(nt.foot==="R"?0.77:0.5))*laneW*fxDpr;
-      if(now>=nt.time && !nt.sounded){ playHit(nt.short?"pulse":"contract", nt.level, (nt.rep-1)%4===0, undefined, nt.foot); fxBurst(fxX, judgeY*fxDpr, nt.dynColor||nt.color, !nt.short); nt.sounded=true; }
-      if(!nt.short && now>=nt.time+nt.dur && !nt.released){ playHit("release", nt.level, false, undefined, nt.foot); fxBurst(fxX, judgeY*fxDpr, nt.dynColor||nt.color, false); nt.released=true; }
+      if(now>=nt.time && !nt.sounded){ playHit(nt.short?"pulse":"contract", nt.level, (nt.rep-1)%4===0, undefined, nt.bothFeet?undefined:nt.foot); fxBurst(fxX, judgeY*fxDpr, nt.dynColor||nt.color, !nt.short); nt.sounded=true; }
+      if(!nt.short && now>=nt.time+nt.dur && !nt.released){ playHit("release", nt.level, false, undefined, nt.bothFeet?undefined:nt.foot); fxBurst(fxX, judgeY*fxDpr, nt.dynColor||nt.color, false); nt.released=true; }
       if(now>=nt.time && now<nt.time+nt.dur && !active) active=nt;
       if(!nextN && nt.time>now) nextN=nt;
       if(now>=nt.time+nt.dur && (!lastDone || nt.time>lastDone.time)) lastDone=nt;
@@ -1637,38 +1717,58 @@ input[type=text]{width:170px}
     if(now>=s.endTime){ finish(); return; }
     s.raf=requestAnimationFrame(frame);
   }
+  /* 腿部提示圈：半径随发力 k 动态伸缩，左右腿各自独立 */
+  function legGlow(gid,on,kk,color){
+    var g=$(gid); if(!g) return;
+    var halo=g.querySelector(".g-halo"), ring=g.querySelector(".g-ring"), core=g.querySelector(".g-core");
+    var e=on?Math.max(0,Math.min(1,kk)):0;
+    var rH=(10+e*10).toFixed(1), rR=(5.5+e*7.5).toFixed(1), rC=(2.5+e*2.5).toFixed(1);
+    if(halo){ halo.setAttribute("r",rH); halo.setAttribute("fill",color); halo.setAttribute("opacity",(on?(0.07+e*0.22):0).toFixed(2)); }
+    if(ring){ ring.setAttribute("r",rR); ring.setAttribute("stroke",color); ring.setAttribute("stroke-width",(1.4+e*1.2).toFixed(1)); ring.setAttribute("opacity",(on?(0.22+e*0.58):0).toFixed(2)); }
+    if(core){ core.setAttribute("r",rC); core.setAttribute("fill",color); core.setAttribute("opacity",(on?(0.3+e*0.6):0).toFixed(2)); }
+  }
   function updateBuddy(k,color,active,phase,pr){
     var pid=session?session.pid:activePid;
     var svg=$("buddy-"+pid);
     if(svg){
       var glow=svg.querySelector(".core-glow");
-      if(glow) glow.style.transform="scale("+(1+k*0.22)+")";
-      var halo=svg.querySelector(".g-halo"), ring=svg.querySelector(".g-ring"), core=svg.querySelector(".g-core");
-      if(halo){ halo.setAttribute("fill",color); halo.setAttribute("opacity",(0.12+k*0.22).toFixed(2)); }
-      if(ring){ ring.setAttribute("stroke",color); ring.setAttribute("opacity",(0.4+k*0.4).toFixed(2)); }
-      if(core){ core.setAttribute("fill",color); core.setAttribute("opacity",(0.6+k*0.4).toFixed(2)); }
+      if(glow){
+        glow.style.transform="scale("+(1+k*0.22)+")";
+        var halo=glow.querySelector(".g-halo"), ring=glow.querySelector(".g-ring"), core=glow.querySelector(".g-core");
+        if(halo){ halo.setAttribute("fill",color); halo.setAttribute("opacity",(0.12+k*0.22).toFixed(2)); }
+        if(ring){ ring.setAttribute("stroke",color); ring.setAttribute("opacity",(0.4+k*0.4).toFixed(2)); }
+        if(core){ core.setAttribute("fill",color); core.setAttribute("opacity",(0.6+k*0.4).toFixed(2)); }
+      }
       var mov=svg.querySelector(".anim-core");
       var ftr=active&&active.foot?active.foot:null;
       var dualFoot=!!(session&&session.dualFoot);
-      if(mov){
-        if(pid==="pelvic"){
-          var sc=(1-k*0.015).toFixed(3), ox=(60-60*sc).toFixed(1), oy=(60-60*sc-k*3).toFixed(1);
-          mov.setAttribute("transform","translate("+ox+","+oy+") scale("+sc+")");
-        }else if(pid==="ankle"){
-          mov.setAttribute("transform",(dualFoot&&ftr)?"translate(0,0)":"translate(0,"+(-k*5).toFixed(1)+")");
-          var al=$("ankleFootL"), ar=$("ankleFootR");
-          if(al&&ar){
-            al.setAttribute("transform","translate(0,"+((dualFoot&&ftr==="L")?-k*7:0).toFixed(1)+")");
-            ar.setAttribute("transform","translate(0,"+((dualFoot&&ftr==="R")?-k*7:0).toFixed(1)+")");
-          }
-        }else if(pid==="tiptoe"){
-          mov.setAttribute("transform",(dualFoot&&ftr)?"translate(0,0)":"translate(0,"+(-k*7).toFixed(1)+")");
-          var tlF=$("tiptoeFootL"), trF=$("tiptoeFootR");
-          if(tlF&&trF){
-            tlF.setAttribute("transform","translate(0,"+((dualFoot&&ftr==="L")?-k*9:0).toFixed(1)+")");
-            trF.setAttribute("transform","translate(0,"+((dualFoot&&ftr==="R")?-k*9:0).toFixed(1)+")");
-          }
-        }
+      var bothFeet=!!(active&&active.bothFeet);
+      var solo=!!(dualFoot&&ftr&&!bothFeet), doL=!solo||ftr==="L", doR=!solo||ftr==="R";
+      if(pid==="ankle"){
+        var aL=$("ankleFootL"), aR=$("ankleFootR");
+        var aAng=(-k*32).toFixed(1);
+        if(aL) aL.setAttribute("transform","rotate("+(doL?aAng:"0")+" 58 97)");
+        if(aR) aR.setAttribute("transform","rotate("+(doR?aAng:"0")+" 66 98)");
+        var aAL=$("ankleArcL"), aAR=$("ankleArcR");
+        if(aAL) aAL.setAttribute("opacity",(doL?k*0.95:0).toFixed(2));
+        if(aAR) aAR.setAttribute("opacity",(doR?k*0.95:0).toFixed(2));
+        legGlow("ankleGlowL",doL,k,color); legGlow("ankleGlowR",doR,k,color);
+      }else if(pid==="tiptoe"){
+        var tL=$("tiptoeFootL"), tR=$("tiptoeFootR");
+        var sL=$("tiptoeShinL"), sR=$("tiptoeShinR");
+        var tAng=(k*26).toFixed(1), sup=(-k*10).toFixed(1);
+        if(tL) tL.setAttribute("transform","rotate("+(doL?tAng:"0")+" 90 98)");
+        if(tR) tR.setAttribute("transform","rotate("+(doR?tAng:"0")+" 100 99)");
+        if(sL) sL.setAttribute("transform","translate(0,"+(doL?sup:"0")+")");
+        if(sR) sR.setAttribute("transform","translate(0,"+(doR?sup:"0")+")");
+        var tLL=$("tiptoeLiftL"), tLR=$("tiptoeLiftR");
+        if(tLL) tLL.setAttribute("opacity",(doL?k*0.95:0).toFixed(2));
+        if(tLR) tLR.setAttribute("opacity",(doR?k*0.95:0).toFixed(2));
+        legGlow("tiptoeGlowL",doL,k,color); legGlow("tiptoeGlowR",doR,k,color);
+      }
+      if(mov && pid==="pelvic"){
+        var sc=(1-k*0.015).toFixed(3), ox=(60-60*sc).toFixed(1), oy=(60-60*sc-k*3).toFixed(1);
+        mov.setAttribute("transform","translate("+ox+","+oy+") scale("+sc+")");
       }
     }
     if(pid==="pelvic"){
@@ -1712,7 +1812,7 @@ input[type=text]{width:170px}
     if(ac && bgmBus && curSet().bgmOn!==false){ try{
       var n=ac.currentTime; bgmBus.gain.cancelScheduledValues(n);
       bgmBus.gain.setValueAtTime(0.0001,n);
-      bgmBus.gain.linearRampToValueAtTime(curSet().bgmVol===undefined?0.35:curSet().bgmVol,n+0.25);
+      bgmBus.gain.linearRampToValueAtTime(bgmLevel(),n+0.25);
     }catch(e){} }
   }
   function togglePause(){ if(session&&session.paused) resumeTraining(); else pauseTraining(false); }
