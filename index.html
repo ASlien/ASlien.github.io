@@ -196,12 +196,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .section-note{font-size:13.5px;color:var(--text-faint);max-width:340px;text-align:right}
 
 /* ---------- 应用卡片网格 ---------- */
-.app-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;perspective:1400px}
+.app-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;perspective:1400px}
 .app-card{
   --accent:var(--cyan);
   --mx:50%;--my:50%;
-  position:relative;display:flex;flex-direction:column;min-height:318px;
-  padding:28px;border-radius:var(--radius);
+  position:relative;display:flex;flex-direction:column;min-height:344px;
+  padding:26px;border-radius:var(--radius);
   background:var(--surface);
   border:1px solid var(--line);
   box-shadow:var(--shadow);
@@ -291,31 +291,42 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .card-preview::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,16,28,.75))}
 .card-preview-label{position:absolute;left:12px;bottom:8px;z-index:1;font-size:10.5px;color:var(--text-dim);letter-spacing:.06em}
 
-/* ---------- 关于作者预览区 ---------- */
+/* ---------- 关于作者 · 完整自述 ---------- */
 .about-band{
-  position:relative;border-radius:26px;padding:clamp(30px,5vw,56px);
-  background:linear-gradient(125deg,rgba(19,30,50,.78),rgba(11,18,32,.62));
+  position:relative;border-radius:26px;padding:clamp(30px,5vw,60px);
+  background:linear-gradient(125deg,rgba(19,30,50,.82),rgba(11,18,32,.66));
   border:1px solid var(--line);overflow:hidden;
-  display:grid;grid-template-columns:auto 1fr;gap:clamp(22px,4vw,44px);align-items:center;
 }
 .about-band::after{
-  content:"";position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;
+  content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
   background:radial-gradient(circle,rgba(242,184,198,.13),transparent 68%);pointer-events:none;
 }
+.about-head{
+  position:relative;z-index:1;display:flex;align-items:center;gap:18px;
+  padding-bottom:26px;margin-bottom:30px;border-bottom:1px solid var(--line);
+}
 .avatar-ring{
-  width:96px;height:96px;border-radius:28px;padding:3px;
+  width:76px;height:76px;border-radius:22px;padding:3px;
   background:linear-gradient(135deg,var(--cyan),var(--blossom));
   box-shadow:0 0 40px -14px rgba(90,216,232,.7);
   flex:none;
 }
 .avatar-ring img,.avatar-fallback{
-  width:100%;height:100%;border-radius:25px;object-fit:cover;display:grid;place-items:center;
-  background:#0B1220;font-size:34px;font-weight:700;color:var(--cyan);
+  width:100%;height:100%;border-radius:19px;object-fit:cover;display:grid;place-items:center;
+  background:#0B1220;font-size:26px;font-weight:700;color:var(--cyan);
 }
-.about-band h3{font-size:clamp(20px,2.6vw,26px);font-weight:700;margin-bottom:10px}
-.about-band p{font-size:14px;color:var(--text-dim);max-width:760px;line-height:1.9}
-.about-band .btn{margin-top:22px}
-.about-band .btn svg{color:currentColor}
+.about-head h3{font-size:clamp(20px,2.4vw,26px);font-weight:700;line-height:1.4}
+.about-head .about-role{font-size:12.5px;color:var(--text-faint);letter-spacing:.04em;margin-top:3px}
+.story{position:relative;z-index:1;max-width:860px}
+.story-lead{
+  font-size:clamp(20px,2.8vw,28px);font-weight:650;line-height:1.6;
+  color:var(--blossom);margin-bottom:26px;
+}
+.story p{font-size:14.5px;line-height:2.05;color:var(--text-dim);margin:0 0 18px}
+.story-closing{
+  color:var(--cyan);font-weight:600;margin-top:28px;padding-top:24px;
+  border-top:1px solid var(--line);
+}
 
 /* ---------- 页脚 ---------- */
 footer{
@@ -413,10 +424,12 @@ footer{
 .reveal.revealed{opacity:1;translate:0 0;transition:opacity .85s var(--ease),translate .85s var(--ease)}
 
 /* ---------- 响应式 ---------- */
-@media(max-width:860px){
-  .app-grid{grid-template-columns:1fr}
-  .about-band{grid-template-columns:1fr}
+@media(max-width:960px){
+  .app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .section-note{text-align:left}
+}
+@media(max-width:680px){
+  .app-grid{grid-template-columns:1fr}
   .nav-links a:not(.nav-gh){display:none}
 }
 @media(max-width:560px){
@@ -472,21 +485,21 @@ footer{
       <svg class="flower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M12 9.8C9.5 5.5 10.5 2.5 12 2.5s2.5 3 0 7.3zM14.2 12c4.3-2.5 7.3-1.5 7.3 0s-3 2.5-7.3 0zM12 14.2c2.5 4.3 1.5 7.3 0 7.3s-2.5-3 0-7.3zM9.8 12c-4.3 2.5-7.3 1.5-7.3 0s3-2.5 7.3 0z"/><path d="M10.4 10.4C7 8.6 5.5 5.6 6.3 4.8s3.8.7 5.6 4.1zM13.6 10.4c2.8-3.4 5.8-4.9 6.6-4.1s-.7 3.8-4.1 5.6zM13.6 13.6c2.8 3.4 4.3 6.4 3.5 7.2s-3.8-.7-5.6-4.1zM10.4 13.6c-2.8 3.4-5.8 4.9-6.6 4.1s.7-3.8 4.1-5.6z"/></svg>
       <span>岁月如梭，自在一生</span>
     </div>
-    <p class="hero-quote"><strong>「我仍未忘记，那天花开的日子。」</strong><br>从塞班时代的手机主题，到今天自己写下的工具与应用 —— 这里收拢着一路走来的作品。</p>
+    <p class="hero-quote"><strong>「我仍未忘记，那天花开的日子。」</strong><br>计算机专业硕士。骑行，修电子产品，听音乐，琢磨各种软件、工具与系统。</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#apps">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
         探索我的应用
       </a>
-      <button class="btn btn-ghost" data-open="about">
+      <a class="btn btn-ghost" href="#about">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         关于作者
-      </button>
+      </a>
     </div>
     <div class="hero-meta">
-      <div class="meta-item"><div class="meta-num" id="app-count">04<span>个</span></div><div class="meta-label">应用与专栏</div></div>
-      <div class="meta-item"><div class="meta-num">2009<span>年起</span></div><div class="meta-label">折腾软件与社区</div></div>
-      <div class="meta-item"><div class="meta-num">2019<span>年</span></div><div class="meta-label">写下第一篇自述</div></div>
+      <div class="meta-item"><div class="meta-num" id="app-count">03<span>个</span></div><div class="meta-label">在线应用</div></div>
+      <div class="meta-item"><div class="meta-num">2009<span>年起</span></div><div class="meta-label">混迹论坛与折腾软件</div></div>
+      <div class="meta-item"><div class="meta-num">01<span>篇</span></div><div class="meta-label">个人自述</div></div>
     </div>
   </section>
 
@@ -497,7 +510,7 @@ footer{
         <div class="section-kicker">Applications</div>
         <h2 class="section-title">我的应用</h2>
       </div>
-      <p class="section-note">点击任意卡片查看详情，或直接跳转到对应的 GitHub 项目。</p>
+      <p class="section-note">点击任意卡片查看详情，或直接打开应用与仓库。</p>
     </div>
     <div class="app-grid" id="app-grid"></div>
   </section>
@@ -505,17 +518,27 @@ footer{
   <!-- ABOUT BAND -->
   <section class="section wrap" id="about">
     <div class="about-band reveal">
-      <div class="avatar-ring">
-        <img src="https://avatars.githubusercontent.com/u/12602958?v=4" alt="ASlien 头像" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'avatar-fallback',textContent:'A'}))">
+      <div class="about-head">
+        <div class="avatar-ring">
+          <img src="https://avatars.githubusercontent.com/u/12602958?v=4" alt="ASlien 头像" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'avatar-fallback',textContent:'A'}))">
+        </div>
+        <div>
+          <div class="section-kicker">About the Author</div>
+          <h3>关于作者 · ASlien</h3>
+          <div class="about-role">我仍未忘记，那天花开的日子。</div>
+        </div>
       </div>
-      <div>
-        <div class="section-kicker">About the Author</div>
-        <h3>关于作者 · ASlien</h3>
-        <p>一名计算机专业研究生，爱好骑行、电子产品、音乐和摆弄各种软件工具系统。自 2009 年泡椒社区与塞班论坛起步，一路做过版主、ROM 适配、汉化，如今把兴趣沉淀成自己写的工具。下方完整保留 2019 年发布于本站的那篇自述原文。</p>
-        <button class="btn btn-ghost" data-open="about">
-          阅读原文全文
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
+      <div class="story">
+        <div class="story-lead">我仍未忘记，那天花开的日子。</div>
+        <p>计算机专业硕士。骑行，修电子产品，听音乐，琢磨各种软件、工具与系统。喜欢的东西不少，论坛占了很长一段。</p>
+        <p>2009 年，老泡椒社区 S40 版，塞班论坛。我做塘主，也做版主，做塞班手机主题，发国内游戏软件的破解。诺基亚陪着塞班，塞班陪着泡椒，一路走到各自散场。</p>
+        <p>2012 年，安卓爆发。进拇指玩，管游戏问答社区版主，后来被社区推荐做校园大使，同时发安卓游戏软件资源。</p>
+        <p>同年进论坛Top安智论坛做机型版主，做 ROM 适配与美化，适配发布过 A3000 和 G12 的 ROM。</p>
+        <p>2012年加入论坛Top机锋论坛汉化组，破解汉化软件游戏；之后转去机锋小米版块做版主。现在机锋也早已没落。</p>
+        <p>2013 年，加入 360 志愿者团队，后转为 360 极速浏览器版主，管理360极速浏览器板块，现在360极速浏览器还是很好用。再后来，受邀到烙印社区管版务。</p>
+        <p>论坛的兴衰，一步一步跟着时代走。如今还常去的，只剩吾爱破解发一下自己做的和汉化的软件、在Chiphel扯扯皮l、酷安上找一下资源、知乎上解答和帮助网友（还是改不了这臭毛病）等等等等。</p>
+        <p>经历过大大小小，稚嫩褪去了不少。现在，做自己喜欢的就够了。人越长大，越把自己封闭起来。偶尔看看论坛，上网扯扯皮，看看动漫，收集点喜欢的东西。时间慢慢褪去了我的动力。</p>
+        <p class="story-closing">望大家莫要失本心。永远记得当初心中花开的那天，砥砺前行。岁月如梭，自在一生。</p>
       </div>
     </div>
   </section>
@@ -524,11 +547,11 @@ footer{
 <footer class="wrap">
   <div class="footer-left">
     <span>© <span id="year"></span> ASlien</span>
-    <span class="footer-quote">· 望大家末要失本心，砥砺前行</span>
+    <span class="footer-quote">· 望大家莫要失本心，砥砺前行</span>
   </div>
   <div class="footer-links">
     <a href="https://github.com/ASlien" target="_blank" rel="noopener noreferrer">GitHub</a>
-    <a href="https://aslien.github.io/2019/03/03/Hello/" target="_blank" rel="noopener noreferrer">原文博客</a>
+    <a href="https://aslien.github.io/pelvic-rhythm/" target="_blank" rel="noopener noreferrer">工分在线</a>
     <a href="#top">回到顶部</a>
   </div>
 </footer>
@@ -560,38 +583,23 @@ const SITE_CONFIG = {
   owner: "ASlien",
   projects: [
     {
-      id: "about",
-      index: "01",
-      title: "关于作者",
-      en: "About · The Author",
-      accent: "#5AD8E8",
-      icon: "book",
-      status: "已发布",
-      waiting: false,
-      desc: "直接用本站 2019 年发布的那篇自述原文：从塞班、泡椒到Thumb玩、安智、机锋与 360，一路走来的完整记录。",
-      tags: ["自述原文", "2019-03-03", "个人档案"],
-      cta: "阅读原文",
-      url: "https://aslien.github.io/2019/03/03/Hello/",
-      repo: null
-    },
-    {
       id: "gongfen",
-      index: "02",
+      index: "01",
       title: "工分在线网页版",
-      en: "Gongfen Online · Web",
-      accent: "#F5B971",
-      icon: "clock",
-      status: "待接入",
-      waiting: true,
-      desc: "工分在线的网页版本入口。仓库上传后，卡片会自动切换为可访问状态并接入 GitHub 链接。",
-      tags: ["Web 应用", "入口预留"],
-      cta: "查看详情",
-      url: null,
-      repo: null
+      en: "Gongfen · 在工位，攒工分",
+      accent: "#22D3EE",
+      icon: "rhythm",
+      status: "已上线",
+      waiting: false,
+      desc: "工位一分钟 —— 提肛、勾脚、踮脚，三个项目每天各得 1 分，最多 3 分。跟着节拍，全程不碰屏幕，悄悄把工分攒起来。",
+      tags: ["Web 应用", "节奏训练", "每日打卡"],
+      cta: "立即打开",
+      url: "https://aslien.github.io/pelvic-rhythm/",
+      source: "https://github.com/ASlien/ASlien.github.io/tree/master/pelvic-rhythm"
     },
     {
       id: "starcheck",
-      index: "03",
+      index: "02",
       title: "starCheck · 观星台",
       en: "GitHub Starred Release Tracker",
       accent: "#4FDDA5",
@@ -608,26 +616,25 @@ const SITE_CONFIG = {
     },
     {
       id: "cache-cleaner",
-      index: "04",
+      index: "03",
       title: "智能体缓存清理助手",
-      en: "Agent Cache Cleaner",
+      en: "Agent Cache Cleaner · Windows",
       accent: "#B39DFF",
       icon: "broom",
-      status: "待上传",
-      waiting: true,
-      desc: "面向智能体运行缓存的清理助手。仓库上传后在此一键接入，无需改动页面结构。",
-      tags: ["工具", "入口预留"],
-      cta: "查看详情",
-      url: null,
-      repo: null
+      status: "v2.5",
+      waiting: false,
+      desc: "面向 Windows 的智能体缓存与产物占用扫描、安全清理工具。只读扫描、白名单分级，清理前二次确认 + 完整备份 + 回收站，支持按批次还原。",
+      tags: ["Python", "Windows", "安全清理"],
+      cta: "查看仓库",
+      url: "https://github.com/ASlien/agent-cache-cleaner",
+      repo: "agent-cache-cleaner"
     }
   ]
 };
 
 /* ---------- 图标库（纯 SVG 线性图标） ---------- */
 const ICONS = {
-  book: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5A2.5 2.5 0 0 1 7.5 5H26v22H7.5A2.5 2.5 0 0 1 5 24.5v-17z"/><path d="M5 24.5A2.5 2.5 0 0 1 7.5 22H26"/><path d="M10.5 10h10M10.5 14h7"/><path d="M22.5 4.5v17l-3-2.2-3 2.2v-17"/></svg>',
-  clock: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="17" r="10.5"/><path d="M16 10.5V17l4.5 2.7"/><path d="M12.5 3.5h7"/><path d="M16 3.5v3"/><path d="M23.5 8.2l1.8-1.8"/><path d="M13 29h6"/></svg>',
+  rhythm: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="26" height="22" rx="5"/><path d="M6.5 17h3l2.5-5.5 3 11 2.5-5.5h7.5"/><circle cx="9" cy="10" r="1.2" fill="currentColor" stroke="none"/><circle cx="16" cy="10" r="1.2" fill="currentColor" stroke="none"/><circle cx="23" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg>',
   star: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="4"/><circle cx="16" cy="16" r="10.5" stroke-dasharray="3 4"/><path d="M16 2v4M16 26v4M2 16h4M26 16h4"/><path d="M6.2 6.2l2.8 2.8M23 23l2.8 2.8M25.8 6.2L23 9M9 23l-2.8 2.8"/><circle cx="16" cy="16" r="1.3" fill="currentColor" stroke="none"/></svg>',
   broom: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 4.5l6 6-9.5 9.5-6-6z"/><path d="M12 14l6 6"/><path d="M11.8 14.2L6.5 19.5c-1.7 1.7-1.4 4.2-1 6.8.2 1 .9 1.7 1.9 1.9 2.6.4 5.1.7 6.8-1l5.3-5.3"/><path d="M7.5 22.5l4 4M10 20l4 4"/><path d="M24.5 4l3.5-1.5L26.5 6"/></svg>',
   github: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.01c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>',
@@ -642,7 +649,7 @@ const releasesUrl = name => repoUrl(name) + "/releases";
 /* ---------- 渲染卡片 ---------- */
 const grid = document.getElementById("app-grid");
 SITE_CONFIG.projects.forEach((p, i) => {
-  const gh = p.repo ? repoUrl(p.repo) : null;
+  const gh = p.source || (p.repo ? repoUrl(p.repo) : null);
   const card = document.createElement("article");
   card.className = "app-card";
   card.tabIndex = 0;
@@ -782,23 +789,19 @@ document.getElementById("year").textContent = new Date().getFullYear();
 })();
 
 /* ---------- 详情内容 ---------- */
-function aboutHTML() {
+function gongfenHTML() {
   return `
-    <div class="article-meta"><span>发布于 2019-03-03</span><span>原文标题：ASlien</span><span>来源：aslien.github.io</span></div>
-    <div class="article">
-      <h2><span class="italic">我仍未忘记,那天花开的日子.</span></h2>
-      <h3>一名计算机专业研究生，爱好骑行，电子产品，音乐和摆弄各种软件工具系统。</h3>
-      <p>自2009年开始为当时老泡椒社区S40的塘主（版主）和塞班论坛的版主。主要做手机主题和国内游戏软件的破解。经历过诺基亚伴随塞班和泡椒的兴衰。</p>
-      <h3>2012年进入当时的拇指玩做问答社区的版主，管理问答板块事宜，后作为拇指玩校园大使宣传，同时发布游戏软件资源，当时为安卓手机游戏的爆发时期。</h3>
-      <h3>同年加入安智论坛机型版主做手机ROM适配美化。适配发布过 A3000和 G12的手机 ROM。</h3>
-      <h3>同时在2012年秋进入机锋论坛汉化版做安卓游戏软件的汉化工作，发布大大小小的游戏软件。现已转到机锋论坛小米版块。</h3>
-      <h3>2013年作为志愿者加入360，后转为360极速浏览器版主。</h3>
-      <h3>后受邀加入烙印社区版主管理相关事宜。</h3>
-      <h2>至今经历过大大小小，也已经褪去了很多稚嫩，目前做自己喜欢的就足够了，人越长大就会越来越封闭自己，偶尔看看论坛，上网扯扯皮，看看动漫，收集一些自己喜欢的东西。时间慢慢褪去了我的动力。</h2>
-      <h2 class="closing">望大家末要失本心，永远记得当初心中花开的那天，砥砺前行。岁月如梭，自在一生。</h2>
-    </div>
+    <p class="modal-lead">工位一分钟 —— 提肛、勾脚、踮脚，三个项目每天各得 1 分，最多 3 分。跟着节拍，全程不碰屏幕，悄悄把工分攒起来。</p>
+    <ul class="feature-list">
+      <li>三个节奏训练项目：提肛、勾脚、踮脚，完成后当天该项目 +1 工分</li>
+      <li>累计工分、今日工分、连续打卡天数与最近 14 天记录</li>
+      <li>每项可单独设置 BPM、节拍音量与音色、背景音乐风格与音量、关卡节拍</li>
+      <li>勾脚训练支持双脚 / 单脚 / 随机模式，单脚双轨含 5 种节拍编排</li>
+      <li>节奏引导原型，非医疗建议；训练强度以自身舒适度为准</li>
+    </ul>
     <div class="modal-actions">
-      <a class="btn btn-primary btn-sm" href="https://aslien.github.io/2019/03/03/Hello/" target="_blank" rel="noopener noreferrer">打开博客原文 ${ICONS.external}</a>
+      <a class="btn btn-primary btn-sm" href="https://aslien.github.io/pelvic-rhythm/" target="_blank" rel="noopener noreferrer">打开工分在线 ${ICONS.external}</a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/ASlien/ASlien.github.io/tree/master/pelvic-rhythm" target="_blank" rel="noopener noreferrer">查看页面源码 ${ICONS.arrow}</a>
     </div>`;
 }
 function starcheckHTML() {
@@ -818,31 +821,20 @@ function starcheckHTML() {
       <a class="btn btn-ghost btn-sm" href="${releasesUrl("starCheck")}" target="_blank" rel="noopener noreferrer">下载 Releases ${ICONS.arrow}</a>
     </div>`;
 }
-function waitingHTML(p) {
-  const extra = p.id === "gongfen"
-    ? `<ul class="feature-list">
-      <li>网页版入口：仓库就绪后自动开放直接访问</li>
-      <li>与本站其他应用共用同一套深空视觉与丝滑动效</li>
-    </ul>`
-    : `<ul class="feature-list">
-      <li>智能体运行缓存的清理助手，仓库上传后自动接入</li>
-      <li>与本站其他应用共用同一套深空视觉与丝滑动效</li>
-    </ul>`;
+function cacheHTML() {
   return `
-    <p class="modal-lead">${p.desc}</p>
-    ${extra}
-    <div class="info-list">
-      <div class="info-row"><span>当前状态</span><span>${p.status}</span></div>
-      <div class="info-row"><span>所属账号</span><span>${SITE_CONFIG.owner}</span></div>
-      <div class="info-row"><span>入口方式</span><span>仓库上传后一键接入</span></div>
-    </div>
-    <div class="waiting-box">
-      <h4>仓库上传后如何接入</h4>
-      <p>在本页 <code>SITE_CONFIG.projects</code> 中把该项目的 <code>repo</code> 填为仓库名（或把 <code>url</code> 填为完整地址），卡片会立即变为可点击的正式入口，并自动生成 GitHub 图标按钮，无需改动其他代码。</p>
-      <div class="config-hint">repo: "${p.id === "gongfen" ? "your-gongfen-repo" : "your-cache-cleaner-repo"}"   // 或 url: "https://..."</div>
-    </div>
+    <p class="modal-lead">面向 Windows 的智能体缓存与产物占用扫描、安全清理工具。扫描豆包工作、WorkBuddy、WorkBuddy AI、豆包、千问及智能体产物目录在 C 盘产生的缓存、日志、临时文件和产物快照。</p>
+    <ul class="feature-list">
+      <li>只读扫描：默认不修改任何文件，列出路径、所属智能体、占用类型、大小与影响说明</li>
+      <li>白名单分级：安全 / 低影响 / 需谨慎 / 受保护；凭据、配置、数据库、运行时、聊天记录及未知项默认受保护、禁止勾选</li>
+      <li>安全清理：清理前二次确认 + 完整备份到 <code>~/AgentCacheCleaner_Backup/时间戳/</code> + 送入回收站；每批最多 10 项逐批校验，遇错即停</li>
+      <li>备份可还原：按次查看内容、恢复全部或勾选恢复、删除某次备份</li>
+      <li>界面体验：日间 / 夜间皮肤、扫描目标图标徽章、汇总卡片明细弹窗、右键打开所在文件夹、中文解释悬停全文、窗口自适应缩放</li>
+      <li>单文件版 AgentCacheCleaner-v2.5.exe 无需安装；源码需 Python 3.13 + tkinter + Pillow + PyInstaller</li>
+    </ul>
     <div class="modal-actions">
-      <a class="btn btn-ghost btn-sm" href="${REPO_BASE}?tab=repositories" target="_blank" rel="noopener noreferrer">浏览 ASlien 的仓库 ${ICONS.external}</a>
+      <a class="btn btn-primary btn-sm" href="${repoUrl("agent-cache-cleaner")}" target="_blank" rel="noopener noreferrer">GitHub 仓库 ${ICONS.external}</a>
+      <a class="btn btn-ghost btn-sm" href="${releasesUrl("agent-cache-cleaner")}" target="_blank" rel="noopener noreferrer">下载 Releases ${ICONS.arrow}</a>
     </div>`;
 }
 
@@ -859,9 +851,9 @@ function openModal(id) {
   document.getElementById("modal-title").textContent = p.title;
   document.getElementById("modal-sub").textContent = p.en + " · " + p.status;
   const body = document.getElementById("modal-body");
-  body.innerHTML = p.id === "about" ? aboutHTML()
+  body.innerHTML = p.id === "gongfen" ? gongfenHTML()
     : p.id === "starcheck" ? starcheckHTML()
-    : waitingHTML(p);
+    : cacheHTML();
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
   document.body.classList.add("modal-open");
