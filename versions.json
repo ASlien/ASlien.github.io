@@ -1,22 +1,22 @@
 {
-  "syncedAt": "2026-12-30T07:25:07Z",
+  "syncedAt": "2026-12-31T04:51:26Z",
   "apps": {
     "gongfen": {
       "version": "在线",
-      "updatedAt": "2026-12-18T05:28:04Z",
+      "updatedAt": "2026-12-30T08:40:15Z",
       "releaseUrl": null,
       "source": "commit"
     },
     "starcheck": {
-      "version": "v1.1.4",
-      "updatedAt": "2026-12-30T02:17:54Z",
-      "releaseUrl": "https://github.com/ASlien/starCheck/releases/tag/v1.1.4",
+      "version": "v1.1.5",
+      "updatedAt": "2026-12-31T01:24:52Z",
+      "releaseUrl": "https://github.com/ASlien/starCheck/releases/tag/v1.1.5",
       "source": "release"
     },
     "cache-cleaner": {
       "version": "v2.6",
       "updatedAt": "2026-12-30T03:07:54Z",
-      "releaseUrl": "https://github.com/ASlien/agent-cache-cleaner/releases/tag/v2.6",
+      "releaseUrl": "https://github.com/ASlien/agent-cleaner/releases/tag/v2.6",
       "source": "release"
     }
   }
