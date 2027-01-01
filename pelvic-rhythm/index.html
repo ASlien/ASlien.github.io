@@ -66,11 +66,12 @@ main{flex:1}
 .cal .day{height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 2px;font-family:"Outfit",sans-serif;font-size:13px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:9px;min-width:34px;flex:0 0 calc((100% - 36px)/7);transition:border-color .2s,background .2s}
 .cal .day .chk{display:block;height:12px;line-height:12px;font-size:12px;font-weight:700;color:#4ade80;opacity:0;text-shadow:0 0 8px rgba(74,222,128,.5)}
 .cal .day .dnum{font-size:13px;line-height:1.05}
-.cal .day .dots{display:flex;gap:4px;height:8px;align-items:center}
+.cal .day .dots{display:flex;gap:3px;height:8px;align-items:center}
 .cal .day .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.12);display:block;transition:transform .2s}
 .cal .day .dots i.p.on{background:var(--accent);box-shadow:0 0 6px var(--accent)}
 .cal .day .dots i.a.on{background:var(--accent2);box-shadow:0 0 6px var(--accent2)}
 .cal .day .dots i.t.on{background:var(--accent3);box-shadow:0 0 6px var(--accent3)}
+.cal .day .dots i.gr.on{background:#f472b6;box-shadow:0 0 6px #f472b6}
 .cal .day.done{color:#eef3fa;border-color:rgba(255,255,255,.14);background:linear-gradient(160deg,var(--panel2),var(--bg2))}
 .cal .day.all-done{color:#eef3fa;border-color:rgba(74,222,128,.45);background:linear-gradient(160deg,rgba(74,222,128,.14),var(--panel2) 72%)}
 .cal .day.all-done .chk{opacity:1}
@@ -341,11 +342,11 @@ input[type=text]{width:170px}
     <section class="view active" id="view-home">
       <div class="hero">
         <h1>在工位，<br><span class="g">攒工分。</span></h1>
-        <p id="heroMeta">工位一分钟 —— 提肛、勾脚、踮脚，三个项目每天各得 1 分，最多 3 分。跟着节拍，全程不碰屏幕，悄悄把工分攒起来。</p>
+        <p id="heroMeta">工位一分钟 —— 提肛、勾脚、踮脚、抓手，四个项目每天各得 1 分，最多 4 分。跟着节拍，全程不碰屏幕，悄悄把工分攒起来。</p>
       </div>
       <div class="stat-row">
         <div class="stat a"><div class="num" id="sPoints">0</div><div class="lab">累计工分</div></div>
-        <div class="stat b"><div class="num"><span id="sToday">0</span><small>/3</small></div><div class="lab">今日工分</div></div>
+        <div class="stat b"><div class="num"><span id="sToday">0</span><small id="sTodayMax">/4</small></div><div class="lab">今日工分</div></div>
         <div class="stat c"><div class="num" id="sStreak">0</div><div class="lab">连续打卡天数</div></div>
       </div>
       <div class="section-t">最近 14 天<span class="all-tag" id="allDoneTag" hidden>✓ 今日全部完成</span></div>
@@ -354,7 +355,8 @@ input[type=text]{width:170px}
         <span><i style="background:var(--accent)"></i>提肛</span>
         <span><i style="background:var(--accent2)"></i>勾脚</span>
         <span><i style="background:var(--accent3)"></i>踮脚</span>
-        <span><b class="chk-legend">✓</b>三项全完成</span>
+        <span><i style="background:#f472b6"></i>抓手</span>
+        <span><b class="chk-legend">✓</b>四项全完成</span>
       </div>
       <div class="proj-list" id="projectList"></div>
       <div style="height:8px"></div>
@@ -372,7 +374,7 @@ input[type=text]{width:170px}
         <div class="mpCard">
           <div class="mpHead">选择训练模式</div>
           <div class="mpProject" id="mpProject">勾脚节奏训练</div>
-          <div class="mpWarn">提示：单脚模式节奏更丰富、难度较大，建议先从双脚模式开始练习。随机模式在三个阶段内把多种节拍穿插进行，每次训练都不同。</div>
+          <div class="mpWarn" id="mpWarn">提示：单脚模式节奏更丰富、难度较大，建议先从双脚模式开始练习。随机模式在三个阶段内把多种节拍穿插进行，每次训练都不同。</div>
           <button type="button" class="mpBtn rec" id="mpDual"><span class="mpBadge">推荐入门</span><b>双脚模式</b><small>双脚同步 · 单条下落轨 · 节奏简单</small></button>
           <button type="button" class="mpBtn" id="mpSingle"><b>单脚模式</b><small>双脚分开双轨 · 5 种节拍编排 · 默认混合搭配</small></button>
           <button type="button" class="mpBtn" id="mpRandom"><span class="mpBadge">每次不同</span><b>随机模式</b><small>三阶段内多种节拍穿插 · 每次都不同</small></button>
@@ -501,6 +503,59 @@ input[type=text]{width:170px}
                 <g class="leg-arrow" id="tiptoeLiftR" opacity="0"><path d="M62 103 h46" stroke="#fb923c" stroke-width="1.4" stroke-dasharray="3 3" opacity=".85"/><path d="M67 91 v9 m0 -9 l-3 3 m3 -3 l3 3" fill="none" stroke="#fb923c" stroke-width="1.7" stroke-linecap="round"/><text x="75" y="87" text-anchor="middle" font-size="7" fill="#fb923c">右</text></g>
                 <text x="60" y="118" text-anchor="middle" font-size="9" fill="#a8bfe2">侧坐踮脚 · 脚跟抬起</text>
               </svg>
+              <!-- 抓手：线稿霓虹 · 双手 · 张开 ↔ 握拳 -->
+              <svg class="buddy-svg" id="buddy-grip" viewBox="0 0 120 120" role="img" aria-label="抓手跟练示意">
+                <ellipse cx="60" cy="108" rx="44" ry="4.5" fill="#2b3550" opacity=".55"/>
+                <!-- 左手 -->
+                <g class="gh-hand" transform="translate(36,-3)">
+                  <rect x="-7.5" y="96" width="15" height="17" rx="7.5" fill="rgba(10,17,32,.6)" stroke="#e2ecff" stroke-width="2.4"/>
+                  <g class="gh-fing" data-cx="-8.8"><rect x="-11.7" y="31" width="5.8" height="29" rx="2.9" fill="rgba(10,17,32,.6)" stroke="#e2ecff" stroke-width="2.3"/><path d="M-10.19 39 h2.78" stroke="#e2ecff" stroke-width="1.6" opacity=".55" stroke-linecap="round"/></g>
+                  <g class="gh-fing" data-cx="-2.3"><rect x="-5.3" y="26.5" width="6" height="33.5" rx="3" fill="rgba(10,17,32,.6)" stroke="#e2ecff" stroke-width="2.3"/><path d="M-3.74 34.5 h2.88" stroke="#e2ecff" stroke-width="1.6" opacity=".55" stroke-linecap="round"/></g>
+                  <g class="gh-fing" data-cx="4"><rect x="1" y="28.5" width="6" height="31.5" rx="3" fill="rgba(10,17,32,.6)" stroke="#e2ecff" stroke-width="2.3"/><path d="M2.56 36.5 h2.88" stroke="#e2ecff" stroke-width="1.6" opacity=".55" stroke-linecap="round"/></g>
+                  <g class="gh-fing" data-cx="9.9"><rect x="7.4" y="37" width="5" height="23" rx="2.5" fill="rgba(10,17,32,.6)" stroke="#e2ecff" stroke-width="2.3"/><path d="M8.7 45 h2.4" stroke="#e2ecff" stroke-width="1.6" opacity=".55" stroke-linecap="round"/></g>
+                  <rect x="-13" y="57.5" width="26" height="42.5" rx="12" fill="rgba(10,17,32,.6)" stroke="#e2ecff" stroke-width="2.8"/>
+                  <g class="gh-curl" opacity="0">
+                    <rect x="-11.6" y="61.2" width="5.3" height="13.2" rx="2.65" fill="none" stroke="#f472b6" stroke-width="1.9"/>
+                    <rect x="-5.2" y="61.2" width="5.5" height="13.2" rx="2.75" fill="none" stroke="#f472b6" stroke-width="1.9"/>
+                    <rect x="1.2" y="61.2" width="5.5" height="13.2" rx="2.75" fill="none" stroke="#f472b6" stroke-width="1.9"/>
+                    <rect x="7.4" y="61.2" width="5.2" height="13.2" rx="2.6" fill="none" stroke="#f472b6" stroke-width="1.9"/>
+                  </g>
+                  <g class="gh-core" opacity="0" transform="translate(0,86) scale(0.6) translate(0,-86)">
+                    <circle cx="0" cy="86" r="7" fill="none" stroke="#f472b6" stroke-width="1.4" opacity=".55"/>
+                    <circle cx="0" cy="86" r="3.2" fill="#f472b6"/>
+                  </g>
+                  <g class="gh-thumb" transform="rotate(-22 -12.5 88)">
+                    <rect x="-17" y="64" width="7.4" height="25" rx="3.7" fill="rgba(10,17,32,.6)" stroke="#e2ecff" stroke-width="2.3"/>
+                    <path d="M-15.6 73.5 q2 1.4 4.2 0" fill="none" stroke="#e2ecff" stroke-width="1.5" opacity=".55" stroke-linecap="round"/>
+                  </g>
+                </g>
+                <!-- 右手（镜像） -->
+                <g class="gh-hand" transform="translate(84,-3) scale(-1,1)">
+                  <rect x="-7.5" y="96" width="15" height="17" rx="7.5" fill="rgba(10,17,32,.6)" stroke="#e2ecff" stroke-width="2.4"/>
+                  <g class="gh-fing" data-cx="-8.8"><rect x="-11.7" y="31" width="5.8" height="29" rx="2.9" fill="rgba(10,17,32,.6)" stroke="#e2ecff" stroke-width="2.3"/><path d="M-10.19 39 h2.78" stroke="#e2ecff" stroke-width="1.6" opacity=".55" stroke-linecap="round"/></g>
+                  <g class="gh-fing" data-cx="-2.3"><rect x="-5.3" y="26.5" width="6" height="33.5" rx="3" fill="rgba(10,17,32,.6)" stroke="#e2ecff" stroke-width="2.3"/><path d="M-3.74 34.5 h2.88" stroke="#e2ecff" stroke-width="1.6" opacity=".55" stroke-linecap="round"/></g>
+                  <g class="gh-fing" data-cx="4"><rect x="1" y="28.5" width="6" height="31.5" rx="3" fill="rgba(10,17,32,.6)" stroke="#e2ecff" stroke-width="2.3"/><path d="M2.56 36.5 h2.88" stroke="#e2ecff" stroke-width="1.6" opacity=".55" stroke-linecap="round"/></g>
+                  <g class="gh-fing" data-cx="9.9"><rect x="7.4" y="37" width="5" height="23" rx="2.5" fill="rgba(10,17,32,.6)" stroke="#e2ecff" stroke-width="2.3"/><path d="M8.7 45 h2.4" stroke="#e2ecff" stroke-width="1.6" opacity=".55" stroke-linecap="round"/></g>
+                  <rect x="-13" y="57.5" width="26" height="42.5" rx="12" fill="rgba(10,17,32,.6)" stroke="#e2ecff" stroke-width="2.8"/>
+                  <g class="gh-curl" opacity="0">
+                    <rect x="-11.6" y="61.2" width="5.3" height="13.2" rx="2.65" fill="none" stroke="#f472b6" stroke-width="1.9"/>
+                    <rect x="-5.2" y="61.2" width="5.5" height="13.2" rx="2.75" fill="none" stroke="#f472b6" stroke-width="1.9"/>
+                    <rect x="1.2" y="61.2" width="5.5" height="13.2" rx="2.75" fill="none" stroke="#f472b6" stroke-width="1.9"/>
+                    <rect x="7.4" y="61.2" width="5.2" height="13.2" rx="2.6" fill="none" stroke="#f472b6" stroke-width="1.9"/>
+                  </g>
+                  <g class="gh-core" opacity="0" transform="translate(0,86) scale(0.6) translate(0,-86)">
+                    <circle cx="0" cy="86" r="7" fill="none" stroke="#f472b6" stroke-width="1.4" opacity=".55"/>
+                    <circle cx="0" cy="86" r="3.2" fill="#f472b6"/>
+                  </g>
+                  <g class="gh-thumb" transform="rotate(-22 -12.5 88)">
+                    <rect x="-17" y="64" width="7.4" height="25" rx="3.7" fill="rgba(10,17,32,.6)" stroke="#e2ecff" stroke-width="2.3"/>
+                    <path d="M-15.6 73.5 q2 1.4 4.2 0" fill="none" stroke="#e2ecff" stroke-width="1.5" opacity=".55" stroke-linecap="round"/>
+                  </g>
+                </g>
+                <g class="leg-arrow" id="gripArcL" opacity="0"><path d="M36 4 v12" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/><path d="M31 11 l5 6 l5 -6" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="49" y="12" text-anchor="middle" font-size="7" fill="#fbbf24">左</text></g>
+                <g class="leg-arrow" id="gripArcR" opacity="0"><path d="M84 4 v12" stroke="#fb923c" stroke-width="1.8" stroke-linecap="round"/><path d="M79 11 l5 6 l5 -6" fill="none" stroke="#fb923c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="71" y="12" text-anchor="middle" font-size="7" fill="#fb923c">右</text></g>
+                <text x="60" y="118" text-anchor="middle" font-size="9" fill="#a8bfe2">抓手 · 握紧再张开</text>
+              </svg>
             </div>
             <div class="buddy-state">
               <b id="actLabel">放松</b>
@@ -550,7 +605,7 @@ input[type=text]{width:170px}
         <div class="slogan" id="doneSlogan">改善久坐循环 · 养护盆底核心</div>
         <div class="gain">本次 +1 工分</div>
         <div class="grid">
-          <div class="g"><div class="n" id="dCount">1</div><div class="l">今日工分 /3</div></div>
+          <div class="g"><div class="n" id="dCount">1</div><div class="l" id="dCountLab">今日工分 /4</div></div>
           <div class="g"><div class="n" id="dPoints">0</div><div class="l">累计工分</div></div>
           <div class="g"><div class="n" id="dStreak">1</div><div class="l">连续天数</div></div>
         </div>
@@ -575,7 +630,7 @@ input[type=text]{width:170px}
         </div>
         <div class="card" id="randomCard" style="display:none">
           <h3>随机模式<small>每次训练都不同</small></h3>
-          <div class="random-note"><b>节拍穿插进行。</b>训练分三个阶段，每个阶段内会不断从「交替轮换 / 双脚齐动 / 连左连右 / 左右连击 / 混合搭配」中随机抽取编排并穿插执行，连续两段不重复；每次打开训练都是全新组合，避免枯燥。</div>
+          <div class="random-note" id="randomNote"><b>节拍穿插进行。</b>训练分三个阶段，每个阶段内会不断从「交替轮换 / 双脚齐动 / 连左连右 / 左右连击 / 混合搭配」中随机抽取编排并穿插执行，连续两段不重复；每次打开训练都是全新组合，避免枯燥。</div>
         </div>
         <div class="card" id="patternCard" style="display:none">
           <h3>双脚节拍编排<small>左右脚如何配合 · 独立保存</small></h3>
@@ -630,7 +685,7 @@ input[type=text]{width:170px}
         <div class="card">
           <h3>提醒</h3>
           <div class="row"><div class="k">定时提醒<small>网页版仅在页面打开时有效</small></div><label class="toggle"><input type="checkbox" id="remindOn"><span class="sl"></span></label></div>
-          <div class="row" style="border:none"><div class="k">每日通知我攒工分<small>当天工分未满 3 分时，每天提醒一次</small></div><label class="toggle"><input type="checkbox" id="dailyNotify"><span class="sl"></span></label></div>
+          <div class="row" style="border:none"><div class="k">每日通知我攒工分<small>当天工分未满 4 分时，每天提醒一次</small></div><label class="toggle"><input type="checkbox" id="dailyNotify"><span class="sl"></span></label></div>
           <div id="dailyCard" style="display:none">
             <div class="row"><div class="k">每日通知时间</div><input type="time" id="dailyTime" value="20:00"></div>
             <div class="row" style="border:none"><div class="k">每日通知文案<small>自定义提醒文字</small></div></div>
@@ -684,12 +739,16 @@ input[type=text]{width:170px}
   "use strict";
   var $ = function(id){ return document.getElementById(id); };
   var KEY = "pelvic_rhythm_v1";
-  var PID_LIST = ["pelvic","ankle","tiptoe"];
+  var PID_LIST = ["pelvic","ankle","tiptoe","grip"];
+  var DAILY_MAX = PID_LIST.length;              /* 每日满分 = 每个项目各 1 分 */
+  var DOT_CLS = {pelvic:"p",ankle:"a",tiptoe:"t",grip:"gr"};
+  var ALL_DONE_LABEL = "四项全完成";
 
   /* ---------- Project definitions ---------- */
   var ICON_PELVIC='<svg viewBox="0 0 60 60"><circle cx="30" cy="14" r="7" fill="#8fb3e8"/><path d="M30 22 c-8 0 -11 10 -10 20 l2 8 q8 3 16 0 l2 -8 c1 -10 -2 -20 -10 -20z" fill="#a9bce0"/><circle cx="30" cy="44" r="5" fill="#22d3ee" opacity=".85"/></svg>';
   var ICON_ANKLE='<svg viewBox="0 0 60 60"><path d="M6 28 V12 h2.5 v16" fill="none" stroke="#3b4a6b" stroke-width="2" stroke-linecap="round" opacity=".6"/><rect x="5" y="27" width="24" height="3.5" rx="1.75" fill="#465982" opacity=".8"/><path d="M8 30.5 v17 M26 30.5 v17" stroke="#344363" stroke-width="1.8" stroke-linecap="round" opacity=".55"/><path d="M15 22 q10 -3 20 4 q2.5 2 0.5 5 l-4 0.5 q-9 -5 -17 -3z" fill="#6b82b0"/><rect x="33" y="29" width="6.5" height="14" rx="3" fill="#7f9ac6"/><g transform="rotate(-32 32 46)"><path d="M30 42 q1 -3 6 -2 l10 0 q4 0 5 4 q1 3 -2 3.5 l-20 0 q-2 -1 1 -5.5z" fill="#f0f5ff" stroke="#7f9ac6" stroke-width=".9"/><path d="M30 46 h20" stroke="#fbbf24" stroke-width="1.4"/><path d="M35 43 l2 2 M39 43 l2 2 M43 43 l2 2" stroke="#5c78ab" stroke-width=".8"/></g><path d="M53 40 q3 -6 0 -10" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"/></svg>';
   var ICON_TIPTOE='<svg viewBox="0 0 60 60"><path d="M6 28 V12 h2.5 v16" fill="none" stroke="#3b4a6b" stroke-width="2" stroke-linecap="round" opacity=".6"/><rect x="5" y="27" width="24" height="3.5" rx="1.75" fill="#465982" opacity=".8"/><path d="M8 30.5 v17 M26 30.5 v17" stroke="#344363" stroke-width="1.8" stroke-linecap="round" opacity=".55"/><path d="M15 22 q10 -3 20 4 q2.5 2 0.5 5 l-4 0.5 q-9 -5 -17 -3z" fill="#6b82b0"/><rect x="33" y="29" width="6.5" height="13" rx="3" fill="#8fa7d4"/><g transform="rotate(26 52 47)"><path d="M30 42 q1 -3 6 -2 l10 0 q4 0 5 4 q1 3 -2 3.5 l-20 0 q-2 -1 1 -5.5z" fill="#f0f5ff" stroke="#7f9ac6" stroke-width=".9"/><path d="M30 46 h20" stroke="#fb923c" stroke-width="1.4"/><path d="M35 43 l2 2 M39 43 l2 2 M43 43 l2 2" stroke="#5c78ab" stroke-width=".8"/></g><path d="M28 49 h26" stroke="#fb923c" stroke-width="1" stroke-dasharray="2 2" opacity=".8"/></svg>';
+  var ICON_GRIP='<svg viewBox="0 0 60 60"><rect x="19.7" y="12" width="5.6" height="19" rx="2.8" fill="#1b2331" stroke="#e2ecff" stroke-width="2.8"/><rect x="26" y="8.5" width="5.8" height="22.5" rx="2.9" fill="#1b2331" stroke="#e2ecff" stroke-width="2.8"/><rect x="32.4" y="10" width="5.8" height="21" rx="2.9" fill="#1b2331" stroke="#e2ecff" stroke-width="2.8"/><rect x="38.6" y="15.5" width="5" height="15.5" rx="2.5" fill="#1b2331" stroke="#e2ecff" stroke-width="2.8"/><rect x="10.6" y="29" width="6" height="19" rx="3" fill="#1b2331" stroke="#e2ecff" stroke-width="2.8" transform="rotate(-22 13.6 44)"/><rect x="17" y="25" width="27" height="27" rx="11" fill="#1b2331" stroke="#e2ecff" stroke-width="3"/><circle cx="30.5" cy="38.5" r="7" fill="none" stroke="#f472b6" stroke-width="2" opacity=".6"/><circle cx="30.5" cy="38.5" r="3.6" fill="#f472b6"/></svg>';
 
   var PROJECTS = {
     pelvic:{
@@ -721,8 +780,26 @@ input[type=text]{width:170px}
         {name:"快踮",color:"#a78bfa",cue:"每拍一踮一落 · 自然呼吸",shortHint:"短条 · 一拍一踮一落",holdHint:"长条 · 踮住保持到尾端"},
         {name:"保持",color:"#fb923c",cue:"踮起脚尖 · 保持住，尾端缓缓落下",shortHint:"短条 · 一拍一踮一落",holdHint:"长条 · 踮住保持到尾端"}
       ]
+    },
+    grip:{
+      name:"抓手", full:"抓手节奏训练", desc:"锻炼手部握力 · 促进末梢循环", icon:ICON_GRIP,
+      tight:"握拳", relax:"张开", relaxSub:"手指张开 · 自然呼吸", tightSub:"用力握拳 · 前臂发力", relaxActiveSub:"呼气 · 手指张开",
+      tag:["01 慢抓","02 快抓","03 保持"],
+      levels:[
+        {name:"慢抓",color:"#22d3ee",cue:"缓慢握紧拳头 · 前臂发力，顺畅呼吸",shortHint:"短条 · 一拍一握一张",holdHint:"长条 · 握紧保持到尾端"},
+        {name:"快抓",color:"#a78bfa",cue:"每拍一握一张 · 促进手部血液循环",shortHint:"短条 · 一拍一握一张",holdHint:"长条 · 握紧保持到尾端"},
+        {name:"保持",color:"#fb923c",cue:"握紧拳头 · 保持住，尾端呼气张开",shortHint:"短条 · 一拍一握一张",holdHint:"长条 · 握紧保持到尾端"}
+      ]
     }
   };
+  /* 双侧项目（含左右手）的称呼：勾脚/踮脚用「双脚/单脚」，抓手用「双手/单手」 */
+  function sideWord(pid){
+    if(pid==="grip") return {both:"双手",single:"单手",L:"左手",R:"右手",unit:"手"};
+    return {both:"双脚",single:"单脚",L:"左脚",R:"右脚",unit:"脚"};
+  }
+  function sideify(txt,pid){
+    return pid==="grip" ? String(txt).replace(/双脚/g,"双手").replace(/脚/g,"手") : String(txt);
+  }
 
   /* ---------- Defaults ---------- */
   var DEF_PROJECT = { bpm:75, volume:0.7, soundOn:true, tone:"crisp", bgmOn:true, bgmVol:0.55, bgmStyle:0, reps:[15,25,10], beats:[2,1,2], gap:1, pattern:"mix", groupN:3 };
@@ -761,7 +838,8 @@ input[type=text]{width:170px}
     stealth:false
   };
   var OLD_DEF = { bpm:75, volume:0.7, soundOn:true, tone:"crisp", bgmOn:true, bgmVol:0.55, bgmStyle:0, notifyText:"该活动一下了", stealth:false, remindOn:false, times:["08:00","12:30","21:00"], reps:[15,25,10], beats:[2,1,2], gap:1, v:3 };
-  function hasFeet(pid){ return pid==="ankle"||pid==="tiptoe"; }
+  /* 双侧项目：有左右两条轨道（勾脚/踮脚 = 左右脚，抓手 = 左右手） */
+  function hasFeet(pid){ return pid==="ankle"||pid==="tiptoe"||pid==="grip"; }
 
   var data = load();
   var activePid = "pelvic";
@@ -826,7 +904,8 @@ input[type=text]{width:170px}
   function normalizeCheckins(c){
     var out={};
     for(var k in c){
-      var v=c[k], o={pelvic:0,ankle:0,tiptoe:0};
+      var v=c[k], o={};
+      for(var pi=0;pi<PID_LIST.length;pi++) o[PID_LIST[pi]]=0;
       if(typeof v==="number") o.pelvic=v>0?1:0;
       else if(v && typeof v==="object"){ for(var i=0;i<PID_LIST.length;i++){ var pid=PID_LIST[i]; o[pid]=v[pid]?1:0; } }
       out[k]=o;
@@ -848,7 +927,7 @@ input[type=text]{width:170px}
       var pel={};
       var keys=["bpm","volume","soundOn","tone","bgmOn","bgmVol","bgmStyle","reps","beats","gap"];
       for(var j=0;j<keys.length;j++){ var kk=keys[j]; if(oldS[kk]!==undefined) pel[kk]=oldS[kk]; }
-      var projs={ pelvic:normalizeProject(pel,false), ankle:normalizeProject({},true), tiptoe:normalizeProject({},true) };
+      var projs={ pelvic:normalizeProject(pel,false), ankle:normalizeProject({},true), tiptoe:normalizeProject({},true), grip:normalizeProject({},true) };
       return {v:4,global:ng,projects:projs,checkins:normalizeCheckins(o.checkins||{})};
     }catch(e){
       var ps={};
@@ -861,7 +940,16 @@ input[type=text]{width:170px}
   function curSet(){ var p=data.projects[activePid]||data.projects.pelvic; if(!p.dual) return p; return p[getMode()]||p.dual; }
   function curFeet(){ var s=curSet(); return s.feet||{L:{reps:s.reps,beats:s.beats,gap:s.gap},R:{reps:s.reps,beats:s.beats,gap:s.gap}}; }
   function dayKey(d){ var y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,"0"), day=String(d.getDate()).padStart(2,"0"); return y+"-"+m+"-"+day; }
-  function pointsOn(k){ var c=data.checkins[k]; return c ? ((c.pelvic||0)+(c.ankle||0)+(c.tiptoe||0)) : 0; }
+  function allDoneOn(c){
+    if(!c) return false;
+    for(var i=0;i<PID_LIST.length;i++) if(!c[PID_LIST[i]]) return false;
+    return true;
+  }
+  function pointsOn(k){
+    var c=data.checkins[k]; if(!c) return 0;
+    var n=0; for(var i=0;i<PID_LIST.length;i++) if(c[PID_LIST[i]]) n++;
+    return n;
+  }
   function todayPoints(){ return pointsOn(dayKey(new Date())); }
   function totalPoints(){ var n=0; for(var k in data.checkins) n+=pointsOn(k); return n; }
   function streak(){
@@ -873,9 +961,7 @@ input[type=text]{width:170px}
   function describeCheckins(c){
     if(!c) return "无记录";
     var parts=[];
-    if(c.pelvic) parts.push("提肛");
-    if(c.ankle) parts.push("勾脚");
-    if(c.tiptoe) parts.push("踮脚");
+    for(var i=0;i<PID_LIST.length;i++){ var pid=PID_LIST[i]; if(c[pid] && PROJECTS[pid]) parts.push(PROJECTS[pid].name); }
     return parts.length?parts.join(" / "):"无记录";
   }
 
@@ -908,23 +994,25 @@ input[type=text]{width:170px}
     for(var i=13;i>=0;i--){
       var d=new Date(today); d.setDate(today.getDate()-i);
       var k=dayKey(d), c=data.checkins[k]||{}, cell=document.createElement("div");
-      var allDone=!!(c.pelvic&&c.ankle&&c.tiptoe);
+      var allDone=allDoneOn(c);
       cell.className="day"+(pointsOn(k)?" done":"")+(allDone?" all-done":"")+(i===0?" today":"");
       var chk=document.createElement("span"); chk.className="chk"; chk.textContent=allDone?"✓":"";
       var num=document.createElement("span"); num.className="dnum"; num.textContent=String(d.getDate());
       var dots=document.createElement("span"); dots.className="dots";
       for(var j=0;j<PID_LIST.length;j++){
         var pid=PID_LIST[j], dot=document.createElement("i");
-        dot.className=({pelvic:"p",ankle:"a",tiptoe:"t"})[pid]+(c[pid]?" on":"");
+        dot.className=DOT_CLS[pid]+(c[pid]?" on":"");
         dots.appendChild(dot);
       }
       cell.appendChild(chk); cell.appendChild(num); cell.appendChild(dots);
-      cell.title=k+" · "+describeCheckins(c)+(allDone?" · 三项全完成":"");
+      cell.title=k+" · "+describeCheckins(c)+(allDone?" · "+ALL_DONE_LABEL:"");
       cal.appendChild(cell);
     }
     var list=$("projectList"); list.textContent="";
     var tc=data.checkins[dayKey(new Date())]||{};
-    $("allDoneTag").hidden=!(tc.pelvic&&tc.ankle&&tc.tiptoe);
+    $("allDoneTag").hidden=!allDoneOn(tc);
+    if($("sTodayMax")) $("sTodayMax").textContent="/"+DAILY_MAX;
+    if($("dCountLab")) $("dCountLab").textContent="今日工分 /"+DAILY_MAX;
     for(var p=0;p<PID_LIST.length;p++){
       var id=PID_LIST[p], pr=PROJECTS[id], row=document.createElement("div");
       row.className="proj-row";
@@ -965,10 +1053,12 @@ input[type=text]{width:170px}
   }
 
   function renderTrainHead(){
-    var pr=PROJECTS[activePid];
+    var pr=PROJECTS[activePid], sw=sideWord(activePid);
     $("trainTitle").textContent=pr.full;
     $("actLabel").textContent=pr.relax;
     $("actSub").textContent=pr.relaxSub;
+    var ftL=$("footTagL"), ftR=$("footTagR");
+    if(ftL) ftL.textContent=sw.L; if(ftR) ftR.textContent=sw.R;
     var pbh=$("patBadge"); if(pbh && (!session || !session.running || !session.pattern)) pbh.textContent="";
     for(var i=0;i<PID_LIST.length;i++){
       var sv=$("buddy-"+PID_LIST[i]); if(sv) sv.classList.toggle("on", PID_LIST[i]===activePid);
@@ -1041,8 +1131,8 @@ input[type=text]{width:170px}
         var b=document.createElement("button");
         b.type="button";
         b.className="pat-btn"+((s.pattern||"mix")===k?" on":"");
-        var bb=document.createElement("b"); bb.textContent=PATTERNS[k].name;
-        var sm=document.createElement("small"); sm.textContent=PATTERNS[k].hint;
+        var bb=document.createElement("b"); bb.textContent=sideify(PATTERNS[k].name,activePid);
+        var sm=document.createElement("small"); sm.textContent=sideify(PATTERNS[k].hint,activePid);
         b.appendChild(bb); b.appendChild(sm);
         b.addEventListener("click",function(){ curSet().pattern=k; save(); renderPatternUI(curSet()); updatePlanSummary(); });
         box.appendChild(b);
@@ -1050,20 +1140,26 @@ input[type=text]{width:170px}
     }
     $("groupNRow").style.display=(s.pattern==="group")?"":"none";
     $("groupN").value=s.groupN||3;
-    $("patTip").textContent=PATTERNS[s.pattern||"mix"].hint;
+    $("patTip").textContent=sideify(PATTERNS[s.pattern||"mix"].hint,activePid);
   }
   function applyProjectSettingsToUI(){
-    var s=curSet(), pr=PROJECTS[activePid], md=getMode(), canFeet=hasFeet(activePid);
+    var s=curSet(), pr=PROJECTS[activePid], md=getMode(), canFeet=hasFeet(activePid), sw=sideWord(activePid);
     $("modeCard").style.display=canFeet?"":"none";
     $("patternCard").style.display=(canFeet&&md==="single")?"":"none";
     $("randomCard").style.display=(canFeet&&md==="random")?"":"none";
     $("feetCard").style.display="none";
     $("customCard").style.display="";
+    var mch=$("modeCard").querySelector("h3"); if(mch) mch.textContent=sw.both+" / "+sw.single+"模式";
+    $("modeDual").innerHTML=sw.both+"模式<small>"+sw.both+"同步 · 单轨</small>";
+    $("modeSingle").innerHTML=sw.single+"模式<small>双轨 · 节拍编排</small>";
+    var pch=$("patternCard").querySelector("h3");
+    if(pch) pch.innerHTML=sideify("双脚节拍编排",activePid)+'<small>左右'+sw.unit+'如何配合 · 独立保存</small>';
+    if($("randomNote")) $("randomNote").innerHTML='<b>节拍穿插进行。</b>训练分三个阶段，每个阶段内会不断从「交替轮换 / '+sideify("双脚齐动",activePid)+' / 连左连右 / 左右连击 / 混合搭配」中随机抽取编排并穿插执行，连续两段不重复；每次打开训练都是全新组合，避免枯燥。';
     $("modeDual").classList.toggle("on",md==="dual");
     $("modeSingle").classList.toggle("on",md==="single");
     $("modeRandom").classList.toggle("on",md==="random");
-    $("modeTip").textContent=md==="random"?"节拍完全随机：三个阶段内多种编排穿插进行，每次都不同。":(md==="single"?"双脚分开双轨，可选用 5 种节拍编排，默认混合搭配。":"双脚同步 · 单条下落轨，节奏简单。");
-    $("projSetTitle").innerHTML=pr.full+(canFeet?" · <span>"+(md==="random"?"随机模式":md==="single"?"单脚模式":"双脚模式")+"</span>":"")+" · <span>设置</span>";
+    $("modeTip").textContent=md==="random"?"节拍完全随机：三个阶段内多种编排穿插进行，每次都不同。":(md==="single"?(sw.both+"分开双轨，可选用 5 种节拍编排，默认混合搭配。"):(sw.both+"同步 · 单条下落轨，节奏简单。"));
+    $("projSetTitle").innerHTML=pr.full+(canFeet?" · <span>"+(md==="random"?"随机模式":(md==="single"?sw.single:sw.both)+"模式")+"</span>":"")+" · <span>设置</span>";
     $("bpmRange").value=s.bpm; $("bpmVal").textContent=s.bpm;
     $("volRange").value=Math.round(s.volume*100); $("volVal").textContent=Math.round(s.volume*100)+"%";
     $("soundOn").checked = s.soundOn!==false;
@@ -1464,7 +1560,7 @@ input[type=text]{width:170px}
   }
   function buildTimeline(bpm){
     var spb=60/bpm, beats=[], notes=[], t=0.25, bc=0;
-    var levels=PROJECTS[activePid].levels;
+    var levels=PROJECTS[activePid].levels, sw=sideWord(activePid);
     function pushBeat(o,foot){ o.time=t; o.down=(bc%4===0); if(foot) o.foot=foot; beats.push(o); bc++; t+=spb; }
     for(var p=4;p>=1;p--){ pushBeat({kind:"prep",prep:p,action:null,level:0}); }
     var md=getMode(), s=curSet(), g=0;
@@ -1488,7 +1584,7 @@ input[type=text]{width:170px}
       var isShort=(nb===1), repStart=t, sides=(f==="LR")?["L","R"]:[f];
       for(var sd=0;sd<sides.length;sd++){
         var ft=sides[sd]; g++;
-        notes.push({time:repStart,dur:nb*spb,short:isShort,level:level,rep:g,foot:ft,bothFeet:(f==="LR"),color:lv.color,cue:lv.cue+(f==="LR"?"（双脚）":(ft?("（"+(ft==="L"?"左":"右")+"）"):"")),name:lv.name,hit:false,el:null});
+        notes.push({time:repStart,dur:nb*spb,short:isShort,level:level,rep:g,foot:ft,bothFeet:(f==="LR"),color:lv.color,cue:lv.cue+(f==="LR"?("（"+sw.both+"）"):(ft?("（"+(ft==="L"?sw.L:sw.R)+"）"):"")),name:lv.name,hit:false,el:null});
       }
       var beatFoot=(f==="LR")?"L":f;
       for(var b2=0;b2<nb;b2++){ var action2=isShort?"pulse":(b2%2===0?"contract":"release"); pushBeat({kind:"train",action:action2,level:level,rep:g},beatFoot); }
@@ -1528,7 +1624,12 @@ input[type=text]{width:170px}
   var modePickPid=null;
   function openModePick(pid){
     modePickPid=pid;
+    var sw=sideWord(pid);
     $("mpProject").textContent=PROJECTS[pid].full;
+    if($("mpWarn")) $("mpWarn").textContent="提示："+sw.single+"模式节奏更丰富、难度较大，建议先从"+sw.both+"模式开始练习。随机模式在三个阶段内把多种节拍穿插进行，每次训练都不同。";
+    $("mpDual").innerHTML='<span class="mpBadge">推荐入门</span><b>'+sw.both+'模式</b><small>'+sw.both+'同步 · 单条下落轨 · 节奏简单</small>';
+    $("mpSingle").innerHTML='<b>'+sw.single+'模式</b><small>'+sw.both+'分开双轨 · 5 种节拍编排 · 默认混合搭配</small>';
+    $("mpRandom").innerHTML='<span class="mpBadge">每次不同</span><b>随机模式</b><small>三阶段内多种节拍穿插 · 每次都不同</small>';
     var last=(data.projects[pid]&&data.projects[pid].mode)||"dual";
     $("mpDual").classList.toggle("rec",last==="dual");
     $("mpSingle").classList.toggle("rec",last==="single");
@@ -1572,10 +1673,10 @@ input[type=text]{width:170px}
     if(pbEl){
       if(tl.randomSeq && tl.randomSeq.length){
         var rn=[];
-        for(var ri=0;ri<tl.randomSeq.length;ri++){ var rnm=(PATTERNS[tl.randomSeq[ri]]||{}).name||tl.randomSeq[ri]; if(rn.indexOf(rnm)<0) rn.push(rnm); }
+        for(var ri=0;ri<tl.randomSeq.length;ri++){ var rnm=sideify((PATTERNS[tl.randomSeq[ri]]||{}).name||tl.randomSeq[ri],activePid); if(rn.indexOf(rnm)<0) rn.push(rnm); }
         pbEl.textContent="本次穿插："+rn.join(" / ")+" · 每次不同";
       } else if(tl.pattern){
-        pbEl.textContent="节拍编排："+((PATTERNS[tl.pattern]||{}).name||tl.pattern);
+        pbEl.textContent="节拍编排："+sideify((PATTERNS[tl.pattern]||{}).name||tl.pattern,activePid);
       } else pbEl.textContent="";
     }
     renderTrainHead();
@@ -1717,6 +1818,21 @@ input[type=text]{width:170px}
     if(now>=s.endTime){ finish(); return; }
     s.raf=requestAnimationFrame(frame);
   }
+  /* 抓手（线稿霓虹式）SVG 元素缓存：每帧只改属性，不重复查询 */
+  var gripCache=null;
+  function gripParts(){
+    if(gripCache) return gripCache;
+    var svg=$("buddy-grip"); if(!svg) return null;
+    var hs=svg.querySelectorAll(".gh-hand"), hands=[];
+    for(var i=0;i<hs.length;i++){
+      var h=hs[i], fs=h.querySelectorAll(".gh-fing");
+      var o={fings:[],cxs:[],thumb:h.querySelector(".gh-thumb"),curl:h.querySelector(".gh-curl"),core:h.querySelector(".gh-core")};
+      for(var j=0;j<fs.length;j++){ o.fings.push(fs[j]); o.cxs.push(parseFloat(fs[j].getAttribute("data-cx"))||0); }
+      hands.push(o);
+    }
+    gripCache={hands:hands};
+    return gripCache;
+  }
   /* 腿部提示圈：半径随发力 k 动态伸缩，左右腿各自独立 */
   function legGlow(gid,on,kk,color){
     var g=$(gid); if(!g) return;
@@ -1765,6 +1881,27 @@ input[type=text]{width:170px}
         if(tLL) tLL.setAttribute("opacity",(doL?k*0.95:0).toFixed(2));
         if(tLR) tLR.setAttribute("opacity",(doR?k*0.95:0).toFixed(2));
         legGlow("tiptoeGlowL",doL,k,color); legGlow("tiptoeGlowR",doR,k,color);
+      }else if(pid==="grip"){
+        var gp=gripParts();
+        if(gp){
+          for(var gi=0;gi<gp.hands.length;gi++){
+            var gh=gp.hands[gi], gk=(gi===0?(doL?k:0):(doR?k:0));
+            var gs=(1-gk*0.70).toFixed(3);
+            for(var fj=0;fj<gh.fings.length;fj++){
+              var gcx=gh.cxs[fj];
+              gh.fings[fj].setAttribute("transform","translate("+gcx+",60) scale(1,"+gs+") translate("+(-gcx)+",-60)");
+            }
+            if(gh.curl) gh.curl.setAttribute("opacity",Math.max(0,Math.min(1,(gk-0.12)/0.48)).toFixed(2));
+            if(gh.core){
+              gh.core.setAttribute("opacity",Math.max(0,Math.min(1,(gk-0.28)/0.5)).toFixed(2));
+              gh.core.setAttribute("transform","translate(0,86) scale("+(0.6+gk*0.4).toFixed(3)+") translate(0,-86)");
+            }
+            if(gh.thumb) gh.thumb.setAttribute("transform","rotate("+(-22+gk*56).toFixed(1)+" -12.5 88)");
+          }
+        }
+        var gAL=$("gripArcL"), gAR=$("gripArcR");
+        if(gAL) gAL.setAttribute("opacity",(doL?k*0.95:0).toFixed(2));
+        if(gAR) gAR.setAttribute("opacity",(doR?k*0.95:0).toFixed(2));
       }
       if(mov && pid==="pelvic"){
         var sc=(1-k*0.015).toFixed(3), ox=(60-60*sc).toFixed(1), oy=(60-60*sc-k*3).toFixed(1);
@@ -1836,10 +1973,11 @@ input[type=text]{width:170px}
     stopSession();
     activePid=pid;
     var k=dayKey(new Date());
-    if(!data.checkins[k]) data.checkins[k]={pelvic:0,ankle:0,tiptoe:0};
+    if(!data.checkins[k]){ data.checkins[k]={}; for(var pi=0;pi<PID_LIST.length;pi++) data.checkins[k][PID_LIST[pi]]=0; }
     data.checkins[k][pid]=1;
     save();
     $("dCount").textContent=todayPoints();
+    if($("dCountLab")) $("dCountLab").textContent="今日工分 /"+DAILY_MAX;
     $("dPoints").textContent=totalPoints();
     $("dStreak").textContent=streak();
     $("doneTitle").textContent=total+" 次，完成。";
@@ -1911,9 +2049,9 @@ input[type=text]{width:170px}
   }
   setInterval(function(){
     var g=data.global, d=new Date(), slot=hhmm(d), mins=d.getHours()*60+d.getMinutes();
-    /* 1) 每日通知我攒工分：独立开关，当日工分未满 3 分时每天一次 */
-    if(g.dailyNotify && slot===g.dailyTime && lastDaily!==dayKey(d)+slot && todayPoints()<3){
-      if(fireNotify(g.dailyText,"今天还差 "+(3-todayPoints())+" 分，点击可回到训练")) lastDaily=dayKey(d)+slot;
+    /* 1) 每日通知我攒工分：独立开关，当日工分未满满分（项目数）时每天一次 */
+    if(g.dailyNotify && slot===g.dailyTime && lastDaily!==dayKey(d)+slot && todayPoints()<DAILY_MAX){
+      if(fireNotify(g.dailyText,"今天还差 "+(DAILY_MAX-todayPoints())+" 分，点击可回到训练")) lastDaily=dayKey(d)+slot;
     }
     if(!g.remindOn) return;
     /* 2) 定时提醒：两种模式互斥，只按当前选中方式触发 */
