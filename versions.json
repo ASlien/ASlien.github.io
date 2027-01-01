@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-31T04:51:26Z",
+  "syncedAt": "2027-01-01T05:09:29Z",
   "apps": {
     "gongfen": {
       "version": "在线",
-      "updatedAt": "2026-12-30T08:40:15Z",
+      "updatedAt": "2027-01-01T00:34:58Z",
       "releaseUrl": null,
       "source": "commit"
     },
@@ -14,9 +14,9 @@
       "source": "release"
     },
     "cache-cleaner": {
-      "version": "v2.6",
-      "updatedAt": "2026-12-30T03:07:54Z",
-      "releaseUrl": "https://github.com/ASlien/agent-cleaner/releases/tag/v2.6",
+      "version": "v2.8.2",
+      "updatedAt": "2027-01-01T00:50:39Z",
+      "releaseUrl": "https://github.com/ASlien/agent-cleaner/releases/tag/v2.8.2",
       "source": "release"
     }
   }
